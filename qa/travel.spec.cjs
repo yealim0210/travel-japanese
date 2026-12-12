@@ -72,3 +72,38 @@ test('variant turns and cumulative assessment',async({page})=>{
  await expect(page.getByRole('heading',{name:'종합 테스트 완료'})).toBeVisible();
  expect(await page.evaluate(()=>({variants:variantTurns13.length,original:listening.length,record:state.records[0].custom,skills:Object.keys(state.skills13).length}))).toEqual({variants:7,original:17,record:'keep',skills:3});
 });
+
+test('V14 flashcards, privacy and reduced motion',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await open(page);await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex, nofollow, noimageindex');
+ const before=await page.evaluate(()=>JSON.stringify(state.records));
+ await page.getByRole('button',{name:'표현집',exact:true}).click();
+ await page.getByRole('button',{name:'회화 플래시카드'}).click();
+ await expect(page.locator('.flash14')).toHaveAttribute('aria-expanded','false');
+ await page.locator('.flash14').click();await expect(page.locator('.flash14')).toHaveAttribute('aria-expanded','true');
+ expect(await page.locator('.face14').evaluate(e=>getComputedStyle(e).animationName)).toBe('none');
+ await page.getByRole('button',{name:'기억했어요'}).click();expect(await page.evaluate(()=>flashIndex14)).toBe(1);
+ await page.getByRole('button',{name:'연습 종료'}).click();
+ await page.getByRole('button',{name:'복습',exact:true}).click();await page.getByRole('button',{name:'한자',exact:true}).click();
+ await page.getByRole('button',{name:'한자 플래시카드'}).click();await page.locator('.flash14').click();
+ await expect(page.locator('.flash14')).toHaveAttribute('aria-expanded','true');
+ expect(await page.evaluate(()=>JSON.stringify(state.records))).toBe(before);
+});
+test('V14 hint resume and assisted recall rating',async({page})=>{
+ await open(page);await page.evaluate(()=>{lessonItems=[data[0]];lessonStage='test';lessonIndex=0;lessonChoice=null;lessonOptions=[];renderLesson()});
+ await page.getByRole('button',{name:'첫 글자 힌트'}).click();
+ await page.getByRole('button',{name:'추가 힌트'}).click();
+ await page.reload();await page.getByRole('button',{name:'이어서 학습하기'}).click();
+ await expect(page.getByRole('button',{name:'힌트 확인 완료'})).toBeDisabled();
+ await page.getByRole('button',{name:'정답 확인',exact:true}).click();
+ await page.getByRole('button',{name:'즉시 가능',exact:true}).click();
+ expect(await page.evaluate(()=>state.records[0].correct)).toBe(0);
+});
+test('V14 word chip removal and real audio event status',async({page})=>{
+ await page.addInitScript(()=>{window.SpeechSynthesisUtterance=class{constructor(text){this.text=text}};Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>[],cancel(){},speak(u){window.testUtterance=u;u.onstart?.()}}})});
+ await open(page);await page.evaluate(()=>{lessonItems=[data.find(x=>matchedExercise13(x)?.type==='order')];lessonStage='practice';lessonIndex=0;lessonChoice=null;lessonOptions=[];renderLesson()});
+ await page.locator('.workbook-choices button').first().click();await expect(page.locator('.word-chip14')).toHaveCount(1);await page.locator('.word-chip14').click();await expect(page.locator('.word-chip14')).toHaveCount(0);
+ await page.evaluate(()=>{lessonStage='learn';lessonIndex=0;renderLesson()});
+ await page.getByRole('button',{name:'음성 듣기',exact:true}).click();await expect(page.locator('#audioStatus14')).toContainText('재생 중');
+ await page.evaluate(()=>window.testUtterance.onend());await expect(page.locator('#audioStatus14')).toContainText('재생 완료');
+});
