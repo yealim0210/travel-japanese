@@ -1,0 +1,118 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>여행 일본어 | 40일 v2</title><style>
+:root{--bg:#f6f7f4;--ink:#23332e;--muted:#65736c;--accent:#246b56;--line:#dce4dd}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}main{max-width:780px;margin:auto;padding:24px 16px 90px}h1{font-size:28px;margin:0}h2{font-size:21px;margin:0 0 12px}h3{font-size:17px}p{margin:8px 0}small,.muted{color:var(--muted)}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}button,select,input{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:white;color:var(--ink)}button{cursor:pointer}button.primary,button.active{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}nav{display:flex;gap:6px;overflow:auto;padding:12px 0}nav button{white-space:nowrap;flex:1}progress{width:100%;height:10px;accent-color:var(--accent)}.jp{font-size:25px;line-height:1.5;overflow-wrap:anywhere}.big{font-size:24px;font-weight:700}.prompt{min-height:110px;display:grid;align-content:center}.tag{font-size:12px;color:var(--accent);font-weight:700}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f1f5f1;border-radius:10px;padding:12px}.stat b{display:block;font-size:23px}details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer}textarea{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px}footer{font-size:12px;color:var(--muted)}button:focus-visible,summary:focus-visible{outline:3px solid #91b8a5;outline-offset:2px}@media(max-width:450px){main{padding:16px 12px 60px}.card{padding:16px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stat{padding:9px}.stat b{font-size:20px}}
+nav{position:sticky;top:0;background:var(--bg);z-index:2}button{min-height:44px}button.primary{font-weight:700}.card{box-shadow:0 2px 8px #23332e08}input[type=file]{max-width:100%}</style></head><body><main><header><div class="tag">2026.12.12 — 2027.01.20</div><h1>여행 일본어 40일</h1><p class="muted">고베 · 오사카 · 도쿄 | 1월 21일 출국</p></header><nav id="nav"></nav><section id="view"></section><footer>개인 학습용 · 기록은 이 브라우저에 저장됩니다. 일본어 음성은 기기의 음성 합성 기능을 사용합니다.</footer></main><script>
+const raw=`기초|실례합니다.|すみません。|すみません。
+기초|감사합니다.|ありがとうございます。|ありがとうございます。
+기초|네, 부탁드립니다.|はい、お願いします。|はい、おねがいします。
+기초|아니요, 괜찮습니다.|いいえ、大丈夫です。|いいえ、だいじょうぶです。
+기초|이거 주세요.|これをください。|これをください。
+기초|얼마인가요?|いくらですか？|いくらですか？
+기초|이해하지 못했어요.|よく分かりません。|よくわかりません。
+기초|조금 더 천천히 말해 주세요.|もう少しゆっくり話してください。|もうすこしゆっくりはなしてください。
+기초|한 번 더 부탁드립니다.|もう一度お願いします。|もういちどおねがいします。
+기초|화장실은 어디인가요?|トイレはどこですか？|トイレはどこですか？
+기초|일본어를 잘 못합니다.|日本語があまり話せません。|にほんごがあまりはなせません。
+기초|이 화면을 봐 주시겠어요?|この画面を見ていただけますか？|このがめんをみていただけますか？
+기초|사진을 찍어도 되나요?|写真を撮ってもいいですか？|しゃしんをとってもいいですか？
+기초|도와주세요.|助けてください。|たすけてください。
+기초|몸이 좋지 않아요.|具合が悪いです。|ぐあいがわるいです。
+식당|두 명입니다.|二人です。|ふたりです。
+식당|예약하지 않았습니다.|予約していません。|よやくしていません。
+식당|얼마나 기다려야 하나요?|どのくらい待ちますか？|どのくらいまちますか？
+식당|메뉴판 주세요.|メニューをお願いします。|メニューをおねがいします。
+식당|추천 메뉴가 뭔가요?|おすすめは何ですか？|おすすめはなんですか？
+식당|이것 하나와 이것 두 개 주세요.|これを一つと、これを二つお願いします。|これをひとつと、これをふたつおねがいします。
+식당|물 주세요.|お水をお願いします。|おみずをおねがいします。
+식당|맵나요?|辛いですか？|からいですか？
+식당|이 음식에 뭐가 들어 있나요?|何が入っていますか？|なにがはいっていますか？
+식당|덜 맵게 할 수 있나요?|辛さを控えめにできますか？|からさをひかえめにできますか？
+식당|주문해도 될까요?|注文してもいいですか？|ちゅうもんしてもいいですか？
+식당|계산 부탁드립니다.|お会計をお願いします。|おかいけいをおねがいします。
+식당|따로 계산할 수 있나요?|別々に払えますか？|べつべつにはらえますか？
+식당|포장할 수 있나요?|持ち帰りできますか？|もちかえりできますか？
+식당|잘 먹었습니다.|ごちそうさまでした。|ごちそうさまでした。
+교통|이 전철은 산노미야에 가나요?|この電車は三宮に行きますか？|このでんしゃはさんのみやにいきますか？
+교통|어디에서 갈아타나요?|どこで乗り換えますか？|どこでのりかえますか？
+교통|몇 번 승강장인가요?|何番ホームですか？|なんばんホームですか？
+교통|이 역에서 내리면 되나요?|この駅で降りればいいですか？|このえきでおりればいいですか？
+교통|이 버스는 도쿄역에 가나요?|このバスは東京駅に行きますか？|このバスはとうきょうえきにいきますか？
+교통|버스 승차장은 어디인가요?|バス乗り場はどこですか？|バスのりばはどこですか？
+교통|막차는 몇 시인가요?|終電は何時ですか？|しゅうでんはなんじですか？
+교통|여기까지 가고 싶어요.|ここまで行きたいです。|ここまでいきたいです。
+교통|걸어서 얼마나 걸리나요?|歩いてどのくらいかかりますか？|あるいてどのくらいかかりますか？
+교통|IC 카드로 탈 수 있나요?|ICカードは使えますか？|アイシーカードはつかえますか？
+교통|충전하고 싶어요.|チャージしたいです。|チャージしたいです。
+교통|예약했어요. 이 티켓입니다.|予約しています。このチケットです。|よやくしています。このチケットです。
+교통|캐리어를 버스에 실을 수 있나요?|スーツケースは預けられますか？|スーツケースはあずけられますか？
+교통|어느 출구로 나가면 되나요?|どの出口から出ればいいですか？|どのでぐちからでればいいですか？
+교통|공항까지 얼마나 걸리나요?|空港までどのくらいかかりますか？|くうこうまでどのくらいかかりますか？
+쇼핑|이 상품 있나요?|こちらの商品はありますか？|こちらのしょうひんはありますか？
+쇼핑|재고가 있나요?|在庫はありますか？|ざいこはありますか？
+쇼핑|다른 매장에 재고가 있나요?|ほかの店舗に在庫はありますか？|ほかのてんぽにざいこはありますか？
+쇼핑|재입고 예정이 있나요?|再入荷の予定はありますか？|さいにゅうかのよていはありますか？
+쇼핑|신상품은 어디에 있나요?|新商品はどこにありますか？|しんしょうひんはどこにありますか？
+쇼핑|지역 한정 상품인가요?|ご当地限定ですか？|ごとうちげんていですか？
+쇼핑|한 사람당 몇 개까지 살 수 있나요?|一人何個まで買えますか？|ひとりなんこまでかえますか？
+쇼핑|정리권이 필요한가요?|整理券は必要ですか？|せいりけんはひつようですか？
+쇼핑|어디에 줄을 서면 되나요?|どこに並べばいいですか？|どこにならべばいいですか？
+쇼핑|면세 가능한가요?|免税できますか？|めんぜいできますか？
+쇼핑|이것도 면세 대상인가요?|これも免税対象ですか？|これもめんぜいたいしょうですか？
+쇼핑|다른 색도 있나요?|ほかの色もありますか？|ほかのいろもありますか？
+쇼핑|입어 봐도 되나요?|試着してもいいですか？|しちゃくしてもいいですか？
+쇼핑|좀 더 둘러볼게요.|もう少し見てみます。|もうすこしみてみます。
+쇼핑|이것으로 할게요.|これにします。|これにします。
+편의점|봉투 주세요.|袋をお願いします。|ふくろをおねがいします。
+편의점|봉투는 필요 없어요.|袋は要りません。|ふくろはいりません。
+편의점|데워 주세요.|温めてください。|あたためてください。
+편의점|데우지 않아도 됩니다.|温めなくて大丈夫です。|あたためなくてだいじょうぶです。
+편의점|젓가락 주세요.|お箸をお願いします。|おはしをおねがいします。
+편의점|숟가락도 주세요.|スプーンもお願いします。|スプーンもおねがいします。
+편의점|카드로 결제할게요.|カードでお願いします。|カードでおねがいします。
+편의점|현금으로 결제할게요.|現金でお願いします。|げんきんでおねがいします。
+편의점|영수증 주세요.|レシートをください。|レシートをください。
+편의점|포인트 카드는 없어요.|ポイントカードはありません。|ポイントカードはありません。
+편의점|여기서 먹어도 되나요?|ここで食べてもいいですか？|ここでたべてもいいですか？
+편의점|전자레인지는 어디인가요?|電子レンジはどこですか？|でんしレンジはどこですか？
+편의점|이것도 함께 계산해 주세요.|これも一緒にお願いします。|これもいっしょにおねがいします。
+편의점|봉투 두 장 주세요.|袋を二枚お願いします。|ふくろをにまいおねがいします。
+편의점|따로 담아 주세요.|別々の袋に入れてください。|べつべつのふくろにいれてください。
+숙박·공항|체크인 부탁드립니다.|チェックインをお願いします。|チェックインをおねがいします。
+숙박·공항|예약자 이름은 여기 있습니다.|予約名はこちらです。|よやくめいはこちらです。
+숙박·공항|체크인 전에 짐을 맡길 수 있나요?|チェックイン前に荷物を預けられますか？|チェックインまえににもつをあずけられますか？
+숙박·공항|체크아웃 후에도 짐을 맡길 수 있나요?|チェックアウト後も荷物を預けられますか？|チェックアウトごもにもつをあずけられますか？
+숙박·공항|짐을 찾으러 왔습니다.|荷物を取りに来ました。|にもつをとりにきました。
+숙박·공항|체크아웃은 몇 시까지인가요?|チェックアウトは何時までですか？|チェックアウトはなんじまでですか？
+숙박·공항|탑승구는 어디인가요?|搭乗口はどこですか？|とうじょうぐちはどこですか？
+숙박·공항|이 짐을 기내에 가져갈 수 있나요?|この荷物は機内に持ち込めますか？|このにもつはきないにもちこめますか？
+숙박·공항|여권을 잃어버렸어요.|パスポートをなくしました。|パスポートをなくしました。
+숙박·공항|분실물 센터는 어디인가요?|忘れ物センターはどこですか？|わすれものセンターはどこですか？
+디즈니씨|대기시간은 얼마나 되나요?|待ち時間はどのくらいですか？|まちじかんはどのくらいですか？
+디즈니씨|이 어트랙션은 이용할 수 있나요?|このアトラクションは利用できますか？|このアトラクションはりようできますか？
+디즈니씨|입구는 어디인가요?|入口はどこですか？|いりぐちはどこですか？
+디즈니씨|패스가 필요한가요?|パスは必要ですか？|パスはひつようですか？
+디즈니씨|이 시간에 오면 되나요?|この時間に来ればいいですか？|このじかんにくればいいですか？
+디즈니씨|앱에서 어떻게 예약하나요?|アプリでどうやって予約しますか？|アプリでどうやってよやくしますか？
+디즈니씨|사진을 찍어 주시겠어요?|写真を撮っていただけますか？|しゃしんをとっていただけますか？
+디즈니씨|쇼는 몇 시에 시작하나요?|ショーは何時からですか？|ショーはなんじからですか？
+디즈니씨|이 상품은 여기에서만 판매하나요?|この商品はここでしか買えませんか？|このしょうひんはここでしかかえませんか？
+디즈니씨|이곳에서 가장 가까운 역은 어디인가요?|ここから一番近い駅はどこですか？|ここからいちばんちかいえきはどこですか？`;
+const data=raw.split('\n').map((s,i)=>{let [cat,ko,jp,kana]=s.split('|');return {id:i,cat,ko,jp,kana}});const cats=[...new Set(data.map(x=>x.cat))];const listenRaw=`편의점|袋はご利用ですか？|봉투 필요하세요?|はい、お願いします。|いいえ、大丈夫です。
+편의점|お弁当は温めますか？|도시락 데워 드릴까요?|はい、お願いします。|温めなくて大丈夫です。
+편의점|お箸はお付けしますか？|젓가락 넣어 드릴까요?|はい、お願いします。|いいえ、大丈夫です。
+편의점|ポイントカードはお持ちですか？|포인트 카드 있으세요?|持っていません。|ありません。
+쇼핑|こちらは売り切れです。|이 상품은 품절입니다.|再入荷の予定はありますか？|分かりました。
+쇼핑|お一人様一点までです。|한 사람당 한 개까지입니다.|分かりました。|これを一つお願いします。
+쇼핑|整理券をお持ちですか？|정리권 가지고 계세요?|持っていません。|どこでもらえますか？
+쇼핑|こちらは免税対象外です。|이 상품은 면세 대상이 아닙니다.|分かりました。|これにします。
+식당|何名様ですか？|몇 분이세요?|二人です。|一人です。
+식당|ご注文はお決まりですか？|주문 정하셨나요?|これをお願いします。|もう少し待ってください。
+식당|店内でお召し上がりですか？|매장에서 드시나요?|はい、店内で。|持ち帰りでお願いします。
+교통|次の駅で乗り換えてください。|다음 역에서 환승하세요.|分かりました。|ありがとうございます。
+교통|この電車は大阪まで行きません。|이 전철은 오사카까지 가지 않습니다.|どこで乗り換えますか？|分かりました。
+숙박·공항|パスポートをお願いします。|여권 부탁드립니다.|はい、どうぞ。|こちらです。
+숙박·공항|チェックインは三時からです。|체크인은 3시부터입니다.|荷物を預けられますか？|分かりました。
+디즈니씨|ただいま六十分待ちです。|현재 60분 대기입니다.|分かりました。|ありがとうございます。
+디즈니씨|こちらの入口からお入りください。|이 입구로 들어가세요.|分かりました。|ありがとうございます。`;
+const listening=listenRaw.split('\n').map((s,i)=>{let [cat,jp,ko,a,b]=s.split('|');return {id:'L'+i,cat,jp,ko,a,b}});const all=[...data,...listening];const key='travelJapanese40_v1';let state={records:{},day:1,minutes:30,diagnosed:false};try{const x=JSON.parse(localStorage.getItem(key));if(x&&x.records)state={...state,...x}}catch(e){};const save=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch(e){alert('저장할 수 없습니다. 진도 내보내기를 이용하세요.')}};const today=()=>new Date().toLocaleDateString('en-CA');const dateKey=(offset=0)=>{let d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+offset);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};const currentDay=()=>Math.max(1,Math.min(40,Math.floor((Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())-Date.UTC(2026,11,12))/86400000)+1));const rec=id=>state.records[id];const due=x=>rec(x.id)&&rec(x.id).due<=dateKey();const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const phases=[['기초',1,5],['식당',6,11],['교통',12,17],['숙박·공항',18,21],['편의점',22,26],['쇼핑',27,32],['디즈니씨',33,36],['종합',37,40]];let tab='오늘',queue=[],pos=0,revealed=false,mode='recall',filter='전체',sessionCount=0;const view=document.getElementById('view');const buttons=['오늘','복습','듣기','실전','표현집','진도','AI 튜터'];function nav(){document.getElementById('nav').innerHTML=buttons.map(b=>`<button class="${tab===b?'active':''}" onclick="go('${b}')">${b}</button>`).join('')}function go(t){tab=t;queue=[];pos=0;revealed=false;nav();render()}function say(s,slow=false){if(!('speechSynthesis'in window)){alert('이 브라우저에서 음성 합성을 지원하지 않습니다.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(s);u.lang='ja-JP';u.rate=slow?.75:.95;let v=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('ja'));if(v)u.voice=v;u.onerror=()=>alert('일본어 음성 재생 실패: 기기의 일본어 음성 설정을 확인하세요.');speechSynthesis.speak(u)}function audio(id,slow=false){let x=all.find(y=>String(y.id)===String(id));if(x)say(x.jp,slow)}function start(xs,m='recall'){retries={};queue=xs.slice();pos=0;revealed=false;mode=m;sessionCount=0;renderQuiz()}let retries={};function rate(n){let x=queue[pos],r=rec(x.id)||{level:0,attempts:0,correct:0};let level=n===0?0:n===1?Math.max(1,r.level):Math.min(5,r.level+1);let days=n===0?1:n===1?1:[1,1,3,7,14,28][level];if(n===0 && !retries[x.id]){retries[x.id]=1;queue.push(x)}state.records[x.id]={level,attempts:r.attempts+1,correct:r.correct+(n===2?1:0),due:dateKey(days),last:dateKey()};save();pos++;sessionCount++;revealed=false;renderQuiz()}function renderQuiz(){if(pos>=queue.length){view.innerHTML=`<div class="card"><h2>학습 완료</h2><p>${sessionCount}개 표현의 결과를 저장했어요.</p><button class="primary" onclick="go('오늘')">오늘 화면</button></div>`;return}let x=queue[pos],isL=String(x.id).startsWith('L');view.innerHTML=`<div class="card"><div class="row between"><span class="tag">${esc(x.cat)} · ${isL?'듣기 이해':'능동적 회상'}</span><small>${pos+1} / ${queue.length}</small></div><progress max="${queue.length}" value="${pos}"></progress><div class="prompt"><p class="big">${isL?'음성을 듣고 뜻과 답변을 말해 보세요.':esc(x.ko)}</p>${isL?`<div class="row"><button onclick="audio('${x.id}')">▶ 듣기</button><button onclick="audio('${x.id}',true)">느리게</button></div>`:''}</div>${revealed?`<div class="card" style="background:#f1f5f1"><p class="jp" lang="ja">${esc(x.jp)}</p>${isL?`<p>${esc(x.ko)}</p><p>응답 예: <span lang="ja">${esc(x.a)}</span></p><p>또 다른 응답: <span lang="ja">${esc(x.b)}</span></p>`:`<p lang="ja">${esc(x.kana)}</p><div class="row"><button onclick="audio('${x.id}')">▶ 듣기</button><button onclick="audio('${x.id}',true)">느리게</button></div>`}</div><p class="muted">정답을 보지 않고 얼마나 잘 말했나요?</p><div class="grid"><button onclick="rate(0)">틀림</button><button onclick="rate(1)">어려움</button><button class="primary" onclick="rate(2)">쉬움</button></div>`:`<button class="primary" onclick="revealed=true;renderQuiz()">정답 확인</button>`}<p><button onclick="go(tab)">학습 종료</button></p></div>`}function setDay(v){state.day=Number(v);save();render()}function setMinutes(v){state.minutes=Number(v);save();render()}function todayItems(){let p=phases.find(p=>state.day>=p[1]&&state.day<=p[2]);if(p[0]==='종합')return data.filter(x=>!rec(x.id)||rec(x.id).level<4).slice(0,8);let group=data.filter(x=>x.cat===p[0]);let span=p[2]-p[1]+1;let from=Math.floor((state.day-p[1])*group.length/span),to=Math.floor((state.day-p[1]+1)*group.length/span);return group.slice(from,to).filter(x=>!rec(x.id))}function startToday(){let n=state.minutes===15?8:state.minutes===60?30:18;let ds=all.filter(due).sort((a,b)=>rec(a.id).due.localeCompare(rec(b.id).due));let fresh=todayItems();let p=phases.find(p=>state.day>=p[1]&&state.day<=p[2]);let missed=data.filter(x=>!rec(x.id)&&phases.some(q=>q[0]===x.cat&&q[2]<state.day));let ears=listening.filter(x=>!rec(x.id)&&x.cat===p[0]).slice(0,2);start([...new Map([...ds,...fresh,...ears,...missed].map(x=>[x.id,x])).values()].slice(0,n))}function render(){let count=all.filter(x=>rec(x.id)).length,master=data.filter(x=>rec(x.id)?.level>=4).length,ds=all.filter(due);if(tab==='오늘'){let p=phases.find(p=>state.day>=p[1]&&state.day<=p[2]);view.innerHTML=`<div class="card"><div class="row between"><span class="tag">DAY ${state.day} / 40</span><button onclick="setDay(currentDay())">오늘 날짜로</button></div><h2>${p[0]} 일본어</h2><progress max="40" value="${state.day}"></progress><div class="grid"><div class="stat"><small>복습 예정</small><b>${ds.length}</b></div><div class="stat"><small>학습 표현</small><b>${count}</b></div><div class="stat"><small>숙련 회상</small><b>${master}</b></div></div><p class="row"><label for="day">학습일</label><select id="day" onchange="setDay(this.value)">${Array.from({length:40},(_,i)=>`<option ${state.day===i+1?'selected':''}>${i+1}</option>`).join('')}</select><label for="mins">목표 시간</label><select id="mins" onchange="setMinutes(this.value)">${[15,30,60].map(n=>`<option value="${n}" ${state.minutes===n?'selected':''}>${n}분</option>`).join('')}</select></p><p>복습 → 새 표현 ${todayItems().length}개 → 듣기 → 실전 대화</p><button class="primary" onclick="startToday()">오늘의 학습 시작</button><p class="muted">정답을 확인하기 전에 반드시 소리 내어 말하세요. 오늘 분량이 끝나면 듣기와 실전 탭을 이용하세요.</p></div><div class="card"><h2>40일 학습 지도</h2>${phases.map(p=>`<p><b>DAY ${p[1]}–${p[2]}</b>　${p[0]}</p>`).join('')}</div>`}else if(tab==='복습'){view.innerHTML=`<div class="card"><h2>간격 반복 복습</h2><p>오늘 복습할 말하기 표현 ${data.filter(due).length}개 · 듣기 ${listening.filter(due).length}개</p><div class="row"><button class="primary" onclick="start(data.filter(due))">예정 표현 복습</button><button onclick="start(data.filter(x=>rec(x.id)&&rec(x.id).level<=1))">취약 표현</button><button onclick="start([...data].sort(()=>Math.random()-.5).slice(0,15))">랜덤 15문제</button></div><p class="muted">쉬움 평가에 따라 1·3·7·14·28일 간격으로 복습합니다. 틀리면 다음 날 다시 등장합니다.</p></div>`}else if(tab==='듣기'){view.innerHTML=`<div class="card"><h2>직원 말 알아듣기</h2><p>일본어 음성을 듣고 뜻을 추측한 다음 적절한 응답을 말해 보세요.</p><div class="row"><button class="primary" onclick="start(listening,'listen')">전체 듣기</button><button onclick="start(listening.filter(due),'listen')">예정 복습</button>${cats.filter(c=>listening.some(x=>x.cat===c)).map(c=>`<button onclick="start(listening.filter(x=>x.cat==='${c}'),'listen')">${c}</button>`).join('')}</div><p class="muted">음성은 브라우저의 일본어 합성 음성입니다. 실제 원어민 음원 및 발음 채점은 제공하지 않습니다.</p></div>`}else if(tab==='AI 튜터'){renderTutor()}else if(tab==='실전'){renderRole()}else if(tab==='표현집'){view.innerHTML=`<div class="card"><h2>핵심 표현 ${data.length}개</h2><select aria-label="주제" onchange="filter=this.value;render()">${['전체',...cats].map(c=>`<option ${filter===c?'selected':''}>${c}</option>`).join('')}</select> <button onclick="start(data.filter(x=>filter==='전체'||x.cat===filter))">이 주제 연습</button>${data.filter(x=>filter==='전체'||x.cat===filter).map(x=>`<details><summary>${esc(x.ko)}</summary><p class="jp" lang="ja">${esc(x.jp)}</p><p lang="ja">${esc(x.kana)}</p><button onclick="audio('${x.id}')">▶ 듣기</button> <small>${rec(x.id)?'다음 복습 '+rec(x.id).due:'미학습'}</small></details>`).join('')}</div>`}else{let attempts=Object.values(state.records).reduce((a,r)=>a+r.attempts,0),correct=Object.values(state.records).reduce((a,r)=>a+r.correct,0);view.innerHTML=`<div class="card"><h2>나의 학습 기록</h2><p>말하기 숙련 ${master}/${data.length} · 전체 회상 평가 ${attempts}회 · 쉬움 비율 ${attempts?Math.round(correct/attempts*100)+'%':'미평가'}</p>${cats.map(c=>{let a=data.filter(x=>x.cat===c),m=a.filter(x=>rec(x.id)?.level>=4).length;return `<p>${c} <small>${m}/${a.length}</small><progress max="${a.length}" value="${m}"></progress></p>`}).join('')}<p class="muted">숙련은 쉬움 평가 4단계 이상이며 실제 회화 능력을 자동 인증하지 않습니다.</p><div class="row"><button onclick="backup()">진도 내보내기</button><label>진도 가져오기 <input type="file" accept="application/json" onchange="restore(this.files[0])"></label></div></div>`}}
+const roles=[['편의점 계산',['L0','L1','L2','L3']],['치이카와 품절·구매 제한',['L6','L4','L5','L7']],['고베 식당',['L8','L9','L10']],['전철 환승',['L13','L12']],['호텔 짐 보관',['L14','L15']],['디즈니씨',['L16','L17']]]; // role IDs below use actual indices
+roles[3][1]=['L11','L12'];roles[4][1]=['L13','L14'];roles[5][1]=['L15','L16'];let role=0,step=0,roleReveal=false,roleAnswer='';function chooseRole(i){role=i;step=0;roleReveal=false;roleAnswer='';renderRole()}function renderRole(){let r=roles[role],x=listening.find(y=>y.id===r[1][step]);view.innerHTML=`<div class="card"><h2>상황별 실전 대화</h2><select aria-label="상황" onchange="chooseRole(Number(this.value))">${roles.map((r,i)=>`<option value="${i}" ${i===role?'selected':''}>${r[0]}</option>`).join('')}</select><p class="muted">직원 발화를 듣고 스스로 답하세요. 예시와 의미를 비교하는 고정 시나리오입니다.</p>${x?`<p class="tag">직원 · ${step+1}/${r[1].length}</p><div class="row"><button onclick="audio('${x.id}')">▶ 직원 음성</button><button onclick="audio('${x.id}',true)">느리게</button></div><p>일본어로 대답해 보세요.</p><textarea id="answer" placeholder="말한 답을 적어도 좋아요 (선택)">${esc(roleAnswer)}</textarea>${roleReveal?`<p class="jp" lang="ja">${esc(x.jp)}</p><p>${esc(x.ko)}</p><p>응답 예: <span lang="ja">${esc(x.a)}</span> / <span lang="ja">${esc(x.b)}</span></p><button class="primary" onclick="step++;roleReveal=false;roleAnswer='';renderRole()">다음 상황</button>`:`<button class="primary" onclick="roleAnswer=document.getElementById('answer').value;roleReveal=true;renderRole()">예시 답변 보기</button>`}`:`<p class="big">상황 연습 완료</p><button onclick="chooseRole(role)">다시 연습</button>`}</div>`}function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'}));a.download='travel-japanese-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}async function restore(f){if(!f)return;try{let x=JSON.parse(await f.text());if(!x.records||!Number.isInteger(x.day)||x.day<1||x.day>40||![15,30,60].includes(x.minutes))throw Error();for(let [id,r] of Object.entries(x.records)){if(!all.some(y=>String(y.id)===id)||!Number.isInteger(r.level)||r.level<0||r.level>5||!Number.isInteger(r.attempts)||!Number.isInteger(r.correct)||r.correct>r.attempts||!/^\d{4}-\d{2}-\d{2}$/.test(r.due))throw Error()}if(confirm('현재 기록을 가져온 기록으로 교체할까요?')){state=x;save();render()}}catch(e){alert('유효한 진도 파일이 아닙니다.')}}function tutorPrompt(){let topic=document.getElementById('tutorTopic').value;let weak=data.filter(x=>rec(x.id)&&rec(x.id).level<=1).slice(0,8).map(x=>x.jp).join(' / ');return `여행 일본어 개인 튜터가 되어줘. 주제: ${topic}. 일본인 직원 역할로 한 문장씩 질문하고 내 대답을 기다려. 초보 수준의 자연스러운 일본어로 시작하고, 내가 막히면 한국어 힌트를 줘. 의미 전달을 우선 평가하고 5턴 후 오답, 자연스러운 대안, 재회상 문제를 제공해. 취약 표현: ${weak||'아직 없음'}. USJ는 제외하고 디즈니씨는 포함해.`}function renderTutor(){view.innerHTML=`<div class="card"><h2>AI 실전 튜터</h2><p>오늘의 취약 표현을 바탕으로 ChatGPT에서 자유 회화를 연습하세요.</p><select id="tutorTopic">${cats.map(c=>`<option>${esc(c)}</option>`).join('')}</select><p><button class="primary" onclick="openTutor()">ChatGPT에서 회화 시작</button></p><button onclick="copyTutor()">회화 프롬프트 복사</button><textarea id="tutorText" readonly hidden></textarea><p class="muted">외부 ChatGPT에서 진행하며 대화 결과는 자동 연동되지 않습니다. API 비용이나 키 입력은 없습니다.</p></div>`}function openTutor(){window.open('https://chatgpt.com/?q='+encodeURIComponent(tutorPrompt()),'_blank','noopener,noreferrer')}async function copyTutor(){let a=document.getElementById('tutorText');a.hidden=false;a.value=tutorPrompt();a.select();try{await navigator.clipboard.writeText(a.value)}catch(e){}}nav();render();</script></body></html>
