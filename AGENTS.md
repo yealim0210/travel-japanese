@@ -44,3 +44,9 @@
 ## 원본 참고
 [SKILL.md](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/ui-ux-pro-max/SKILL.md) · [Quick Reference](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/ui-ux-pro-max/references/quick-reference.md) · [Pro Rules](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/ui-ux-pro-max/references/pro-rules.md)
 이 문서는 프로젝트 적용 지침이며 외부 스킬 설치본 자체가 아니다.
+
+## 세 스킬 통합 적용
+- UI/UX Pro Max는 구조/접근성/성능, Theme Factory는 승인된 색상·폰트 테마, Emil Design Engineering은 인터랙션 세부 품질 담당. 원본 링크는 DESIGN_SYSTEM.md §8 참조.
+- 작업 전 관련 원본을 읽고 사용자 요구와 기존 디자인 시스템을 우선. 원본 분석과 CLI 설치/실행을 구분한다. 스킬 이름을 등록했다고 자동 설치된 것으로 보고하지 않는다.
+- 반복 조작은 즉시 반응, 장식 모션 금지, 버튼 피드백만 짧게, reduced-motion 검사. UI 리뷰는 변경 전/후/이유 표로 보고.
+- lessonDraft, lessonDaily, lessonHistory 및 기존 필드 보호. 새 데이터는 하위 호환으로 추가하고, 이어하기·일일 한도·오답 재출제·복습·백업 복원 검사. 실제 이미지/모바일/배포 검증은 모의 테스트와 분리.
