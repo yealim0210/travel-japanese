@@ -264,3 +264,14 @@ test('all curated replies map to audio assets and play through existing controls
  await page.locator('.reply31').first().getByRole('button',{name:'음성 정지',exact:true}).click();
  await expect(page.locator('.reply31').first().getByRole('button',{name:'음성 듣기',exact:true})).toBeVisible();
 });
+
+test('neutral listening ratings have identical typography, no animation and immediate single scoring',async({page},info)=>{
+ await open(page);await page.evaluate(()=>{go('듣기');start([listening[0],listening[1]],'listen')});
+ await page.getByRole('button',{name:'정답 확인',exact:true}).click();
+ const styles=await page.locator('.rating31 button').evaluateAll(bs=>bs.map(b=>{const s=getComputedStyle(b);return [s.backgroundColor,s.color,s.fontSize,s.fontWeight,s.height,s.transform,s.transitionDuration]}));
+ expect(styles[0]).toEqual(styles[1]);expect(styles[0]).toEqual(['rgb(229, 232, 235)','rgb(51, 61, 75)','16px','500','48px','none','0s']);
+ await screenshot(page,info,'neutral-rating');
+ const result=await page.evaluate(()=>{const b=document.querySelector('.rating31 button:last-child');b.click();b.click();return {pos,attempts:state.records.L0.attempts,revealed}});
+ expect(result).toEqual({pos:1,attempts:1,revealed:false});
+ await expect(page.getByRole('button',{name:'정답 확인',exact:true})).toBeVisible();
+});
