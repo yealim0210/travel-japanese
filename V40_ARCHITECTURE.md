@@ -11,7 +11,7 @@ Development branch: `dev/v40`. Do not promote main without user approval.
 - The historical utterance 持っていません。 retains its explicit missing-ruby exception until pedagogical review.
 
 ## Maintenance and QA
-- From qa/: install the declared test dependency, install Chromium through Playwright, and run npm test. Run content-contract.cjs, learning-contract.cjs and audio-contract.cjs with Node; the audio contract requires FFmpeg.
+- From qa/: run `npm ci`, `npx playwright install --with-deps chromium webkit`, `npm test`, and `npx playwright test --config=webkit.config.cjs`. Run content-contract.cjs, learning-contract.cjs and audio-contract.cjs with Node; the audio contract requires FFmpeg.
 - CI checks syntax and content contracts, decodes mapped audio, runs an initial browser smoke test and then the full regression suite. It stops early after three full-suite failures. Reports and screenshots are retained for 14 days.
 - Keep remaining functioning lesson and feedback wrappers unless a specific maintenance benefit justifies change. Compare outputs and run regression before accepting a refactor.
 - Removed unreachable old daily/integrated learning engines, obsolete skills panel, unused variables and session CSS; retained historical progress fields. Shared lazy-row markup and date validation reduce divergence. Narrow-screen duplicate CSS declarations were removed while preserving final values.
@@ -22,11 +22,15 @@ Development branch: `dev/v40`. Do not promote main without user approval.
 - Workflow 49557123491: unused-code cleanup regression passed.
 - Workflow 49558264351: shared phrase/menu markup regression passed.
 - Workflow 49559015080: shared date validation regression passed (99 browser tests, 216 policy cases, 203 MP3 decodes).
-- Narrow 360px coverage added at 61534bf9e5e51f5b495469a7fbefd58bc8e1f6e6; workflow 49561386585 pending at document update. Expected 132 full-suite cases, not yet verified.
+- Narrow 360px coverage added at 61534bf9e5e51f5b495469a7fbefd58bc8e1f6e6; workflow 49561386585 passed: 132 Chromium cases.
+
+- Workflow 49562413788 (#97): 132 Chromium and 33 WebKit cases; zero npm audit findings.
+- Workflow 49564042058 (#102), commit 5eef926830f3a4ee997872d61ad240949bf310b5: npm ci passed, zero audit findings, 136 Chromium and 34 WebKit tests, 216 policy equivalence cases, 203 MP3 decodes and initial smoke test passed. Regression tests cover single hint rendering across stage transitions and bottom action reachability.
+- QA actions migrated from v4 to v6 with read-only permissions, checkout credentials not persisted and automatic package-manager caching disabled. Application test Node remains 22. New CI pending.
 
 ## Outstanding release gates
-- Latest CI success; dependency lockfile and deterministic installation; dependency security review.
-- WebKit compatibility and mobile visual review. Chromium viewport emulation is not physical-device or Safari verification.
+- Confirm new Node 24 action-runtime CI (workflow updated after #102). Test dependency lockfile, npm ci, WebKit and dependency audit passed in #102.
+- Complete final visual acceptance, including completion icon. Chromium viewport emulation and WebKit are not physical-device or Safari verification.
 - Human listening review of Japanese pronunciation, intonation and content/audio alignment. Successful MP3 decode and browser playback do not establish linguistic quality.
 - Record approved candidate commit, compare production baseline, and obtain explicit deployment approval.
 
