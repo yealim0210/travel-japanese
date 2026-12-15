@@ -20,3 +20,8 @@ Baseline: V39 48c6b610733d3a416c82fac8e08f4287923d0bcf. Production main remains 
 - Learning policy checkpoint: 216 equivalence cases; browser workflow 49536379466 succeeded.
 - Consolidated navigation, rendering, record settings, speaker decoration, phrasebook/kanji/role screen hooks into direct functions. No intended visual change. Browser regression required before release.
 - Remaining: lesson flow wrappers, CSS cascade consolidation, explicit module boundaries and actual expansion/rendering performance QA. Do not promote main without user approval.
+
+## CSS consolidation checkpoint
+- Lesson lifecycle regression 49542142004 passed.
+- Consolidated obsolete root tokens and redundant unconditional declarations; kept media queries, shorthand-sensitive declarations, and existing layout. Added system Japanese font fallback. Visual and browser regression still required.
+- No main promotion. User deleted scheduled continuation; continue interactively.
