@@ -124,9 +124,15 @@ test('current navigation, phrasebook search and settings',async({page})=>{
  await expect(page.locator('#phrasePractice23')).toHaveCount(0);
  await expect(page.locator('#phraseFlash23')).toHaveCount(0);
  await page.locator('#nav button').filter({hasText:'복습'}).click();
- await expect(page.locator('.review-main27')).toContainText('복습할 표현');
+ await expect(page.locator('.review-main27')).toContainText('0개 표현');
+ await expect(page.locator('.review-main27 small')).toHaveCount(0);
+ await expect(page.getByRole('button',{name:'복습하기',exact:true})).toBeDisabled();
  await page.getByRole('button',{name:'회화 카드',exact:true}).click();
+ await expect(page.getByRole('searchbox',{name:'연습 표현 검색'})).toHaveValue('');
+ await expect(page.locator('#practiceStart27')).toBeEnabled();
+ await page.getByRole('searchbox',{name:'연습 표현 검색'}).fill('zzzzzz');
  await expect(page.locator('#practiceStart27')).toBeDisabled();
+ await expect(page.locator('#practiceCount27')).toHaveText('검색 결과가 없어요.');
  await page.getByRole('searchbox',{name:'연습 표현 검색'}).fill('재 고');
  await expect(page.locator('#practiceStart27')).toBeEnabled();
  await expect(page.locator('#practiceCat27')).toHaveValue('쇼핑');
@@ -136,6 +142,7 @@ test('current navigation, phrasebook search and settings',async({page})=>{
  await expect(page.locator('.review-main27')).toBeVisible();
  await page.getByRole('button',{name:'단원별 복습',exact:true}).click();
  await page.getByRole('button',{name:'표현 연습',exact:true}).click();
+ await expect(page.getByRole('searchbox',{name:'연습 표현 검색'})).toHaveValue('');
  await expect(page.locator('#practiceStart27')).toBeEnabled();
  await page.getByRole('button',{name:'내 기록',exact:true}).click();
  await expect(page.locator('#pageTitle25')).toHaveText('내 기록');
@@ -150,4 +157,12 @@ test('current navigation, phrasebook search and settings',async({page})=>{
  await page.getByRole('button',{name:/학습 일정/}).click();
  await expect(page.locator('#start15')).toBeVisible();
  await expect(page.locator('#depart15')).toBeVisible();
+});
+
+test('review count matches speaking and listening queue',async({page})=>{
+ await open(page);
+ await page.evaluate(()=>{state.records[0]={level:1,attempts:1,correct:0,due:'2000-01-01'};state.records.L0={level:1,attempts:1,correct:0,due:'2000-01-01'};state.records[1]={level:4,attempts:1,correct:1,due:'2099-01-01'};save();go('복습')});
+ await expect(page.locator('.review-number27')).toHaveText('2개 표현');
+ await page.getByRole('button',{name:'복습하기',exact:true}).click();
+ expect(await page.evaluate(()=>queue.map(x=>x.id))).toEqual([0,'L0']);
 });
