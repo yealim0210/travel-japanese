@@ -1,0 +1,17 @@
+# V40 migration
+Baseline: V39 48c6b610733d3a416c82fac8e08f4287923d0bcf. Production main remains unchanged until final acceptance.
+
+## Phase 1: content and runtime extraction
+- Ten category packs are the authored content source; curriculum.json contains role sequences, exercises, patterns and diagnosis.
+- build-content.cjs validates and generates the compatibility catalog. Do not edit the generated file.
+- index.html, style.css and app.js preserve the V39 runtime and presentation. This is an intermediate compatibility stage, not a completed rewrite.
+- Preserve all historical IDs, storage key and unknown state fields, original image and audio.
+- Existing orphan legacy utterance 持っていません。 has no ruby mapping; exception explicitly retained pending content review.
+- New pack contract uses synthetic ramen content and does not add public content.
+
+## Remaining work
+- Full regression of extraction before rewriting modules.
+- Consolidate storage, audio, learning and navigation responsibilities; remove wrapper layers with regression evidence.
+- Shared UI and CSS consolidation; data-driven screen and content dispatch.
+- Browser expansion test, migration/backup and accessibility checks, mobile screenshots, final deployment verification.
+- Report authored and generated sizes separately. File splitting alone is not optimization; 100–130k characters is an estimate, not a hard constraint.
