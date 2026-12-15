@@ -26,7 +26,7 @@ jobs:
           done
           docker logs nemo
           exit 1
-      - name: Complete missing 25 clips; verify 139 existing clips
+      - name: Generate 16 signs; verify 164 existing clips
         run: python3 scripts/nemo-v40-batch.py
       - uses: actions/upload-artifact@v6
         if: always()
