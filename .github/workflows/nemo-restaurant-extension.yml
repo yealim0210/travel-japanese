@@ -1,0 +1,51 @@
+name: Nemo restaurant extension
+on:
+  push:
+    branches: [audio/restaurant-v39-20261215]
+    paths: ['.github/workflows/nemo-restaurant-extension.yml']
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install encoder
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+      - name: Start Nemo
+        run: |
+          docker run -d --name nemo -p 127.0.0.1:50121:50121 voicevox/voicevox_nemo_engine:cpu-ubuntu20.04-latest
+          for i in $(seq 1 120); do
+            if curl -fsS http://127.0.0.1:50121/speakers >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          docker logs nemo
+          exit 1
+      - name: Generate and verify new audio
+        run: python3 scripts/nemo-restaurant-extension.py
+      - name: Browser regression
+        working-directory: qa
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          npm test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nemo-restaurant-extension
+          path: |
+            audio/nemo-report.json
+            audio/nemo-report.json
+            qa/playwright-report
+            qa/test-results
+          retention-days: 14
+      - name: Save verified audio on staging branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add audio/
+          git commit -m 'Add verified restaurant audio files'
+          git push origin HEAD:audio/restaurant-v39-20261215
