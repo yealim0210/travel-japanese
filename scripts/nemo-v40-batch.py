@@ -10,7 +10,7 @@ def norm(s):
     s=unicodedata.normalize("NFKC",s)
     s="".join(chr(ord(c)+96) if "ぁ"<=c<="ゖ" else c for c in s if not unicodedata.category(c).startswith(("P","Z")))
     # Normalize only conventional long-vowel spellings, not short/long contrasts.
-    return re.sub("[オコゴソゾトドノホボポモヨロヲ]ウ",lambda m:m[0][0]+"ー",re.sub("[エケゲセゼテデネヘベペメレ]イ",lambda m:m[0][0]+"ー",s))
+    return re.sub("[オコゴソゾトドノホボポモヨロヲョ]ウ",lambda m:m[0][0]+"ー",re.sub("[エケゲセゼテデネヘベペメレ]イ",lambda m:m[0][0]+"ー",s))
 def mora_key(s):
     s=norm(s)
     out=""
@@ -40,12 +40,20 @@ for t in targets:
     r=next(r for r in old if r["file"]==t["file"])
     assert original[r["file"]]==t["sha256"]
     entries.append(dict(kind="candidate",key=r["file"],text=r["text"],reading=refs[r["file"]]["reading"],speaker=10006 if r["id"]!=10006 else 10005,file=f"audio/nemo-batch/candidate-{pathlib.Path(r['file']).name}"))
+previous=json.loads((out/"report.json").read_text())
+assert len(previous)==164
+done={r["file"]:r for r in previous if r["status"]=="generated"}
+assert len(done)==139
+assert all(digest(ROOT/f)==r["sha256"] for f,r in done.items())
 results=[]
 # Candidate readings contain particles. Use original text for engine query;
 # compare with independently reviewed, explicit phonetic strings.
 candidate_keys={"043":"スーツケエスワアズケラレマスカ","051":"ゴトオチゲンテエデスカ","199":"ニホンオネガイシマス"}
 for e in entries:
     p=ROOT/e["file"]
+    if e["file"] in done:
+        results.append(done[e["file"]])
+        continue
     assert not p.exists()
     q=json.loads(api("/audio_query",{"text":e["text"],"speaker":e["speaker"]},post=True))
     actual="".join(m["text"] for ph in q["accent_phrases"] for m in ph["moras"])
@@ -71,7 +79,7 @@ for e in entries:
     subprocess.run(["ffmpeg","-nostdin","-v","error","-xerror","-i",str(p),"-f","null","-"],check=True)
     results.append({**e,"status":"generated","actual":actual,"expected":expected,"seconds":duration,"sha256":digest(p),"accent_phrases":q["accent_phrases"]})
     print("GENERATED",e["key"],e["text"],actual,flush=True)
-    (out/"report.json").write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding="utf-8")
 assert all(digest(ROOT/f)==h for f,h in original.items())
 (out/"report.json").write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding="utf-8")
+assert len(results)==164 and all(r["status"]=="generated" for r in results)
 print(json.dumps({"planned":len(entries),"generated":sum(r["status"]=="generated" for r in results),"reading_review":sum(r["status"]=="reading_review" for r in results),"original_hashes_preserved":len(original)}),flush=True)
