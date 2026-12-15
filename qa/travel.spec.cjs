@@ -216,3 +216,20 @@ test('study controls align and header exit preserves session behavior',async({pa
  await page.evaluate(()=>go('오늘'));await page.locator('button[onclick="startLesson()"]').click();await expect(close).toBeVisible();await close.click();await expect(close).toBeHidden();
  await expect(page.getByRole('button',{name:'이어서 학습하기'})).toBeVisible();
 });
+
+test('listening feedback uses two ratings and meaningful response labels',async({page},info)=>{
+ await open(page);await page.evaluate(()=>{go('듣기');start(listening,'listen')});
+ await page.getByRole('button',{name:'정답 확인',exact:true}).click();
+ await expect(page.locator('.reply31-label')).toHaveText(['긍정','부정']);
+ await expect(page.locator('.rating31 button')).toHaveCount(2);
+ await expect(page.locator('.reply31 .jp')).toHaveText(['はい、お願いします。','いいえ、大丈夫です。']);
+ await screenshot(page,info,'listening-feedback');
+ await page.getByRole('button',{name:'아니요',exact:true}).click();
+ expect(await page.evaluate(()=>state.records.L0.level)).toBe(0);
+ expect(await page.evaluate(()=>queue.filter(x=>x.id==='L0').length)).toBe(2);
+ await page.evaluate(()=>start([listening[8]],'listen'));
+ await page.getByRole('button',{name:'정답 확인',exact:true}).click();
+ await expect(page.locator('.reply31-label')).toHaveText(['두 명','한 명']);
+ await page.getByRole('button',{name:'네',exact:true}).click();
+ expect(await page.evaluate(()=>state.records.L8.correct)).toBe(1);
+});
