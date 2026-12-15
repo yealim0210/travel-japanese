@@ -47,3 +47,8 @@ Development branch: `dev/v40`. Do not promote main without user approval.
 - At pre-release comparison, dev/v40 was 77 commits ahead and zero behind main; 29 changed files, no removed files. Only V40_ARCHITECTURE.md differed from tested commit. Main remained at documented V39 baseline.
 - Technical release candidate accepted; deployment not authorized. Human Japanese listening review of pronunciation, intonation and actual spoken text remains outstanding. MP3 metadata checks and browser tests cannot substitute for human listening. No claim of complete linguistic QA or real-device testing.
 - Before production promotion, obtain explicit approval including disposition of outstanding listening review; verify candidate diff against tested commit and main baseline again. Do not force-push or reset learner storage.
+
+## Integrated audio checkpoint RC2
+- Tested commit 4fcffdd375bd7f569da36f700ac4b50a6321033b, workflow https://github.com/yealim0210/travel-japanese/actions/runs/49661030398 (#113): 372/372 mapped MP3 decodes, 216 learning cases, 136 Chromium, 34 WebKit and smoke passed; dependency audit gate passed. Mapped MP3 total 3,983,652 bytes.
+- 154 kanji and 16 signs share 169 new MP3s (半額 shared). Original 203 MP3s preserved. Ten alternative clips and duplicate sign recording are retained on audio/v40-batch at 93ec0ddb289a9879d00b48f739d120efb6f7737b, not mapped in the application. Historical synthesis evidence remains in audio/nemo-batch/report.json. Optional ASR workflow covers the original 203 only; not a release gate or pronunciation certification.
+- One-off generation CI excluded from dev. Human listening and physical-device verification remain outstanding. No production promotion authorized.
