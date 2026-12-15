@@ -28,10 +28,13 @@ jobs:
       run:
         working-directory: qa
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
+          package-manager-cache: false
       - name: Check JavaScript syntax
         if: ${{ hashFiles('app.js') != '' }}
         run: |
@@ -60,7 +63,7 @@ jobs:
         run: npx playwright test --config=webkit.config.cjs --max-failures=3
       - name: Save reports and screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: tabi-note-qa
           path: |
