@@ -362,3 +362,23 @@ test('V40 pack expansion connects new category, menu and role automatically',asy
  await page.evaluate(()=>go('실전'));await page.locator('.role37 select').selectOption({label:'테스트 교통'});await page.getByRole('button',{name:'예시 답변 보기'}).click();await expect(page.getByText('검수 직원 발화',{exact:true})).toBeVisible();
  expect(await page.evaluate(()=>nemoFiles29['試験'])).toBe('audio/nemo/998.mp3');expect(errors).toEqual([]);
 });
+
+
+test('V40 actual MP3 playback, stop on collapse and no eager media',async({page},info)=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));const requests=[];page.on('request',r=>{if(r.url().endsWith('.mp3'))requests.push(r.url())});
+ await open(page);await page.evaluate(()=>go('표현집'));expect(requests).toEqual([]);
+ const row=page.locator('.phrase-row23:not(.menu-row39)').first();await row.locator('summary').click();
+ const button=row.getByRole('button',{name:'듣기',exact:true});await button.click();
+ await expect.poll(()=>page.evaluate(()=>!!nemoAudio29&&nemoAudio29.readyState>=2)).toBe(true);
+ expect(await page.evaluate(()=>nemoAudio29.duration)).toBeGreaterThan(0);
+ await row.locator('summary').click();await expect.poll(()=>page.evaluate(()=>nemoAudio29===null&&activeSpeech14===null)).toBe(true);
+ expect(requests.length).toBeGreaterThan(0);expect(errors).toEqual([]);
+});
+
+test('V40 render timing and DOM measurement',async({page},info)=>{
+ await open(page);
+ const metrics=await page.evaluate(()=>{const out=[];for(const tab of ['오늘','표현집','한자','실전','진도']){const times=[];for(let i=0;i<7;i++){const t=performance.now();go(tab);document.querySelector('#view').getBoundingClientRect();times.push(performance.now()-t)}times.sort((a,b)=>a-b);out.push({tab,medianMs:times[3],maxMs:times[6],nodes:view.querySelectorAll('*').length})}return {viewport:[innerWidth,innerHeight],screens:out,resources:performance.getEntriesByType('resource').filter(e=>/\.(js|css|webp)$/.test(e.name)).map(e=>({name:e.name.split('/').pop(),transferBytes:e.transferSize,decodedBytes:e.decodedBodySize}))}});
+ await info.attach('render-metrics',{body:JSON.stringify(metrics,null,2),contentType:'application/json'});console.log('V40_RENDER_METRICS '+JSON.stringify(metrics));
+ expect(metrics.screens.every(x=>Number.isFinite(x.medianMs)&&x.nodes>0)).toBe(true);
+ await page.evaluate(()=>go('표현집'));await expect(page.locator('.phrase-row23 .jp')).toHaveCount(0);
+});
