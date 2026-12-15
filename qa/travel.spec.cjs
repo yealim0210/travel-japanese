@@ -269,7 +269,8 @@ test('neutral listening ratings have identical typography, no animation and imme
  await open(page);await page.evaluate(()=>{go('듣기');start([listening[0],listening[1]],'listen')});
  await page.getByRole('button',{name:'정답 확인',exact:true}).click();
  const styles=await page.locator('.rating31 button').evaluateAll(bs=>bs.map(b=>{const s=getComputedStyle(b);return [s.backgroundColor,s.color,s.fontSize,s.fontWeight,s.height,s.transform,s.transitionDuration]}));
- expect(styles[0]).toEqual(styles[1]);expect(styles[0]).toEqual(['rgb(229, 232, 235)','rgb(51, 61, 75)','16px','500','48px','none','0s']);
+ expect(styles[0]).toEqual(styles[1]);expect(styles[0]).toEqual(['rgb(242, 244, 246)','rgb(25, 31, 40)','16px','500','48px','none','0s']);
+ expect(await page.locator('.reply31-group').evaluate(e=>getComputedStyle(e.closest('.card')).backgroundColor)).toBe(styles[0][0]);
  await screenshot(page,info,'neutral-rating');
  const result=await page.evaluate(()=>{const b=document.querySelector('.rating31 button:last-child');b.click();b.click();return {pos,attempts:state.records.L0.attempts,revealed}});
  expect(result).toEqual({pos:1,attempts:1,revealed:false});
