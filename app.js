@@ -231,7 +231,7 @@ function renderCheck13(){stopSpeech14();renderCheck13Body40();decorate14()}
 
 
 /* V15: calendar settings and completion-based lesson scheduling. */
-function validDate15(v){return typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v+'T00:00:00Z'))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v}
+function validDate15(v){return validCalendarDate40(v)}
 function plan15(){let p=state.plan15||{};if(p.departure===null)return {start:validDate15(p.start)?p.start:dateKey(),departure:''};let start=validDate15(p.start)?p.start:'2026-12-12',departure=validDate15(p.departure)?p.departure:'2027-01-21';return start<departure?{start,departure}:{start:'2026-12-12',departure:'2027-01-21'}}
 function gap15(a,b){return Math.round((Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/86400000)}
 function remaining15(){return plan15().departure?Math.max(0,gap15(dateKey(),plan15().departure)):0}
