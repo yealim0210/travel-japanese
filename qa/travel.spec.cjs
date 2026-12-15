@@ -204,3 +204,15 @@ test('Nemo audio uses fixed file, speed, stop and legacy fallback',async({page})
  await page.evaluate(()=>go('진도'));
  await expect(page.getByText('음성 합성: VOICEVOX Nemo',{exact:true})).toBeVisible();
 });
+
+test('study controls align and header exit preserves session behavior',async({page},info)=>{
+ await open(page);await page.evaluate(()=>{go('듣기');start(listening,'listen')});
+ await expect(page.getByText('음성을 듣고 대답해 보세요.',{exact:true})).toBeVisible();
+ const close=page.locator('#studyExit30');await expect(close).toBeVisible();await expect(page.locator('#view button').filter({hasText:'학습 종료'})).toHaveCount(0);
+ const sizes=await page.locator('.study-audio30 button').evaluateAll(bs=>bs.map(b=>({w:b.getBoundingClientRect().width,h:b.getBoundingClientRect().height,y:b.getBoundingClientRect().y})));
+ expect(sizes).toHaveLength(2);expect(Math.abs(sizes[0].w-sizes[1].w)).toBeLessThan(1);expect(sizes[0].h).toBe(48);expect(sizes[1].h).toBe(48);expect(sizes[0].y).toBe(sizes[1].y);
+ const primary=page.getByRole('button',{name:'정답 확인',exact:true});await expect(primary).toHaveClass(/study-primary30/);
+ await screenshot(page,info,'study-controls');await close.click();await expect(close).toBeHidden();
+ await page.evaluate(()=>go('오늘'));await page.locator('button[onclick="startLesson()"]').click();await expect(close).toBeVisible();await close.click();await expect(close).toBeHidden();
+ await expect(page.getByRole('button',{name:'이어서 학습하기'})).toBeVisible();
+});
