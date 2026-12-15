@@ -13,8 +13,10 @@ def norm(s):return "".join(unicodedata.normalize("NFKC",s).split())
 names=["亜咲比 凛","藤田昌代","レナード・ジン","待ち人"]
 samples=[{"text":"すみません。","ko":"실례합니다."},{"text":"ありがとうございます。","ko":"감사합니다."},{"text":"おすすめは何ですか？","ko":"추천 메뉴가 뭔가요?"},{"text":"これを一つと、これを二つお願いします。","ko":"이것 하나와 이것 두 개 주세요."},{"text":"お会計をお願いします。","ko":"계산 부탁드립니다."},{"text":"この電車は三宮に行きますか？","ko":"이 전철은 산노미야에 가나요?"},{"text":"どの出口から出ればいいですか？","ko":"어느 출구로 나가면 되나요?"},{"text":"袋は要りません。","ko":"봉투는 필요 없어요."},{"text":"お弁当は温めますか？","ko":"도시락 데워 드릴까요?"},{"text":"ご注文はお決まりですか？","ko":"주문 정하셨나요?"}]
 selected=[]
+# Official Nemo CV mapping: https://voicevox.hiroshiba.jp/nemo/
+aliases=dict(zip(names,["女声1","女声6","男声1","男声3"]))
 for name in names:
-    matches=[(v,st) for v in voices for st in v["styles"] if norm(name) in norm(v["name"]+" "+st["name"]) and st.get("type","talk")=="talk"]
+    matches=[(v,st) for v in voices for st in v["styles"] if norm(v["name"]) in (norm(name),norm(aliases[name])) and st.get("type","talk")=="talk"]
     if len(matches)!=1:raise RuntimeError(f"Unambiguous voice required: {name}: {matches}")
     v,st=matches[0];selected.append({"name":name,"speaker":v["name"],"style":st["name"],"id":st["id"]})
 (out/"selection.json").write_text(json.dumps(selected,ensure_ascii=False,indent=2),encoding="utf-8")
