@@ -40,10 +40,16 @@ for t in targets:
     r=next(r for r in old if r["file"]==t["file"])
     assert original[r["file"]]==t["sha256"]
     entries.append(dict(kind="candidate",key=r["file"],text=r["text"],reading=refs[r["file"]]["reading"],speaker=10006 if r["id"]!=10006 else 10005,file=f"audio/nemo-batch/candidate-{pathlib.Path(r['file']).name}"))
+# Sign readings: explicit numeric expansions and particles, independently from engine.
+sign_readings=["ざいこぎれじかいにゅうかみてい","おひとりさまいってんまで","せいりけんおおもちのかたのみにゅうじょうかのう","ほんじつかんばい","ぜいこみせんきゅうひゃくはちじゅうえん","ただいままんせきです","ほんじつりんじきゅうぎょう","はんがく","ようれいぞうじゅうどいか","つぎのえきでのりかえ","とっきゅうけんがひつようです","うんてんみあわせ","てにもつあずかり","とうじょうぐちへんこう","ただいまうんえいきゅうしちゅう","さつえいきんし"]
+assert len(catalog["kanjiSigns"])==len(sign_readings)==16
+for i,w in enumerate(catalog["kanjiSigns"]):
+    assert w["id"]==f"S{i}"
+    entries.append(dict(kind="sign",key=w["id"],text=w["jp"],reading=sign_readings[i],speaker=10005,file=f"audio/nemo-batch/{358+i:03}.mp3"))
 previous=json.loads((out/"report.json").read_text())
 assert len(previous)==164
 done={r["file"]:r for r in previous if r["status"]=="generated"}
-assert len(done)==139
+assert len(done)==164
 assert all(digest(ROOT/f)==r["sha256"] for f,r in done.items())
 results=[]
 # Candidate readings contain particles. Use original text for engine query;
@@ -55,7 +61,8 @@ for e in entries:
         results.append(done[e["file"]])
         continue
     assert not p.exists()
-    q=json.loads(api("/audio_query",{"text":e["text"],"speaker":e["speaker"]},post=True))
+    source=e["text"].replace("1,980","千九百八十").replace("10℃","十度").replace("\n","、")
+    q=json.loads(api("/audio_query",{"text":source,"speaker":e["speaker"]},post=True))
     actual="".join(m["text"] for ph in q["accent_phrases"] for m in ph["moras"])
     expected=candidate_keys.get(pathlib.Path(e["key"]).stem,e["reading"]) if e["kind"]=="candidate" else e["reading"]
     # Allow kana fallback for isolated lexical readings only.
@@ -81,5 +88,5 @@ for e in entries:
     print("GENERATED",e["key"],e["text"],actual,flush=True)
 assert all(digest(ROOT/f)==h for f,h in original.items())
 (out/"report.json").write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding="utf-8")
-assert len(results)==164 and all(r["status"]=="generated" for r in results)
+assert len(results)==180 and all(r["status"]=="generated" for r in results)
 print(json.dumps({"planned":len(entries),"generated":sum(r["status"]=="generated" for r in results),"reading_review":sum(r["status"]=="reading_review" for r in results),"original_hashes_preserved":len(original)}),flush=True)
