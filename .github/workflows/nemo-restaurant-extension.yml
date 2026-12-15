@@ -3,6 +3,9 @@ on:
   push:
     branches: [audio/restaurant-v39-20261215]
     paths: ['.github/workflows/nemo-restaurant-extension.yml']
+concurrency:
+  group: restaurant-audio-v39
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
@@ -37,7 +40,6 @@ jobs:
         with:
           name: nemo-restaurant-extension
           path: |
-            audio/nemo-report.json
             audio/nemo-report.json
             qa/playwright-report
             qa/test-results
