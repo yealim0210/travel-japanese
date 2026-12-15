@@ -167,12 +167,24 @@ test('review count matches speaking and listening queue',async({page})=>{
  expect(await page.evaluate(()=>queue.map(x=>x.id))).toEqual([0,'L0']);
 });
 
- test('active review icon has distinct filled arrow and clock',async({page},info)=>{
+test('review outline stays identical and navigation icons align',async({page},info)=>{
  await open(page);
- await page.locator('#nav button').filter({hasText:'복습'}).click();
- const nav=page.locator('#nav button[aria-current="page"]');
- await expect(nav).toHaveText('복습');
- await expect(nav.locator('svg path[fill="currentColor"]')).toHaveCount(2);
- await expect(nav.locator('svg path[stroke="white"]')).toHaveCount(1);
- await screenshot(page,info,'active-review-icon');
- });
+ const review=page.locator('#nav button').filter({hasText:'복습'});
+ const measure=()=>review.locator('svg').evaluate(el=>({markup:el.innerHTML,stroke:getComputedStyle(el).strokeWidth,color:getComputedStyle(el).color,width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height}));
+ const before=await measure();
+ await review.click();
+ await expect(review).toHaveAttribute('aria-current','page');
+ const after=await measure();
+ expect(after.markup).toBe(before.markup);
+ expect(after.stroke).toBe(before.stroke);
+ expect(after.color).not.toBe(before.color);
+ expect(after.width).toBe(before.width);
+ expect(after.height).toBe(before.height);
+ expect(after.width).toBe(25);
+ expect(after.height).toBe(25);
+ await expect(review.locator('svg')).toHaveAttribute('fill','none');
+ const bounds=await page.locator('#nav button svg').evaluateAll(icons=>icons.map(el=>{const b=el.getBoundingClientRect();const p=el.parentElement.getBoundingClientRect();return {w:b.width,h:b.height,top:b.top,dx:b.x+b.width/2-p.x-p.width/2}}));
+ expect(bounds).toHaveLength(5);
+ for(const b of bounds){expect(b.w).toBe(25);expect(b.h).toBe(25);expect(Math.abs(b.dx)).toBeLessThan(1);expect(Math.abs(b.top-bounds[0].top)).toBeLessThan(1);}
+ await screenshot(page,info,'active-review-outline');
+});
