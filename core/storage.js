@@ -34,7 +34,8 @@ function exportRecovery40(){
  if(progressRecovery40?.raw===null||!progressRecovery40)return;
  downloadProgress40(progressRecovery40.raw,'travel-japanese-recovery.txt');
 }
-function validProgressRecord(r){return !!r&&Number.isInteger(r.level)&&r.level>=0&&r.level<=5&&Number.isInteger(r.attempts)&&r.attempts>=0&&Number.isInteger(r.correct)&&r.correct>=0&&r.correct<=r.attempts&&typeof r.due==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.due)&&Number.isFinite(Date.parse(r.due))&&new Date(r.due).toISOString().slice(0,10)===r.due}
+function validCalendarDate40(v){return typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v+'T00:00:00Z'))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v}
+function validProgressRecord(r){return !!r&&Number.isInteger(r.level)&&r.level>=0&&r.level<=5&&Number.isInteger(r.attempts)&&r.attempts>=0&&Number.isInteger(r.correct)&&r.correct>=0&&r.correct<=r.attempts&&validCalendarDate40(r.due)}
 function validProgressSettings40(x,legacy=false){
  if(!x||typeof x!=='object'||Array.isArray(x))return false;
  return (legacy&&!Object.hasOwn(x,'day')||Number.isInteger(x.day)&&x.day>=1&&x.day<=40)
