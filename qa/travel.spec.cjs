@@ -115,7 +115,9 @@ test('current navigation, phrasebook search and settings',async({page})=>{
  await expect(page.locator('#nav button.active svg [fill="currentColor"]').first()).toBeVisible();
  await page.getByRole('button',{name:'표현집',exact:true}).click();
  await expect(page.locator('#pageTitle25')).toHaveText('표현집');
- await expect(page.locator('.phrase-row23')).toHaveCount(107);
+ await expect(page.locator('.phrase-row23:not(.menu-row39)')).toHaveCount(107);
+ await expect(page.locator('.menu-row39')).toHaveCount(35);
+ await expect(page.locator('.menu-group39')).toHaveCount(2);
  await page.getByRole('button',{name:'쇼핑',exact:true}).click();
  await expect(page.locator('.phrase-row23')).toHaveCount(15);
  await page.getByRole('searchbox',{name:'표현 검색'}).fill('재 고');
