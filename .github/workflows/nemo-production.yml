@@ -24,7 +24,7 @@ jobs:
           done
           docker logs nemo
           exit 1
-      - name: Generate and inspect audio
+      - name: Correct flagged readings and inspect audio
         run: python3 scripts/nemo-production.py
       - name: Verify coverage and browser behavior
         working-directory: qa
