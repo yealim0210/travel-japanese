@@ -26,7 +26,7 @@ jobs:
           done
           docker logs nemo
           exit 1
-      - name: Generate 16 signs; verify 164 existing clips
+      - name: Generate signs with explicit reading fallback; preserve prior batch
         run: python3 scripts/nemo-v40-batch.py
       - uses: actions/upload-artifact@v6
         if: always()
