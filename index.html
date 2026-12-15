@@ -106,6 +106,23 @@ nav button:active{transform:none;opacity:.8}
 .phrase-row23 summary{font-size:16px;font-weight:400}
 .phrase-search23 input{font-weight:400}
 .record-summary20{margin-top:0}
+/* V26: quieter answer feedback and higher-contrast speaker actions. */
+.feedback.correct14,.lesson-card .feedback.correct14{background:#EAF6EF;color:var(--ink);border:0}
+.feedback.wrong14,.lesson-card .feedback.wrong14{background:#FFF1F0;color:var(--ink);border:0}
+.feedback.correct14>b{color:var(--success);font-weight:600}
+.feedback.wrong14>b{color:var(--error);font-weight:600}
+.feedback .reading-aid,.feedback .kr-pron{color:var(--muted)}
+.lesson-card .workbook-choices button[data-result="correct"],.lesson-card .workbook-choices button[data-result="wrong"]{border:1px solid transparent}
+.lesson-card .workbook-choices button[data-result="correct"]::before{font-weight:500}
+.audio-line26{display:flex;align-items:center;gap:12px;margin:6px 0}
+.audio-line26>p,.audio-line26>h2{flex:1;min-width:0;margin:0!important;overflow-wrap:anywhere}
+button.speaker26,.workbook button.speaker26,.lesson-card button.speaker26{display:inline-grid;place-items:center;flex:0 0 48px;width:48px;min-width:48px;height:48px;min-height:48px;padding:0;border:0;border-radius:12px;background:#E0E8F0;color:#334E68}
+.speaker26 svg{width:24px;height:24px;pointer-events:none}
+.feedback.correct14 button.speaker26{background:#CFE8D9;color:#216345}
+.feedback.wrong14 button.speaker26{background:#F4DAD7;color:#972D25}
+button.speaker26[aria-pressed="true"]{background:var(--accent);color:#fff}
+.feedback.correct14 button.speaker26[aria-pressed="true"]{background:#216345;color:#fff}
+.feedback.wrong14 button.speaker26[aria-pressed="true"]{background:#972D25;color:#fff}
 </style></head><body><a class="skip" href="#view">학습 내용으로 이동</a><main><header class="toplevel16"><h1 id="pageTitle25">여행 일본어</h1></header><nav id="nav" aria-label="주 메뉴"></nav><section id="view" tabindex="-1" aria-label="학습 내용"></section><footer></footer></main><script>
 const raw=`기초|실례합니다.|すみません。|すみません。
 기초|감사합니다.|ありがとうございます。|ありがとうございます。
@@ -378,7 +395,7 @@ let x=stage==='wordTest'?lessonWordPairs[lessonIndex].x:(stage==='words'?lessonW
 const next='<button class="primary wide" onclick="lessonAdvance()">다음</button>';
 if(stage==='learn'){html+=lessonHeader('1 · 새 표현 배우기',lessonIndex+1,lessonItems.length)+scene(x.cat,false,x)+'<h2>'+esc(x.ko)+'</h2><p class="jp" lang="ja">'+esc(x.jp)+'</p>'+readingBlock(x)+'<p class="muted">'+esc(lessonContexts[x.cat])+'</p><div class="feedback"><b>핵심 문법</b><p>'+esc(lessonNote(x))+'</p>'+kanjiWords.filter(w=>x.jp.includes(w.jp)).slice(0,2).map(w=>'<p><span lang="ja">'+esc(w.jp)+'</span> · '+esc(w.ko)+'</p>').join('')+'</div><div class="row"><button onclick="audio('+x.id+')">음성 듣기</button><button onclick="audio('+x.id+',true)">느리게</button></div><p class="muted">음성을 듣고 두 번 따라 말해 보세요.</p>'+next}
 else if(stage==='words'){html+=lessonHeader('2 · 관련 한자 배우기',lessonIndex+1,lessonWords.length)+'<h2 class="jp" lang="ja">'+esc(x.jp)+'</h2>'+readingBlock(x)+'<p>'+esc(x.ko)+'</p><button onclick="say('+esc(JSON.stringify(x.kana))+')">음성 듣기</button>'+next}
-else if(stage==='practice'){let difficulty=lessonOptions.length===2?'support':lessonOptions.length===4?'challenge':lessonOptions.length===3?'standard':lessonDifficulty(x);let reverse=difficulty==='challenge';if(!lessonOptions.length){let pool=data.filter(y=>y.id!==x.id&&y.ko!==x.ko&&y.jp!==x.jp);let local=shuffleWB(pool.filter(y=>y.cat===x.cat));let others=shuffleWB(pool.filter(y=>y.cat!==x.cat));let count=difficulty==='support'?1:difficulty==='challenge'?3:2;let candidates=[...local,...others].filter((y,i,a)=>a.findIndex(z=>z.ko===y.ko&&z.jp===y.jp)===i).slice(0,count);lessonOptions=shuffleWB([x,...candidates])}let ok=lessonChoice!==null&&lessonOptions[lessonChoice]?.id===x.id;html+=lessonHeader('3 · 뜻과 문장 연습',lessonIndex+1,lessonItems.length)+'<p class="muted">'+({support:'힌트 연습',standard:'기본 연습',challenge:'응용 연습'}[difficulty])+'</p>'+(reverse?'<h2>'+esc(x.ko)+'</h2><p>알맞은 일본어 표현을 고르세요.</p>':'<p class="jp" lang="ja">'+esc(x.jp)+'</p>'+(difficulty==='support'?readingBlock(x):'')+'<p>무슨 뜻인가요?</p>')+'<div class="workbook-choices">'+lessonOptions.map((y,i)=>'<button '+(reverse?'lang="ja" ':'')+(lessonChoice!==null?'disabled ':'')+'aria-pressed="'+(lessonChoice===i)+'" '+(lessonChoice!==null?'data-result="'+(y.id===x.id?'correct':i===lessonChoice?'wrong':'neutral')+'" ':'')+'onclick="lessonAnswer('+i+')">'+esc(reverse?y.jp:y.ko)+(lessonChoice!==null&&y.id===x.id?' · 정답':lessonChoice!==null&&i===lessonChoice?' · 오답':'')+'</button>').join('')+'</div>'+(lessonChoice===null?'':'<div class="feedback" role="status"><b>'+(ok?'정답이에요!':'다시 기억해 보세요.')+'</b><p lang="ja">'+esc(x.jp)+'</p><p>'+esc(x.ko)+'</p>'+readingBlock(x)+'<button onclick="audio('+x.id+')">음성 듣기</button></div>'+next)}
+else if(stage==='practice'){let difficulty=lessonOptions.length===2?'support':lessonOptions.length===4?'challenge':lessonOptions.length===3?'standard':lessonDifficulty(x);let reverse=difficulty==='challenge';if(!lessonOptions.length){let pool=data.filter(y=>y.id!==x.id&&y.ko!==x.ko&&y.jp!==x.jp);let local=shuffleWB(pool.filter(y=>y.cat===x.cat));let others=shuffleWB(pool.filter(y=>y.cat!==x.cat));let count=difficulty==='support'?1:difficulty==='challenge'?3:2;let candidates=[...local,...others].filter((y,i,a)=>a.findIndex(z=>z.ko===y.ko&&z.jp===y.jp)===i).slice(0,count);lessonOptions=shuffleWB([x,...candidates])}let ok=lessonChoice!==null&&lessonOptions[lessonChoice]?.id===x.id;html+=lessonHeader('3 · 뜻과 문장 연습',lessonIndex+1,lessonItems.length)+'<p class="muted">'+({support:'힌트 연습',standard:'기본 연습',challenge:'응용 연습'}[difficulty])+'</p>'+(reverse?'<h2>'+esc(x.ko)+'</h2><p>알맞은 일본어 표현을 고르세요.</p>':'<p class="jp" lang="ja">'+esc(x.jp)+'</p>'+(difficulty==='support'?readingBlock(x):'')+'<p>무슨 뜻인가요?</p>')+'<div class="workbook-choices">'+lessonOptions.map((y,i)=>'<button '+(reverse?'lang="ja" ':'')+(lessonChoice!==null?'disabled ':'')+'aria-pressed="'+(lessonChoice===i)+'" '+(lessonChoice!==null?'data-result="'+(y.id===x.id?'correct':i===lessonChoice?'wrong':'neutral')+'" ':'')+'onclick="lessonAnswer('+i+')">'+esc(reverse?y.jp:y.ko)+(lessonChoice!==null&&i===lessonChoice&&y.id!==x.id?' · 오답':'')+'</button>').join('')+'</div>'+(lessonChoice===null?'':'<div class="feedback" role="status"><b>'+(ok?'정답이에요!':'다시 기억해 보세요.')+'</b><p lang="ja">'+esc(x.jp)+'</p><p>'+esc(x.ko)+'</p>'+readingBlock(x)+'<button onclick="audio('+x.id+')">음성 듣기</button></div>'+next)}
 
 else if(stage==='test'||stage==='retry'){html+=lessonHeader(stage==='test'?'4 · 말하기 연습':'5 · 다시 말하기',lessonIndex+1,(stage==='test'?lessonItems:lessonRetry).length)+'<h2>'+esc(x.ko)+'</h2><p>일본어로 말해 보세요.</p>'+(lessonChoice===null?'<button class="primary wide" onclick="lessonChoice=1;renderLesson()">정답 확인</button>':'<div class="feedback"><p class="jp" lang="ja">'+esc(x.jp)+'</p>'+readingBlock(x)+'<p>'+esc(lessonNote(x))+'</p><button onclick="audio('+x.id+')">음성 듣기</button></div><p class="muted">바로 답했나요?</p><div class="grid">'+[0,1,2].map((n)=>'<button '+(n===2?'class="primary"':'')+' onclick="'+(stage==='test'?'lessonRate':'lessonRetryRate')+'('+n+')">'+['기억 안 남','헷갈림','바로 답함'][n]+'</button>').join('')+'</div>')}
 else if(stage==='wordTest'){let p=lessonWordPairs[lessonIndex];html+=lessonHeader('한자 복습',lessonIndex+1,lessonWordPairs.length)+'<p class="jp" lang="ja">'+esc(x.jp)+'</p><p>'+(p.skill==='meaning'?'무슨 뜻인가요?':'어떻게 읽나요?')+'</p>'+(lessonChoice===null?'<button class="primary wide" onclick="lessonChoice=1;renderLesson()">정답 확인</button>':'<div class="feedback"><p>'+esc(x.ko)+'</p>'+readingBlock(x)+'</div><p class="muted">바로 떠올렸나요?</p><div class="grid">'+[0,1,2].map(n=>'<button onclick="lessonWordRate('+n+')">'+['기억 안 남','헷갈림','바로 답함'][n]+'</button>').join('')+'</div>')}
@@ -534,6 +551,35 @@ const finish22=lessonFinish;lessonFinish=function(){let busy=speechBusy22();fini
 const nextWB22=nextWB;nextWB=function(){let done=wi===wb.length-1,busy=speechBusy22();nextWB22();if(done&&!busy)feedbackTone22('complete')};
 const score22=scoreCheck13;scoreCheck13=function(ok){let done=checkAnswer13!==null&&checkIndex13===checkItems13.length-1,busy=speechBusy22();score22(ok);if(done&&!busy)feedbackTone22('complete')};
 const flash22=rateFlash14;rateFlash14=function(n){let done=flashFace14&&flashIndex14===flashItems14.length-1,busy=speechBusy22();flash22(n);if(done&&!busy)feedbackTone22('complete')};
+
+
+/* V26: compact, accessible audio controls; preserve slow playback and original handlers. */
+const speaker26='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg>';
+const stop26='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>';
+function syncSpeaker26(b){let playing=b.getAttribute('aria-pressed')==='true';b.innerHTML=playing?stop26:speaker26;b.setAttribute('aria-label',playing?'음성 정지':b.dataset.audioLabel26);b.title=playing?'음성 정지':b.dataset.audioLabel26}
+function enhanceAudio26(){
+  view.querySelectorAll('button[onclick^="audio("],button[onclick^="say("]').forEach(b=>{
+    if(b.dataset.audioIcon26)return;
+    let label=b.textContent.trim();
+    if(!/^(?:▶\s*)?(?:음성 듣기|일본어 듣기|듣기|직원 음성|직원 음성 듣기)$/.test(label))return;
+    b.dataset.audioIcon26='1';b.dataset.audioLabel26=label.replace(/^▶\s*/,'');
+    b.dataset.audio14='1';b.classList.add('speaker26');b.setAttribute('aria-pressed','false');syncSpeaker26(b);
+    let panel=b.closest('.feedback,.phrase-row23,.card');
+    if(!panel)return;
+    let jp=Array.from(panel.children).find(el=>el.matches('p[lang="ja"],h2[lang="ja"],p.jp'));
+    // Move only a single standalone playback button; preserve grouped normal/slow buttons.
+    if(jp&&b.parentElement===panel&&!panel.querySelector('.audio-line26')&&!panel.querySelector('button[onclick*=",true)"]')){
+      let row=document.createElement('div');row.className='audio-line26';jp.before(row);row.append(jp,b);
+    }
+  });
+  if(view.querySelector('[data-audio14]')&&!view.querySelector('#audioStatus14'))view.insertAdjacentHTML('beforeend','<p id="audioStatus14" class="audio14" role="status" aria-live="polite"></p>');
+}
+const decorate26=decorate14;decorate14=function(){decorate26();enhanceAudio26();view.querySelectorAll('[data-audio-icon26]').forEach(syncSpeaker26)};
+const status26=audioStatus14;audioStatus14=function(message){status26(message);view.querySelectorAll('[data-audio-icon26]').forEach(syncSpeaker26)};
+const phraseSearch26=updatePhraseSearch;updatePhraseSearch=function(v){phraseSearch26(v);enhanceAudio26()};
+const phraseRender26=renderPhrasebook;renderPhrasebook=function(){phraseRender26();enhanceAudio26()};
+const kanjiRender26=renderKanji;renderKanji=function(){kanjiRender26();enhanceAudio26()};
+const roleRender26=renderRole;renderRole=function(){roleRender26();enhanceAudio26()};
 
 setPron();
 tab='오늘';nav();render();</script></body></html>
