@@ -868,5 +868,411 @@
     "reading": "またあとできます。",
     "id": 10002,
     "file": "audio/nemo/145.mp3"
+  },
+  {
+    "text": "ねぎま",
+    "reading": "ねぎま",
+    "id": 10001,
+    "file": "audio/nemo/146.mp3",
+    "expected_moras": "ネギマ"
+  },
+  {
+    "text": "もも",
+    "reading": "もも",
+    "id": 10002,
+    "file": "audio/nemo/147.mp3",
+    "expected_moras": "モモ"
+  },
+  {
+    "text": "むね",
+    "reading": "むね",
+    "id": 10005,
+    "file": "audio/nemo/148.mp3",
+    "expected_moras": "ムネ"
+  },
+  {
+    "text": "ささみ",
+    "reading": "ささみ",
+    "id": 10006,
+    "file": "audio/nemo/149.mp3",
+    "expected_moras": "ササミ"
+  },
+  {
+    "text": "つくね",
+    "reading": "つくね",
+    "id": 10001,
+    "file": "audio/nemo/150.mp3",
+    "expected_moras": "ツクネ"
+  },
+  {
+    "text": "皮",
+    "reading": "かわ",
+    "id": 10002,
+    "file": "audio/nemo/151.mp3",
+    "expected_moras": "カワ"
+  },
+  {
+    "text": "砂肝",
+    "reading": "すなぎも",
+    "id": 10005,
+    "file": "audio/nemo/152.mp3",
+    "expected_moras": "スナギモ"
+  },
+  {
+    "text": "ハツ",
+    "reading": "ハツ",
+    "id": 10006,
+    "file": "audio/nemo/153.mp3",
+    "expected_moras": "ハツ"
+  },
+  {
+    "text": "レバー",
+    "reading": "レバー",
+    "id": 10001,
+    "file": "audio/nemo/154.mp3",
+    "expected_moras": "レバー"
+  },
+  {
+    "text": "ぼんじり",
+    "reading": "ぼんじり",
+    "id": 10002,
+    "file": "audio/nemo/155.mp3",
+    "expected_moras": "ボンジリ"
+  },
+  {
+    "text": "せせり",
+    "reading": "せせり",
+    "id": 10005,
+    "file": "audio/nemo/156.mp3",
+    "expected_moras": "セセリ"
+  },
+  {
+    "text": "軟骨",
+    "reading": "なんこつ",
+    "id": 10006,
+    "file": "audio/nemo/157.mp3",
+    "expected_moras": "ナンコツ"
+  },
+  {
+    "text": "手羽先",
+    "reading": "てばさき",
+    "id": 10001,
+    "file": "audio/nemo/158.mp3",
+    "expected_moras": "テバサキ"
+  },
+  {
+    "text": "塩",
+    "reading": "しお",
+    "id": 10002,
+    "file": "audio/nemo/159.mp3",
+    "expected_moras": "シオ"
+  },
+  {
+    "text": "タレ",
+    "reading": "タレ",
+    "id": 10005,
+    "file": "audio/nemo/160.mp3",
+    "expected_moras": "タレ"
+  },
+  {
+    "text": "まぐろ",
+    "reading": "まぐろ",
+    "id": 10006,
+    "file": "audio/nemo/161.mp3",
+    "expected_moras": "マグロ"
+  },
+  {
+    "text": "赤身",
+    "reading": "あかみ",
+    "id": 10001,
+    "file": "audio/nemo/162.mp3",
+    "expected_moras": "アカミ"
+  },
+  {
+    "text": "中トロ",
+    "reading": "ちゅうトロ",
+    "id": 10002,
+    "file": "audio/nemo/163.mp3",
+    "expected_moras": "チュートロ"
+  },
+  {
+    "text": "大トロ",
+    "reading": "おおトロ",
+    "id": 10005,
+    "file": "audio/nemo/164.mp3",
+    "expected_moras": "オオトロ"
+  },
+  {
+    "text": "サーモン",
+    "reading": "サーモン",
+    "id": 10006,
+    "file": "audio/nemo/165.mp3",
+    "expected_moras": "サーモン"
+  },
+  {
+    "text": "はまち",
+    "reading": "はまち",
+    "id": 10001,
+    "file": "audio/nemo/166.mp3",
+    "expected_moras": "ワマチ"
+  },
+  {
+    "text": "ぶり",
+    "reading": "ぶり",
+    "id": 10002,
+    "file": "audio/nemo/167.mp3",
+    "expected_moras": "ブリ"
+  },
+  {
+    "text": "鯛",
+    "reading": "たい",
+    "id": 10005,
+    "file": "audio/nemo/168.mp3",
+    "expected_moras": "タイ"
+  },
+  {
+    "text": "ひらめ",
+    "reading": "ひらめ",
+    "id": 10006,
+    "file": "audio/nemo/169.mp3",
+    "expected_moras": "ヒラメ"
+  },
+  {
+    "text": "えんがわ",
+    "reading": "えんがわ",
+    "id": 10001,
+    "file": "audio/nemo/170.mp3",
+    "expected_moras": "エンガワ"
+  },
+  {
+    "text": "しめ鯖",
+    "reading": "しめさば",
+    "id": 10002,
+    "file": "audio/nemo/171.mp3",
+    "expected_moras": "シメサバ"
+  },
+  {
+    "text": "あじ",
+    "reading": "あじ",
+    "id": 10005,
+    "file": "audio/nemo/172.mp3",
+    "expected_moras": "アジ"
+  },
+  {
+    "text": "いか",
+    "reading": "いか",
+    "id": 10006,
+    "file": "audio/nemo/173.mp3",
+    "expected_moras": "イカ"
+  },
+  {
+    "text": "たこ",
+    "reading": "たこ",
+    "id": 10001,
+    "file": "audio/nemo/174.mp3",
+    "expected_moras": "タコ"
+  },
+  {
+    "text": "えび",
+    "reading": "えび",
+    "id": 10002,
+    "file": "audio/nemo/175.mp3",
+    "expected_moras": "エビ"
+  },
+  {
+    "text": "ほたて",
+    "reading": "ほたて",
+    "id": 10005,
+    "file": "audio/nemo/176.mp3",
+    "expected_moras": "ホタテ"
+  },
+  {
+    "text": "うに",
+    "reading": "うに",
+    "id": 10006,
+    "file": "audio/nemo/177.mp3",
+    "expected_moras": "ウニ"
+  },
+  {
+    "text": "いくら",
+    "reading": "いくら",
+    "id": 10001,
+    "file": "audio/nemo/178.mp3",
+    "expected_moras": "イクラ"
+  },
+  {
+    "text": "穴子",
+    "reading": "あなご",
+    "id": 10002,
+    "file": "audio/nemo/179.mp3",
+    "expected_moras": "アナゴ"
+  },
+  {
+    "text": "玉子",
+    "reading": "たまご",
+    "id": 10005,
+    "file": "audio/nemo/180.mp3",
+    "expected_moras": "タマゴ"
+  },
+  {
+    "text": "塩でお願いします。",
+    "reading": "しおでおねがいします。",
+    "id": 10006,
+    "file": "audio/nemo/181.mp3",
+    "expected_moras": "シオデオネガイシマス"
+  },
+  {
+    "text": "タレでお願いします。",
+    "reading": "タレでおねがいします。",
+    "id": 10001,
+    "file": "audio/nemo/182.mp3",
+    "expected_moras": "タレデオネガイシマス"
+  },
+  {
+    "text": "ねぎまを二本お願いします。",
+    "reading": "ねぎまをにほんおねがいします。",
+    "id": 10002,
+    "file": "audio/nemo/183.mp3",
+    "expected_moras": "ネギマオニホンオネガイシマス"
+  },
+  {
+    "text": "焼き鳥の盛り合わせをお願いします。",
+    "reading": "やきとりのもりあわせをおねがいします。",
+    "id": 10005,
+    "file": "audio/nemo/184.mp3",
+    "expected_moras": "ヤキトリノモリアワセオオネガイシマス"
+  },
+  {
+    "text": "一本から注文できますか？",
+    "reading": "いっぽんからちゅうもんできますか？",
+    "id": 10006,
+    "file": "audio/nemo/185.mp3",
+    "expected_moras": "イッポンカラチューモンデキマスカ"
+  },
+  {
+    "text": "よく焼いてください。",
+    "reading": "よくやいてください。",
+    "id": 10001,
+    "file": "audio/nemo/186.mp3",
+    "expected_moras": "ヨクヤイテクダサイ"
+  },
+  {
+    "text": "わさび抜きでお願いします。",
+    "reading": "わさびぬきでおねがいします。",
+    "id": 10002,
+    "file": "audio/nemo/187.mp3",
+    "expected_moras": "ワサビヌキデオネガイシマス"
+  },
+  {
+    "text": "まぐろを二貫お願いします。",
+    "reading": "まぐろをにかんおねがいします。",
+    "id": 10005,
+    "file": "audio/nemo/188.mp3",
+    "expected_moras": "マグロオニカンオネガイシマス"
+  },
+  {
+    "text": "握りの盛り合わせをお願いします。",
+    "reading": "にぎりのもりあわせをおねがいします。",
+    "id": 10006,
+    "file": "audio/nemo/189.mp3",
+    "expected_moras": "ニギリノモリアワセオオネガイシマス"
+  },
+  {
+    "text": "シャリは少なめでお願いします。",
+    "reading": "シャリはすくなめでおねがいします。",
+    "id": 10001,
+    "file": "audio/nemo/190.mp3",
+    "expected_moras": "シャリワスクナメデオネガイシマス"
+  },
+  {
+    "text": "追加注文してもいいですか？",
+    "reading": "ついかちゅうもんしてもいいですか？",
+    "id": 10002,
+    "file": "audio/nemo/191.mp3",
+    "expected_moras": "ツイカチューモンシテモイイデスカ"
+  },
+  {
+    "text": "これは何の魚ですか？",
+    "reading": "これはなんのさかなですか？",
+    "id": 10005,
+    "file": "audio/nemo/192.mp3",
+    "expected_moras": "コレワナンノサカナデスカ"
+  },
+  {
+    "text": "塩とタレ、どちらにしますか？",
+    "reading": "しおとタレ、どちらにしますか？",
+    "id": 10006,
+    "file": "audio/nemo/193.mp3",
+    "expected_moras": "シオトタレドチラニシマスカ"
+  },
+  {
+    "text": "何本にしますか？",
+    "reading": "なんぼんにしますか？",
+    "id": 10001,
+    "file": "audio/nemo/194.mp3",
+    "expected_moras": "ナンボンニシマスカ"
+  },
+  {
+    "text": "盛り合わせはいかがですか？",
+    "reading": "もりあわせはいかがですか？",
+    "id": 10002,
+    "file": "audio/nemo/195.mp3",
+    "expected_moras": "モリアワセワイカガデスカ"
+  },
+  {
+    "text": "わさびは入れてもよろしいですか？",
+    "reading": "わさびはいれてもよろしいですか？",
+    "id": 10005,
+    "file": "audio/nemo/196.mp3",
+    "expected_moras": "ワサビワイレテモヨロシイデスカ"
+  },
+  {
+    "text": "何貫にしますか？",
+    "reading": "なんかんにしますか？",
+    "id": 10006,
+    "file": "audio/nemo/197.mp3",
+    "expected_moras": "ナンカンニシマスカ"
+  },
+  {
+    "text": "シャリの量はいかがしますか？",
+    "reading": "シャリのりょうはいかがしますか？",
+    "id": 10001,
+    "file": "audio/nemo/198.mp3",
+    "expected_moras": "シャリノリョーワイカガシマスカ"
+  },
+  {
+    "text": "二本お願いします。",
+    "reading": "にほんおねがいします。",
+    "id": 10002,
+    "file": "audio/nemo/199.mp3",
+    "expected_moras": "ニホンオネガイシマス"
+  },
+  {
+    "text": "一本お願いします。",
+    "reading": "いっぽんおねがいします。",
+    "id": 10005,
+    "file": "audio/nemo/200.mp3",
+    "expected_moras": "イッポンオネガイシマス"
+  },
+  {
+    "text": "二貫お願いします。",
+    "reading": "にかんおねがいします。",
+    "id": 10006,
+    "file": "audio/nemo/201.mp3",
+    "expected_moras": "ニカンオネガイシマス"
+  },
+  {
+    "text": "一貫お願いします。",
+    "reading": "いっかんおねがいします。",
+    "id": 10001,
+    "file": "audio/nemo/202.mp3",
+    "expected_moras": "イッカンオネガイシマス"
+  },
+  {
+    "text": "普通でお願いします。",
+    "reading": "ふつうでおねがいします。",
+    "id": 10002,
+    "file": "audio/nemo/203.mp3",
+    "expected_moras": "フツーデオネガイシマス"
   }
 ]
