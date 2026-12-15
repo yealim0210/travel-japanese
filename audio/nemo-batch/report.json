@@ -1493,9 +1493,60 @@
     "reading": "じょうしゃけん",
     "speaker": 10005,
     "file": "audio/nemo-batch/232.mp3",
-    "status": "reading_review",
+    "status": "generated",
     "actual": "ジョオシャケン",
-    "expected": "じょうしゃけん"
+    "expected": "じょうしゃけん",
+    "seconds": 0.936,
+    "sha256": "01efb0c9b63c811f98e121ca62f384f30546b476512cba37fa1e2972e66134d2",
+    "accent_phrases": [
+      {
+        "moras": [
+          {
+            "text": "ジョ",
+            "consonant": "j",
+            "consonant_length": 0.0716094896197319,
+            "vowel": "o",
+            "vowel_length": 0.0523088201880455,
+            "pitch": 5.487564563751221
+          },
+          {
+            "text": "オ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "o",
+            "vowel_length": 0.05276282876729965,
+            "pitch": 5.642697811126709
+          },
+          {
+            "text": "シャ",
+            "consonant": "sh",
+            "consonant_length": 0.12012512236833572,
+            "vowel": "a",
+            "vowel_length": 0.06747377663850784,
+            "pitch": 5.669983386993408
+          },
+          {
+            "text": "ケ",
+            "consonant": "k",
+            "consonant_length": 0.08152864128351212,
+            "vowel": "e",
+            "vowel_length": 0.08997216075658798,
+            "pitch": 5.3375725746154785
+          },
+          {
+            "text": "ン",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "N",
+            "vowel_length": 0.11138596385717392,
+            "pitch": 5.230100154876709
+          }
+        ],
+        "accent": 3,
+        "pause_mora": null,
+        "is_interrogative": false
+      }
+    ]
   },
   {
     "kind": "kanji",
@@ -1504,9 +1555,44 @@
     "reading": "じょうしゃ",
     "speaker": 10005,
     "file": "audio/nemo-batch/233.mp3",
-    "status": "reading_review",
+    "status": "generated",
     "actual": "ジョオシャ",
-    "expected": "じょうしゃ"
+    "expected": "じょうしゃ",
+    "seconds": 0.72,
+    "sha256": "2f62d2b81de7244eac025be374c8f792a7679ff0c6c2b06272136c5f3fe0b2e9",
+    "accent_phrases": [
+      {
+        "moras": [
+          {
+            "text": "ジョ",
+            "consonant": "j",
+            "consonant_length": 0.0718219056725502,
+            "vowel": "o",
+            "vowel_length": 0.05932695418596268,
+            "pitch": 5.445785045623779
+          },
+          {
+            "text": "オ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "o",
+            "vowel_length": 0.04898685961961746,
+            "pitch": 5.569215774536133
+          },
+          {
+            "text": "シャ",
+            "consonant": "sh",
+            "consonant_length": 0.1649394929409027,
+            "vowel": "a",
+            "vowel_length": 0.11309411376714706,
+            "pitch": 5.422945499420166
+          }
+        ],
+        "accent": 3,
+        "pause_mora": null,
+        "is_interrogative": false
+      }
+    ]
   },
   {
     "kind": "kanji",
@@ -1831,9 +1917,84 @@
     "reading": "すうりょうげんてい",
     "speaker": 10005,
     "file": "audio/nemo-batch/240.mp3",
-    "status": "reading_review",
-    "actual": "スウリョオゲンテイ",
-    "expected": "すうりょうげんてい"
+    "status": "generated",
+    "actual": "スウリョオゲンテエ",
+    "expected": "すうりょうげんてい",
+    "seconds": 1.224,
+    "sha256": "42224154403d73252cb3c3327a7acdea915e78debb6614bd8ffcaf2c1df02184",
+    "accent_phrases": [
+      {
+        "moras": [
+          {
+            "text": "ス",
+            "consonant": "s",
+            "consonant_length": 0.12837880849838257,
+            "vowel": "u",
+            "vowel_length": 0.044660814106464386,
+            "pitch": 5.673923969268799
+          },
+          {
+            "text": "ウ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "u",
+            "vowel_length": 0.04715629667043686,
+            "pitch": 5.737141132354736
+          },
+          {
+            "text": "リョ",
+            "consonant": "ry",
+            "consonant_length": 0.09991203993558884,
+            "vowel": "o",
+            "vowel_length": 0.06887804716825485,
+            "pitch": 5.749831676483154
+          },
+          {
+            "text": "オ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "o",
+            "vowel_length": 0.04071352630853653,
+            "pitch": 5.721405506134033
+          },
+          {
+            "text": "ゲ",
+            "consonant": "g",
+            "consonant_length": 0.06130891293287277,
+            "vowel": "e",
+            "vowel_length": 0.08338110893964767,
+            "pitch": 5.681493759155273
+          },
+          {
+            "text": "ン",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "N",
+            "vowel_length": 0.09133308380842209,
+            "pitch": 5.5983123779296875
+          },
+          {
+            "text": "テ",
+            "consonant": "t",
+            "consonant_length": 0.049091704189777374,
+            "vowel": "e",
+            "vowel_length": 0.09622111171483994,
+            "pitch": 5.298978805541992
+          },
+          {
+            "text": "エ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "e",
+            "vowel_length": 0.1152295395731926,
+            "pitch": 5.226966381072998
+          }
+        ],
+        "accent": 5,
+        "pause_mora": null,
+        "is_interrogative": false
+      }
+    ]
   },
   {
     "kind": "kanji",
@@ -1842,9 +2003,68 @@
     "reading": "しんしょうひん",
     "speaker": 10005,
     "file": "audio/nemo-batch/241.mp3",
-    "status": "reading_review",
+    "status": "generated",
     "actual": "シンショオヒン",
-    "expected": "しんしょうひん"
+    "expected": "しんしょうひん",
+    "seconds": 1.08,
+    "sha256": "4c062121edf0e9ab6b9a39bf770e37b23989fc6da80cf7ec95605e9c0da77c15",
+    "accent_phrases": [
+      {
+        "moras": [
+          {
+            "text": "シ",
+            "consonant": "sh",
+            "consonant_length": 0.1309279203414917,
+            "vowel": "i",
+            "vowel_length": 0.06407039612531662,
+            "pitch": 5.680037975311279
+          },
+          {
+            "text": "ン",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "N",
+            "vowel_length": 0.05680619925260544,
+            "pitch": 5.732624530792236
+          },
+          {
+            "text": "ショ",
+            "consonant": "sh",
+            "consonant_length": 0.1350536048412323,
+            "vowel": "o",
+            "vowel_length": 0.05553007870912552,
+            "pitch": 5.790136814117432
+          },
+          {
+            "text": "オ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "o",
+            "vowel_length": 0.037916265428066254,
+            "pitch": 5.70310640335083
+          },
+          {
+            "text": "ヒ",
+            "consonant": "h",
+            "consonant_length": 0.11974383145570755,
+            "vowel": "i",
+            "vowel_length": 0.08093184977769852,
+            "pitch": 5.277989864349365
+          },
+          {
+            "text": "ン",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "N",
+            "vowel_length": 0.10812141746282578,
+            "pitch": 5.191360950469971
+          }
+        ],
+        "accent": 3,
+        "pause_mora": null,
+        "is_interrogative": false
+      }
+    ]
   },
   {
     "kind": "kanji",
@@ -2240,9 +2460,52 @@
     "reading": "たいしょう",
     "speaker": 10005,
     "file": "audio/nemo-batch/248.mp3",
-    "status": "reading_review",
+    "status": "generated",
     "actual": "タイショオ",
-    "expected": "たいしょう"
+    "expected": "たいしょう",
+    "seconds": 0.792,
+    "sha256": "a0efe482a71c763c761b6a4262585d83612c4619955805f7c010da21ec4095aa",
+    "accent_phrases": [
+      {
+        "moras": [
+          {
+            "text": "タ",
+            "consonant": "t",
+            "consonant_length": 0.06491217762231827,
+            "vowel": "a",
+            "vowel_length": 0.08528108149766922,
+            "pitch": 5.541827201843262
+          },
+          {
+            "text": "イ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "i",
+            "vowel_length": 0.05595158785581589,
+            "pitch": 5.595285892486572
+          },
+          {
+            "text": "ショ",
+            "consonant": "sh",
+            "consonant_length": 0.1548447608947754,
+            "vowel": "o",
+            "vowel_length": 0.08808178454637527,
+            "pitch": 5.5280938148498535
+          },
+          {
+            "text": "オ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "o",
+            "vowel_length": 0.07600618153810501,
+            "pitch": 5.446182727813721
+          }
+        ],
+        "accent": 4,
+        "pause_mora": null,
+        "is_interrogative": false
+      }
+    ]
   },
   {
     "kind": "kanji",
@@ -2251,9 +2514,68 @@
     "reading": "たいしょうがい",
     "speaker": 10005,
     "file": "audio/nemo-batch/249.mp3",
-    "status": "reading_review",
+    "status": "generated",
     "actual": "タイショオガイ",
-    "expected": "たいしょうがい"
+    "expected": "たいしょうがい",
+    "seconds": 0.984,
+    "sha256": "f237fb084a2cbbe1b86ccb1424dc3da139ede0fcc05082e87468ec1980d9dcea",
+    "accent_phrases": [
+      {
+        "moras": [
+          {
+            "text": "タ",
+            "consonant": "t",
+            "consonant_length": 0.06462197750806808,
+            "vowel": "a",
+            "vowel_length": 0.08288971334695816,
+            "pitch": 5.59332799911499
+          },
+          {
+            "text": "イ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "i",
+            "vowel_length": 0.05398271232843399,
+            "pitch": 5.664578437805176
+          },
+          {
+            "text": "ショ",
+            "consonant": "sh",
+            "consonant_length": 0.13441607356071472,
+            "vowel": "o",
+            "vowel_length": 0.07026220113039017,
+            "pitch": 5.711765289306641
+          },
+          {
+            "text": "オ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "o",
+            "vowel_length": 0.04148726910352707,
+            "pitch": 5.683546543121338
+          },
+          {
+            "text": "ガ",
+            "consonant": "g",
+            "consonant_length": 0.07023072987794876,
+            "vowel": "a",
+            "vowel_length": 0.09806535392999649,
+            "pitch": 5.430025577545166
+          },
+          {
+            "text": "イ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "i",
+            "vowel_length": 0.10389851778745651,
+            "pitch": 5.211070537567139
+          }
+        ],
+        "accent": 4,
+        "pause_mora": null,
+        "is_interrogative": false
+      }
+    ]
   },
   {
     "kind": "kanji",
@@ -3395,9 +3717,68 @@
     "reading": "しょうみきげん",
     "speaker": 10005,
     "file": "audio/nemo-batch/271.mp3",
-    "status": "reading_review",
+    "status": "generated",
     "actual": "ショオミキゲン",
-    "expected": "しょうみきげん"
+    "expected": "しょうみきげん",
+    "seconds": 1.104,
+    "sha256": "73894403ac72a43413ddf31ae9d15c5356508ee1d6eb07034c98b92cfa81ed7e",
+    "accent_phrases": [
+      {
+        "moras": [
+          {
+            "text": "ショ",
+            "consonant": "sh",
+            "consonant_length": 0.14203506708145142,
+            "vowel": "o",
+            "vowel_length": 0.054243557155132294,
+            "pitch": 5.641202449798584
+          },
+          {
+            "text": "オ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "o",
+            "vowel_length": 0.04728388041257858,
+            "pitch": 5.730103969573975
+          },
+          {
+            "text": "ミ",
+            "consonant": "m",
+            "consonant_length": 0.08447685092687607,
+            "vowel": "i",
+            "vowel_length": 0.0741465613245964,
+            "pitch": 5.729907035827637
+          },
+          {
+            "text": "キ",
+            "consonant": "k",
+            "consonant_length": 0.07812943309545517,
+            "vowel": "i",
+            "vowel_length": 0.06471448391675949,
+            "pitch": 5.741940975189209
+          },
+          {
+            "text": "ゲ",
+            "consonant": "g",
+            "consonant_length": 0.05619148164987564,
+            "vowel": "e",
+            "vowel_length": 0.09611592441797256,
+            "pitch": 5.515590190887451
+          },
+          {
+            "text": "ン",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "N",
+            "vowel_length": 0.1268673539161682,
+            "pitch": 5.250236988067627
+          }
+        ],
+        "accent": 4,
+        "pause_mora": null,
+        "is_interrogative": false
+      }
+    ]
   },
   {
     "kind": "kanji",
@@ -3406,9 +3787,68 @@
     "reading": "しょうひきげん",
     "speaker": 10005,
     "file": "audio/nemo-batch/272.mp3",
-    "status": "reading_review",
+    "status": "generated",
     "actual": "ショオヒキゲン",
-    "expected": "しょうひきげん"
+    "expected": "しょうひきげん",
+    "seconds": 1.08,
+    "sha256": "824c405e9118f82474d2068050a8d2345be6880d920eef898459cf470e986806",
+    "accent_phrases": [
+      {
+        "moras": [
+          {
+            "text": "ショ",
+            "consonant": "sh",
+            "consonant_length": 0.13573560118675232,
+            "vowel": "o",
+            "vowel_length": 0.05860377103090286,
+            "pitch": 5.6271233558654785
+          },
+          {
+            "text": "オ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "o",
+            "vowel_length": 0.05282177776098251,
+            "pitch": 5.709498882293701
+          },
+          {
+            "text": "ヒ",
+            "consonant": "h",
+            "consonant_length": 0.08324431627988815,
+            "vowel": "I",
+            "vowel_length": 0.03654521703720093,
+            "pitch": 0.0
+          },
+          {
+            "text": "キ",
+            "consonant": "k",
+            "consonant_length": 0.07598846405744553,
+            "vowel": "i",
+            "vowel_length": 0.06650242954492569,
+            "pitch": 5.718705654144287
+          },
+          {
+            "text": "ゲ",
+            "consonant": "g",
+            "consonant_length": 0.05632846802473068,
+            "vowel": "e",
+            "vowel_length": 0.09528737515211105,
+            "pitch": 5.493535995483398
+          },
+          {
+            "text": "ン",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "N",
+            "vowel_length": 0.12651994824409485,
+            "pitch": 5.2406535148620605
+          }
+        ],
+        "accent": 4,
+        "pause_mora": null,
+        "is_interrogative": false
+      }
+    ]
   },
   {
     "kind": "kanji",
@@ -3417,9 +3857,68 @@
     "reading": "げんざいりょう",
     "speaker": 10005,
     "file": "audio/nemo-batch/273.mp3",
-    "status": "reading_review",
+    "status": "generated",
     "actual": "ゲンザイリョオ",
-    "expected": "げんざいりょう"
+    "expected": "げんざいりょう",
+    "seconds": 0.96,
+    "sha256": "a958544605513437854183bcbf4c2adb1fd1296b5eab9785f54ecdddd5797d24",
+    "accent_phrases": [
+      {
+        "moras": [
+          {
+            "text": "ゲ",
+            "consonant": "g",
+            "consonant_length": 0.03834248334169388,
+            "vowel": "e",
+            "vowel_length": 0.09805161505937576,
+            "pitch": 5.524327754974365
+          },
+          {
+            "text": "ン",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "N",
+            "vowel_length": 0.07894625514745712,
+            "pitch": 5.64667272567749
+          },
+          {
+            "text": "ザ",
+            "consonant": "z",
+            "consonant_length": 0.07064750045537949,
+            "vowel": "a",
+            "vowel_length": 0.0744384154677391,
+            "pitch": 5.689413547515869
+          },
+          {
+            "text": "イ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "i",
+            "vowel_length": 0.04840754717588425,
+            "pitch": 5.6390299797058105
+          },
+          {
+            "text": "リョ",
+            "consonant": "ry",
+            "consonant_length": 0.11125998944044113,
+            "vowel": "o",
+            "vowel_length": 0.08375687152147293,
+            "pitch": 5.343305587768555
+          },
+          {
+            "text": "オ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "o",
+            "vowel_length": 0.06559837609529495,
+            "pitch": 5.193755626678467
+          }
+        ],
+        "accent": 3,
+        "pause_mora": null,
+        "is_interrogative": false
+      }
+    ]
   },
   {
     "kind": "kanji",
@@ -3760,9 +4259,52 @@
     "reading": "ゆうりょう",
     "speaker": 10005,
     "file": "audio/nemo-batch/280.mp3",
-    "status": "reading_review",
+    "status": "generated",
     "actual": "ユウリョオ",
-    "expected": "ゆうりょう"
+    "expected": "ゆうりょう",
+    "seconds": 0.744,
+    "sha256": "d5a2cd209d9bb1ab26e34eb5c4cc3a5ba95f6cbf0f6c4f3a339d61b8706cd889",
+    "accent_phrases": [
+      {
+        "moras": [
+          {
+            "text": "ユ",
+            "consonant": "y",
+            "consonant_length": 0.08617446571588516,
+            "vowel": "u",
+            "vowel_length": 0.044467903673648834,
+            "pitch": 5.5426344871521
+          },
+          {
+            "text": "ウ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "u",
+            "vowel_length": 0.04039096087217331,
+            "pitch": 5.614495277404785
+          },
+          {
+            "text": "リョ",
+            "consonant": "ry",
+            "consonant_length": 0.12413302809000015,
+            "vowel": "o",
+            "vowel_length": 0.09985702484846115,
+            "pitch": 5.547622203826904
+          },
+          {
+            "text": "オ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "o",
+            "vowel_length": 0.06895609945058823,
+            "pitch": 5.388158798217773
+          }
+        ],
+        "accent": 4,
+        "pause_mora": null,
+        "is_interrogative": false
+      }
+    ]
   },
   {
     "kind": "kanji",
@@ -3771,9 +4313,44 @@
     "reading": "むりょう",
     "speaker": 10005,
     "file": "audio/nemo-batch/281.mp3",
-    "status": "reading_review",
+    "status": "generated",
     "actual": "ムリョオ",
-    "expected": "むりょう"
+    "expected": "むりょう",
+    "seconds": 0.672,
+    "sha256": "3436c4ab1868b7ea4606c05bcd1fbb37f1f334e24e5fdadda5799b0f36cb38e1",
+    "accent_phrases": [
+      {
+        "moras": [
+          {
+            "text": "ム",
+            "consonant": "m",
+            "consonant_length": 0.060819245874881744,
+            "vowel": "u",
+            "vowel_length": 0.0606025829911232,
+            "pitch": 5.415469646453857
+          },
+          {
+            "text": "リョ",
+            "consonant": "ry",
+            "consonant_length": 0.11298980563879013,
+            "vowel": "o",
+            "vowel_length": 0.0952414944767952,
+            "pitch": 5.489616870880127
+          },
+          {
+            "text": "オ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "o",
+            "vowel_length": 0.06899970024824142,
+            "pitch": 5.465406894683838
+          }
+        ],
+        "accent": 3,
+        "pause_mora": null,
+        "is_interrogative": false
+      }
+    ]
   },
   {
     "kind": "kanji",
@@ -3782,9 +4359,60 @@
     "reading": "りょうしゅうしょ",
     "speaker": 10005,
     "file": "audio/nemo-batch/282.mp3",
-    "status": "reading_review",
+    "status": "generated",
     "actual": "リョオシュウショ",
-    "expected": "りょうしゅうしょ"
+    "expected": "りょうしゅうしょ",
+    "seconds": 0.936,
+    "sha256": "1aecdcd963e6ea74295e339ea853e4796b3ab7471dd1b5e2f15d111742793c2d",
+    "accent_phrases": [
+      {
+        "moras": [
+          {
+            "text": "リョ",
+            "consonant": "ry",
+            "consonant_length": 0.07989300042390823,
+            "vowel": "o",
+            "vowel_length": 0.04640921205282211,
+            "pitch": 5.527759552001953
+          },
+          {
+            "text": "オ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "o",
+            "vowel_length": 0.055365391075611115,
+            "pitch": 5.626324653625488
+          },
+          {
+            "text": "シュ",
+            "consonant": "sh",
+            "consonant_length": 0.14522695541381836,
+            "vowel": "u",
+            "vowel_length": 0.032388992607593536,
+            "pitch": 5.6261162757873535
+          },
+          {
+            "text": "ウ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "u",
+            "vowel_length": 0.032754331827163696,
+            "pitch": 5.5624308586120605
+          },
+          {
+            "text": "ショ",
+            "consonant": "sh",
+            "consonant_length": 0.15303772687911987,
+            "vowel": "o",
+            "vowel_length": 0.12298693507909775,
+            "pitch": 5.374641418457031
+          }
+        ],
+        "accent": 5,
+        "pause_mora": null,
+        "is_interrogative": false
+      }
+    ]
   },
   {
     "kind": "kanji",
@@ -3793,9 +4421,52 @@
     "reading": "いんりょう",
     "speaker": 10005,
     "file": "audio/nemo-batch/283.mp3",
-    "status": "reading_review",
+    "status": "generated",
     "actual": "インリョオ",
-    "expected": "いんりょう"
+    "expected": "いんりょう",
+    "seconds": 0.72,
+    "sha256": "8ea0be5fc952230be51d741cbf6b0ab5877a54d66b86d613e9f2a35dd5692653",
+    "accent_phrases": [
+      {
+        "moras": [
+          {
+            "text": "イ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "i",
+            "vowel_length": 0.10889003425836563,
+            "pitch": 5.643865585327148
+          },
+          {
+            "text": "ン",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "N",
+            "vowel_length": 0.09038851410150528,
+            "pitch": 5.660782337188721
+          },
+          {
+            "text": "リョ",
+            "consonant": "ry",
+            "consonant_length": 0.09561213105916977,
+            "vowel": "o",
+            "vowel_length": 0.08733528107404709,
+            "pitch": 5.4061055183410645
+          },
+          {
+            "text": "オ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "o",
+            "vowel_length": 0.06202029436826706,
+            "pitch": 5.216933727264404
+          }
+        ],
+        "accent": 1,
+        "pause_mora": null,
+        "is_interrogative": false
+      }
+    ]
   },
   {
     "kind": "kanji",
@@ -3912,9 +4583,68 @@
     "reading": "えいぎょうちゅう",
     "speaker": 10005,
     "file": "audio/nemo-batch/286.mp3",
-    "status": "reading_review",
-    "actual": "エイギョオチュウ",
-    "expected": "えいぎょうちゅう"
+    "status": "generated",
+    "actual": "エエギョオチュウ",
+    "expected": "えいぎょうちゅう",
+    "seconds": 1.008,
+    "sha256": "3e89a63377aa6399145c037ad7a67051185e30e0b91005dfbc32a3b1a83b32d9",
+    "accent_phrases": [
+      {
+        "moras": [
+          {
+            "text": "エ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "e",
+            "vowel_length": 0.09256584197282791,
+            "pitch": 5.513136863708496
+          },
+          {
+            "text": "エ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "e",
+            "vowel_length": 0.12377802282571793,
+            "pitch": 5.615672588348389
+          },
+          {
+            "text": "ギョ",
+            "consonant": "gy",
+            "consonant_length": 0.10565132647752762,
+            "vowel": "o",
+            "vowel_length": 0.05265787988901138,
+            "pitch": 5.623476982116699
+          },
+          {
+            "text": "オ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "o",
+            "vowel_length": 0.04582703858613968,
+            "pitch": 5.578320503234863
+          },
+          {
+            "text": "チュ",
+            "consonant": "ch",
+            "consonant_length": 0.16579854488372803,
+            "vowel": "u",
+            "vowel_length": 0.10340412706136703,
+            "pitch": 5.302887916564941
+          },
+          {
+            "text": "ウ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "u",
+            "vowel_length": 0.038355372846126556,
+            "pitch": 5.207252025604248
+          }
+        ],
+        "accent": 6,
+        "pause_mora": null,
+        "is_interrogative": false
+      }
+    ]
   },
   {
     "kind": "kanji",
@@ -5313,9 +6043,68 @@
     "reading": "とうじょうぐち",
     "speaker": 10005,
     "file": "audio/nemo-batch/312.mp3",
-    "status": "reading_review",
+    "status": "generated",
     "actual": "トオジョオグチ",
-    "expected": "とうじょうぐち"
+    "expected": "とうじょうぐち",
+    "seconds": 1.08,
+    "sha256": "aab3bdddd9248f09c0a0c2a4ce75905c7d86ab3cac018b22d300f2945fb45204",
+    "accent_phrases": [
+      {
+        "moras": [
+          {
+            "text": "ト",
+            "consonant": "t",
+            "consonant_length": 0.06717760115861893,
+            "vowel": "o",
+            "vowel_length": 0.05512890964746475,
+            "pitch": 5.578762531280518
+          },
+          {
+            "text": "オ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "o",
+            "vowel_length": 0.06831573694944382,
+            "pitch": 5.637332439422607
+          },
+          {
+            "text": "ジョ",
+            "consonant": "j",
+            "consonant_length": 0.11358468979597092,
+            "vowel": "o",
+            "vowel_length": 0.07713719457387924,
+            "pitch": 5.611761569976807
+          },
+          {
+            "text": "オ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "o",
+            "vowel_length": 0.046009428799152374,
+            "pitch": 5.5956525802612305
+          },
+          {
+            "text": "グ",
+            "consonant": "g",
+            "consonant_length": 0.05337367206811905,
+            "vowel": "u",
+            "vowel_length": 0.055832065641880035,
+            "pitch": 5.5279035568237305
+          },
+          {
+            "text": "チ",
+            "consonant": "ch",
+            "consonant_length": 0.15007281303405762,
+            "vowel": "i",
+            "vowel_length": 0.09948156028985977,
+            "pitch": 5.248988628387451
+          }
+        ],
+        "accent": 6,
+        "pause_mora": null,
+        "is_interrogative": false
+      }
+    ]
   },
   {
     "kind": "kanji",
@@ -5324,9 +6113,52 @@
     "reading": "とうじょう",
     "speaker": 10005,
     "file": "audio/nemo-batch/313.mp3",
-    "status": "reading_review",
+    "status": "generated",
     "actual": "トオジョオ",
-    "expected": "とうじょう"
+    "expected": "とうじょう",
+    "seconds": 0.768,
+    "sha256": "c7c698d9fe6ade00c3f5c564581b9f82026f2056e83b36d900d9a868853dbad6",
+    "accent_phrases": [
+      {
+        "moras": [
+          {
+            "text": "ト",
+            "consonant": "t",
+            "consonant_length": 0.06748364120721817,
+            "vowel": "o",
+            "vowel_length": 0.06020600348711014,
+            "pitch": 5.574026584625244
+          },
+          {
+            "text": "オ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "o",
+            "vowel_length": 0.06407488137483597,
+            "pitch": 5.627784252166748
+          },
+          {
+            "text": "ジョ",
+            "consonant": "j",
+            "consonant_length": 0.1220133975148201,
+            "vowel": "o",
+            "vowel_length": 0.099309541285038,
+            "pitch": 5.567245006561279
+          },
+          {
+            "text": "オ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "o",
+            "vowel_length": 0.07629954069852829,
+            "pitch": 5.48769474029541
+          }
+        ],
+        "accent": 4,
+        "pause_mora": null,
+        "is_interrogative": false
+      }
+    ]
   },
   {
     "kind": "kanji",
@@ -6015,9 +6847,52 @@
     "reading": "ちょうしょく",
     "speaker": 10005,
     "file": "audio/nemo-batch/326.mp3",
-    "status": "reading_review",
+    "status": "generated",
     "actual": "チョオショク",
-    "expected": "ちょうしょく"
+    "expected": "ちょうしょく",
+    "seconds": 0.864,
+    "sha256": "f8269d1b5c6b6081dd3ea19500944066de8a2e0af9fc1780549f58d6902904b2",
+    "accent_phrases": [
+      {
+        "moras": [
+          {
+            "text": "チョ",
+            "consonant": "ch",
+            "consonant_length": 0.09389800578355789,
+            "vowel": "o",
+            "vowel_length": 0.054957903921604156,
+            "pitch": 5.598580837249756
+          },
+          {
+            "text": "オ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "o",
+            "vowel_length": 0.05163083225488663,
+            "pitch": 5.628486156463623
+          },
+          {
+            "text": "ショ",
+            "consonant": "sh",
+            "consonant_length": 0.1244279071688652,
+            "vowel": "o",
+            "vowel_length": 0.05905099958181381,
+            "pitch": 5.507635593414307
+          },
+          {
+            "text": "ク",
+            "consonant": "k",
+            "consonant_length": 0.10265906900167465,
+            "vowel": "u",
+            "vowel_length": 0.10138040035963058,
+            "pitch": 5.301060676574707
+          }
+        ],
+        "accent": 4,
+        "pause_mora": null,
+        "is_interrogative": false
+      }
+    ]
   },
   {
     "kind": "kanji",
@@ -6026,9 +6901,52 @@
     "reading": "えんちょう",
     "speaker": 10005,
     "file": "audio/nemo-batch/327.mp3",
-    "status": "reading_review",
+    "status": "generated",
     "actual": "エンチョオ",
-    "expected": "えんちょう"
+    "expected": "えんちょう",
+    "seconds": 0.768,
+    "sha256": "1400b1feb681f62f4728129e55eac910f4377337d726fb5a2368356acc07b083",
+    "accent_phrases": [
+      {
+        "moras": [
+          {
+            "text": "エ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "e",
+            "vowel_length": 0.10949534922838211,
+            "pitch": 5.548429012298584
+          },
+          {
+            "text": "ン",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "N",
+            "vowel_length": 0.09981129318475723,
+            "pitch": 5.594470500946045
+          },
+          {
+            "text": "チョ",
+            "consonant": "ch",
+            "consonant_length": 0.11229490488767624,
+            "vowel": "o",
+            "vowel_length": 0.0904502347111702,
+            "pitch": 5.542888164520264
+          },
+          {
+            "text": "オ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "o",
+            "vowel_length": 0.07240302115678787,
+            "pitch": 5.504757404327393
+          }
+        ],
+        "accent": 4,
+        "pause_mora": null,
+        "is_interrogative": false
+      }
+    ]
   },
   {
     "kind": "kanji",
@@ -6099,9 +7017,52 @@
     "reading": "にゅうじょう",
     "speaker": 10005,
     "file": "audio/nemo-batch/329.mp3",
-    "status": "reading_review",
+    "status": "generated",
     "actual": "ニュウジョオ",
-    "expected": "にゅうじょう"
+    "expected": "にゅうじょう",
+    "seconds": 0.768,
+    "sha256": "190c8b575b497791598b20f4fb0a841f2ad1060d8386dfe1ee99b9ff93828649",
+    "accent_phrases": [
+      {
+        "moras": [
+          {
+            "text": "ニュ",
+            "consonant": "ny",
+            "consonant_length": 0.1076236143708229,
+            "vowel": "u",
+            "vowel_length": 0.03862827271223068,
+            "pitch": 5.532960414886475
+          },
+          {
+            "text": "ウ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "u",
+            "vowel_length": 0.04182214289903641,
+            "pitch": 5.600184440612793
+          },
+          {
+            "text": "ジョ",
+            "consonant": "j",
+            "consonant_length": 0.1190699115395546,
+            "vowel": "o",
+            "vowel_length": 0.10301298648118973,
+            "pitch": 5.509268760681152
+          },
+          {
+            "text": "オ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "o",
+            "vowel_length": 0.07852194458246231,
+            "pitch": 5.3616132736206055
+          }
+        ],
+        "accent": 4,
+        "pause_mora": null,
+        "is_interrogative": false
+      }
+    ]
   },
   {
     "kind": "kanji",
@@ -6110,9 +7071,52 @@
     "reading": "たいじょう",
     "speaker": 10005,
     "file": "audio/nemo-batch/330.mp3",
-    "status": "reading_review",
+    "status": "generated",
     "actual": "タイジョオ",
-    "expected": "たいじょう"
+    "expected": "たいじょう",
+    "seconds": 0.768,
+    "sha256": "48362932ef149c3862ecbcdc3526874455f096571e8a961705de121c7db0b8df",
+    "accent_phrases": [
+      {
+        "moras": [
+          {
+            "text": "タ",
+            "consonant": "t",
+            "consonant_length": 0.06575825065374374,
+            "vowel": "a",
+            "vowel_length": 0.09151174873113632,
+            "pitch": 5.535340785980225
+          },
+          {
+            "text": "イ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "i",
+            "vowel_length": 0.07432592660188675,
+            "pitch": 5.584163188934326
+          },
+          {
+            "text": "ジョ",
+            "consonant": "j",
+            "consonant_length": 0.09924318641424179,
+            "vowel": "o",
+            "vowel_length": 0.09106115251779556,
+            "pitch": 5.52455997467041
+          },
+          {
+            "text": "オ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "o",
+            "vowel_length": 0.07625582069158554,
+            "pitch": 5.427480220794678
+          }
+        ],
+        "accent": 4,
+        "pause_mora": null,
+        "is_interrogative": false
+      }
+    ]
   },
   {
     "kind": "kanji",
@@ -6121,9 +7125,68 @@
     "reading": "さいにゅうじょう",
     "speaker": 10005,
     "file": "audio/nemo-batch/331.mp3",
-    "status": "reading_review",
+    "status": "generated",
     "actual": "サイニュウジョオ",
-    "expected": "さいにゅうじょう"
+    "expected": "さいにゅうじょう",
+    "seconds": 1.032,
+    "sha256": "8f28c3c0f8339659297d122a25b8924bd62b8f75874a049a61fd147d91137b8c",
+    "accent_phrases": [
+      {
+        "moras": [
+          {
+            "text": "サ",
+            "consonant": "s",
+            "consonant_length": 0.13035672903060913,
+            "vowel": "a",
+            "vowel_length": 0.08062026649713516,
+            "pitch": 5.600669860839844
+          },
+          {
+            "text": "イ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "i",
+            "vowel_length": 0.06559208780527115,
+            "pitch": 5.6906046867370605
+          },
+          {
+            "text": "ニュ",
+            "consonant": "ny",
+            "consonant_length": 0.12671971321105957,
+            "vowel": "u",
+            "vowel_length": 0.033702053129673004,
+            "pitch": 5.7339768409729
+          },
+          {
+            "text": "ウ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "u",
+            "vowel_length": 0.03257923573255539,
+            "pitch": 5.63770055770874
+          },
+          {
+            "text": "ジョ",
+            "consonant": "j",
+            "consonant_length": 0.12415619939565659,
+            "vowel": "o",
+            "vowel_length": 0.09551537781953812,
+            "pitch": 5.316802501678467
+          },
+          {
+            "text": "オ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "o",
+            "vowel_length": 0.07492733746767044,
+            "pitch": 5.191003799438477
+          }
+        ],
+        "accent": 3,
+        "pause_mora": null,
+        "is_interrogative": false
+      }
+    ]
   },
   {
     "kind": "kanji",
@@ -6132,9 +7195,84 @@
     "reading": "しんちょうせいげん",
     "speaker": 10005,
     "file": "audio/nemo-batch/332.mp3",
-    "status": "reading_review",
-    "actual": "シンチョオセイゲン",
-    "expected": "しんちょうせいげん"
+    "status": "generated",
+    "actual": "シンチョオセエゲン",
+    "expected": "しんちょうせいげん",
+    "seconds": 1.32,
+    "sha256": "2af7feaa7d26989212d7734b4aa0ab89daa3235184cdc6c6a0dc7635a784bc9d",
+    "accent_phrases": [
+      {
+        "moras": [
+          {
+            "text": "シ",
+            "consonant": "sh",
+            "consonant_length": 0.1380549669265747,
+            "vowel": "i",
+            "vowel_length": 0.0598718598484993,
+            "pitch": 5.713073253631592
+          },
+          {
+            "text": "ン",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "N",
+            "vowel_length": 0.08817899972200394,
+            "pitch": 5.745444297790527
+          },
+          {
+            "text": "チョ",
+            "consonant": "ch",
+            "consonant_length": 0.09731832891702652,
+            "vowel": "o",
+            "vowel_length": 0.04826018959283829,
+            "pitch": 5.7351908683776855
+          },
+          {
+            "text": "オ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "o",
+            "vowel_length": 0.038864605128765106,
+            "pitch": 5.685614109039307
+          },
+          {
+            "text": "セ",
+            "consonant": "s",
+            "consonant_length": 0.1192668154835701,
+            "vowel": "e",
+            "vowel_length": 0.06078844517469406,
+            "pitch": 5.639471530914307
+          },
+          {
+            "text": "エ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "e",
+            "vowel_length": 0.06830600649118423,
+            "pitch": 5.579224586486816
+          },
+          {
+            "text": "ゲ",
+            "consonant": "g",
+            "consonant_length": 0.06612608581781387,
+            "vowel": "e",
+            "vowel_length": 0.09546748548746109,
+            "pitch": 5.489813327789307
+          },
+          {
+            "text": "ン",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "N",
+            "vowel_length": 0.12185143679380417,
+            "pitch": 5.203221797943115
+          }
+        ],
+        "accent": 7,
+        "pause_mora": null,
+        "is_interrogative": false
+      }
+    ]
   },
   {
     "kind": "kanji",
@@ -6767,9 +7905,60 @@
     "reading": "ひじょうぐち",
     "speaker": 10005,
     "file": "audio/nemo-batch/345.mp3",
-    "status": "reading_review",
+    "status": "generated",
     "actual": "ヒジョオグチ",
-    "expected": "ひじょうぐち"
+    "expected": "ひじょうぐち",
+    "seconds": 1.032,
+    "sha256": "32352cf69866b518740d454481e34363cb03ff7b48e79da430647b7424218754",
+    "accent_phrases": [
+      {
+        "moras": [
+          {
+            "text": "ヒ",
+            "consonant": "h",
+            "consonant_length": 0.08617381006479263,
+            "vowel": "i",
+            "vowel_length": 0.061362288892269135,
+            "pitch": 5.443321704864502
+          },
+          {
+            "text": "ジョ",
+            "consonant": "j",
+            "consonant_length": 0.09412852674722672,
+            "vowel": "o",
+            "vowel_length": 0.07942823320627213,
+            "pitch": 5.583902835845947
+          },
+          {
+            "text": "オ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "o",
+            "vowel_length": 0.047868676483631134,
+            "pitch": 5.615114688873291
+          },
+          {
+            "text": "グ",
+            "consonant": "g",
+            "consonant_length": 0.0559769943356514,
+            "vowel": "u",
+            "vowel_length": 0.05600740760564804,
+            "pitch": 5.390646457672119
+          },
+          {
+            "text": "チ",
+            "consonant": "ch",
+            "consonant_length": 0.15006986260414124,
+            "vowel": "i",
+            "vowel_length": 0.09948156028985977,
+            "pitch": 5.08903694152832
+          }
+        ],
+        "accent": 2,
+        "pause_mora": null,
+        "is_interrogative": false
+      }
+    ]
   },
   {
     "kind": "kanji",
@@ -6856,9 +8045,44 @@
     "reading": "こしょう",
     "speaker": 10005,
     "file": "audio/nemo-batch/347.mp3",
-    "status": "reading_review",
+    "status": "generated",
     "actual": "コショオ",
-    "expected": "こしょう"
+    "expected": "こしょう",
+    "seconds": 0.72,
+    "sha256": "0d38af1fee5fb98d4b76ef50bb6e8d58956c496a364ad5c7818bcaf5b63c7fba",
+    "accent_phrases": [
+      {
+        "moras": [
+          {
+            "text": "コ",
+            "consonant": "k",
+            "consonant_length": 0.0685071125626564,
+            "vowel": "o",
+            "vowel_length": 0.06101454049348831,
+            "pitch": 5.430426597595215
+          },
+          {
+            "text": "ショ",
+            "consonant": "sh",
+            "consonant_length": 0.14196103811264038,
+            "vowel": "o",
+            "vowel_length": 0.1048404648900032,
+            "pitch": 5.584243297576904
+          },
+          {
+            "text": "オ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "o",
+            "vowel_length": 0.07924515753984451,
+            "pitch": 5.5196452140808105
+          }
+        ],
+        "accent": 3,
+        "pause_mora": null,
+        "is_interrogative": false
+      }
+    ]
   },
   {
     "kind": "kanji",
@@ -7275,9 +8499,52 @@
     "reading": "びょういん",
     "speaker": 10005,
     "file": "audio/nemo-batch/356.mp3",
-    "status": "reading_review",
+    "status": "generated",
     "actual": "ビョオイン",
-    "expected": "びょういん"
+    "expected": "びょういん",
+    "seconds": 0.792,
+    "sha256": "00d9afbb7639a4906c06d9f205db0658f202268f41ef71c2b4e3e59efa8db6e2",
+    "accent_phrases": [
+      {
+        "moras": [
+          {
+            "text": "ビョ",
+            "consonant": "by",
+            "consonant_length": 0.10448185354471207,
+            "vowel": "o",
+            "vowel_length": 0.09071030467748642,
+            "pitch": 5.531368732452393
+          },
+          {
+            "text": "オ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "o",
+            "vowel_length": 0.08449653536081314,
+            "pitch": 5.617145538330078
+          },
+          {
+            "text": "イ",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "i",
+            "vowel_length": 0.11749761551618576,
+            "pitch": 5.546597003936768
+          },
+          {
+            "text": "ン",
+            "consonant": null,
+            "consonant_length": null,
+            "vowel": "N",
+            "vowel_length": 0.12896043062210083,
+            "pitch": 5.438116550445557
+          }
+        ],
+        "accent": 4,
+        "pause_mora": null,
+        "is_interrogative": false
+      }
+    ]
   },
   {
     "kind": "kanji",
