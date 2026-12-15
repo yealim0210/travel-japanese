@@ -8,15 +8,15 @@ function build(packs,cfg,{checkAudio=true}={}){
  function lex(x){text(x.jp,'Japanese text');const runs=x.jp.match(/[\p{Script=Han}々]+/gu)||[];
  if(x.ruby){assert.deepEqual(x.ruby.map(r=>r[0]),runs,'ruby spans '+x.jp);for(const [,r] of x.ruby)assert(/^[ぁ-ゖー]+$/.test(r),'ruby reading '+x.jp);if(Object.hasOwn(rubyMap38,x.jp))assert.deepEqual(rubyMap38[x.jp],x.ruby);rubyMap38[x.jp]=x.ruby}
  else if(runs.length)assert(x.legacyMissingRuby===true,'missing ruby '+x.jp);
- if(x.audio){assert(/^audio\/nemo\/\d+\.mp3$/.test(x.audio),'audio path');if(Object.hasOwn(nemoFiles29,x.jp))assert.equal(nemoFiles29[x.jp],x.audio);nemoFiles29[x.jp]=x.audio;if(checkAudio)assert(fs.statSync(path.join(root,x.audio)).size>500,'audio '+x.audio)}}
+ if(x.audio){assert(/^audio\/(?:nemo(?:-batch)?\/\d+|nemo-generated\/[a-f0-9]{24})\.mp3$/.test(x.audio),'audio path');if(Object.hasOwn(nemoFiles29,x.jp))assert.equal(nemoFiles29[x.jp],x.audio);nemoFiles29[x.jp]=x.audio;if(checkAudio)assert(fs.statSync(path.join(root,x.audio)).size>500,'audio '+x.audio)}}
  for(const p of packs){text(p.id,'pack');assert(!pids.has(p.id),'duplicate pack');pids.add(p.id);for(const x of p.items){assert(types.includes(x.type),'type');assert.equal(x.cat,p.category);assert(x.type==='phrase'?Number.isSafeInteger(x.id)&&x.id>=0:typeof x.id==='string'&&/^[A-Za-z][A-Za-z0-9_-]*$/.test(x.id)&&!Object.hasOwn(Object.prototype,x.id),'unsafe content ID');assert(!ids.has(String(x.id)),'duplicate ID');ids.add(String(x.id));assert(Number.isInteger(x.order)&&x.order>=0,'order');text(x.ko,'meaning');text(x.kana,'kana');lex(x);
- if(['phrase','listening','variant','menu'].includes(x.type))text(x.audio,'audio');
+ text(x.audio,'audio');
  if(x.type==='phrase'){text(x.group,'group');assert(Number.isInteger(x.phraseOrder),'phrase order')}
  if(x.type==='menu')text(x.group,'menu group');
  if(x.replies){assert(['listening','variant'].includes(x.type));replyData32[x.id]=x.replies.map(r=>{text(r.label,'reply label');text(r.ko,'reply meaning');text(r.kana,'reply kana');lex(r);text(r.audio,'reply audio');return [r.label,r.jp,r.kana,r.ko]})}byType[x.type].push(x)}}
  for(const x of [...cfg.patterns,...cfg.extras])lex(x);
  for(const [t,items] of Object.entries(byType)){items.sort((a,b)=>a.order-b.order);assert.equal(new Set(items.map(x=>x.order)).size,items.length,'duplicate order '+t)}
- const project=({type,order,ruby,audio,replies,phraseOrder,legacyMissingRuby,...x})=>{if(type==='phrase')delete x.group;return x};
+ const project=({type,order,ruby,audio,replies,phraseOrder,legacyMissingRuby,audioReading,audioSource,audioSpeaker,...x})=>{if(type==='phrase')delete x.group;return x};
  const data=byType.phrase.map(project),listening=byType.listening.map(project),variantTurns13=byType.variant.map(project),kanjiWords=byType.kanji.map(project),kanjiSigns=byType.sign.map(project),menu39=byType.menu.map(project);
  const cats=[...new Set([...cfg.categories,...data.map(x=>x.cat),...menu39.map(x=>x.cat)])];
  const phraseGroups23=cats.map(cat=>{const gs=new Map();for(const x of byType.phrase.filter(x=>x.cat===cat).sort((a,b)=>a.phraseOrder-b.phraseOrder)){if(!gs.has(x.group))gs.set(x.group,[]);gs.get(x.group).push(x.id)}return [cat,[...gs]]}).filter(x=>x[1].length);
