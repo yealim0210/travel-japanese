@@ -46,13 +46,13 @@ jobs:
           node ../tools/build-content.cjs --check
           node content-contract.cjs
           node learning-contract.cjs
+      - name: Install audio tools
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
       - name: Verify reusable audio planner offline
         if: ${{ hashFiles('tools/nemo-produce.py') != '' }}
         run: python3 -B nemo-producer-contract.py
       - name: Decode all mapped MP3 files
-        run: |
-          command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
-          node audio-contract.cjs
+        run: node audio-contract.cjs
       - run: npm ci --no-audit --no-fund
       - name: Capture resolved dependency lock and security audit
         run: |
