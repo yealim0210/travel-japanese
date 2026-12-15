@@ -36,6 +36,7 @@ jobs:
         run: |
           node ../tools/build-content.cjs --check
           node content-contract.cjs
+          node learning-contract.cjs
       - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - run: npm test
