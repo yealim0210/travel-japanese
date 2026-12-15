@@ -12,6 +12,7 @@ on:
       - 'ui/**'
       - '*.webp'
       - 'qa/**'
+      - 'audio/**'
       - '.github/workflows/qa.yml'
   workflow_dispatch:
 concurrency:
@@ -37,6 +38,10 @@ jobs:
           node ../tools/build-content.cjs --check
           node content-contract.cjs
           node learning-contract.cjs
+      - name: Decode all mapped MP3 files
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          node audio-contract.cjs
       - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - run: npm test
