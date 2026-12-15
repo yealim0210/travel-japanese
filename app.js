@@ -81,7 +81,7 @@ function menuRow39(x){return '<details class="phrase-row23 menu-row39" data-lazy
 function menuBody40(x){return '<p class="jp" lang="ja">'+ruby38(x.jp)+'</p>'+readingBlock(x)+'<button onclick="say('+esc(JSON.stringify(x.jp))+')">듣기</button>'}
 function phraseResults(){let core=phraseResultsCore39(),q=phraseNorm23(phraseQuery),items=menu39.filter(x=>(filter==='전체'||x.cat===filter)&&(!q||phraseScore23(x,q)<3||phraseNorm23(x.group).includes(q)));if(!items.length)return core;if(q){if(!filteredPhrases().length)core='';return core+'<div class="card phrase-group23"><h3>메뉴 단어 · '+items.length+'개</h3>'+items.map(menuRow39).join('')+'</div>'}const groups=new Map();for(const x of items){const key=JSON.stringify([x.cat,x.group]);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(x)}return (filteredPhrases().length?core:'')+[...groups.values()].map(xs=>{let {cat,group:g}=xs[0];return '<details class="card menu-group39"><summary>'+esc(g)+' · 메뉴 '+xs.length+'개</summary>'+xs.map(menuRow39).join('')+'<button class="wide" onclick="openMenu39('+esc(JSON.stringify(g))+','+esc(JSON.stringify(cat))+')">메뉴 카드 연습</button></details>'}).join('')}
 function openMenu39(g,cat=filter){openFlash14('phrase',menu39.filter(x=>x.group===g&&(cat==='전체'||x.cat===cat)));}
-function updatePhraseSearch(v){phraseQuery=v;document.getElementById('phraseResults').innerHTML=phraseResults();enhanceAudio26()}
+function updatePhraseSearch(v){stopSpeech14();phraseQuery=v;document.getElementById('phraseResults').innerHTML=phraseResults();enhanceAudio26()}
 
 function choosePhrase23(i){let cat=['전체',...cats][i];if(!cat)return;filter=cat;renderPhrasebook();let active=document.querySelector('.phrase-tabs23 [aria-pressed="true"]');active?.scrollIntoView?.({block:'nearest',inline:'nearest'})}
 function renderPhrasebook(){view.innerHTML='<div class="phrase-tools23"><div class="phrase-search23"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input class="searchfield" id="phraseSearch" type="search" aria-label="표현 검색" placeholder="표현 검색" value="'+esc(phraseQuery)+'" oninput="updatePhraseSearch(this.value)"></div><div class="phrase-tabs23" role="group" aria-label="상황 선택">'+['전체',...cats].map((c,i)=>'<button aria-pressed="'+(filter===c)+'" onclick="choosePhrase23('+i+')">'+esc(c)+'</button>').join('')+'</div></div><div id="phraseResults">'+phraseResults()+'</div>';let active=view.querySelector('.phrase-tabs23 [aria-pressed="true"]');if(active){let rail=active.parentElement;rail.scrollLeft=Math.max(0,active.offsetLeft-rail.offsetLeft-8)};enhanceAudio26()}
@@ -355,7 +355,7 @@ function rateRecall38(n,b){if(!revealed||!b.isConnected||b.disabled||String(queu
 
 function fillDetails40(detail){
  if(!detail.matches('details[data-lazy40]'))return;
- if(!detail.open){if(activeSpeech14&&detail.contains(activeSpeech14))stopSpeech14();while(detail.children.length>1)detail.lastElementChild.remove();delete detail.dataset.loaded40;return}
+ if(!detail.open){if(activeSpeech14&&Array.from(detail.querySelectorAll('button[onclick]')).some(b=>b.getAttribute('onclick')===activeSpeech14))stopSpeech14();while(detail.children.length>1)detail.lastElementChild.remove();delete detail.dataset.loaded40;return}
  if(detail.dataset.loaded40)return;
  const kind=detail.dataset.lazy40,id=detail.dataset.item40;
  let html='';
