@@ -138,8 +138,8 @@ def integrate(out):
     builder=pathlib.Path(__file__).resolve().with_name("build-content.cjs")
     js="const fs=require('node:fs'),{build,output}=require(process.argv[1]);const x=JSON.parse(fs.readFileSync(0,'utf8'));process.stdout.write(output(build(x.packs,x.cfg,{checkAudio:false})));"
     generated=subprocess.check_output(["node","-e",js,str(builder)],input=json.dumps({"packs":packs,"cfg":cfg},ensure_ascii=False).encode())
-    updates_bytes={p:(json.dumps(v,ensure_ascii=False,indent=2)+"\\n").encode() for p,v in updates.items()}
-    if entries:updates_bytes[manifest]=(json.dumps(list(evidence.values()),ensure_ascii=False,indent=2)+"\\n").encode()
+    updates_bytes={p:(json.dumps(v,ensure_ascii=False,indent=2)+"\n").encode() for p,v in updates.items()}
+    if entries:updates_bytes[manifest]=(json.dumps(list(evidence.values()),ensure_ascii=False,indent=2)+"\n").encode()
     updates_bytes[content/"catalog.generated.js"]=generated
     # Keep originals in memory; rollback on an ordinary write or validation failure.
     originals={p:p.read_bytes() if p.exists() else None for p in updates_bytes}
