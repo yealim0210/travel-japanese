@@ -9,6 +9,7 @@ function readProgress(){
   raw=localStorage.getItem(key);
   if(raw===null)return {state:defaultState(),legacy:false};
   const x=JSON.parse(raw);
+  if(!validProgressSettings40(x,true))throw Error('invalid stored settings');
   if(!x||!x.records||typeof x.records!=='object'||Array.isArray(x.records))throw Error('invalid stored records');
   if(x.kanjiRecords!==undefined&&(!x.kanjiRecords||typeof x.kanjiRecords!=='object'||Array.isArray(x.kanjiRecords)))throw Error('invalid stored kanji records');
   if(Object.values(x.records).some(r=>!validProgressRecord(r))||Object.values(x.kanjiRecords||{}).some(r=>!validProgressRecord(r)))throw Error('invalid stored record');
@@ -33,9 +34,15 @@ function exportRecovery40(){
  if(progressRecovery40?.raw===null||!progressRecovery40)return;
  downloadProgress40(progressRecovery40.raw,'travel-japanese-recovery.txt');
 }
-function validProgressRecord(r){return !!r&&Number.isInteger(r.level)&&r.level>=0&&r.level<=5&&Number.isInteger(r.attempts)&&r.attempts>=0&&Number.isInteger(r.correct)&&r.correct>=0&&r.correct<=r.attempts&&/^\d{4}-\d{2}-\d{2}$/.test(r.due)}
+function validProgressRecord(r){return !!r&&Number.isInteger(r.level)&&r.level>=0&&r.level<=5&&Number.isInteger(r.attempts)&&r.attempts>=0&&Number.isInteger(r.correct)&&r.correct>=0&&r.correct<=r.attempts&&typeof r.due==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.due)&&Number.isFinite(Date.parse(r.due))&&new Date(r.due).toISOString().slice(0,10)===r.due}
+function validProgressSettings40(x,legacy=false){
+ if(!x||typeof x!=='object'||Array.isArray(x))return false;
+ return (legacy&&!Object.hasOwn(x,'day')||Number.isInteger(x.day)&&x.day>=1&&x.day<=40)
+ &&(legacy&&!Object.hasOwn(x,'minutes')||[15,30,60].includes(x.minutes))
+ &&(!Object.hasOwn(x,'completed15')||Number.isSafeInteger(x.completed15)&&x.completed15>=0&&x.completed15<=40);
+}
 function validateProgress(x,phraseIds,wordIds){
- if(!x||!x.records||typeof x.records!=='object'||Array.isArray(x.records)||!Number.isInteger(x.day)||x.day<1||x.day>40||![15,30,60].includes(x.minutes))throw Error('invalid progress');
+ if(!x||!x.records||typeof x.records!=='object'||Array.isArray(x.records)||!validProgressSettings40(x))throw Error('invalid progress');
  for(const [id,r] of Object.entries(x.records))if(!phraseIds.has(id)||!validProgressRecord(r))throw Error('invalid record');
  if(x.kanjiRecords!==undefined){if(!x.kanjiRecords||typeof x.kanjiRecords!=='object'||Array.isArray(x.kanjiRecords))throw Error('invalid kanji records');for(const [id,r] of Object.entries(x.kanjiRecords))if(!wordIds.has(id)||!validProgressRecord(r))throw Error('invalid kanji record')}
  return x;
