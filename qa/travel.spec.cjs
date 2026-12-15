@@ -391,9 +391,11 @@ test('V40 damaged stored progress cannot be silently overwritten',async({page})=
  expect(await page.evaluate(()=>writeProgress(defaultState()))).toBe(false);
  expect(await page.evaluate(key=>localStorage.getItem(key),key)).toBe(raw);
  const download=page.waitForEvent('download');await page.getByRole('button',{name:'원본 기록 내보내기'}).click();expect((await download).suggestedFilename()).toBe('travel-japanese-recovery.txt');
- page.on('dialog',d=>d.accept());
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.locator('#restore20').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({records:{},day:1,minutes:30,custom:'keep'}))});
- await expect.poll(()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)).custom,key)).toBe('keep');
+ await expect.poll(()=>page.evaluate(key=>{try{return JSON.parse(localStorage.getItem(key))?.custom??null}catch{return null}},key)).toBe('keep');
  expect(await page.evaluate(key=>localStorage.getItem(key+'_recovery'),key)).toBe(raw);
  await expect(page.getByText('학습 기록 확인 필요')).toHaveCount(0);
+ await page.reload();await expect(page.locator('#nav button')).toHaveCount(5);
+ expect(await page.evaluate(()=>state.custom)).toBe('keep');expect(errors).toEqual([]);
 });
