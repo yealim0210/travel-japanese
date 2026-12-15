@@ -1,12 +1,12 @@
 const {test,expect}=require('@playwright/test');
 const key='travelJapanese40_v1';
 const live='https://yealim0210.github.io/travel-japanese/';
-test.beforeEach(async({page})=>{page.on('dialog',d=>d.accept());});
+test.beforeEach(async({page})=>{page.setDefaultTimeout(8000);page.on('dialog',d=>d.accept());});
 async function screenshot(page,info,name){await page.screenshot({path:info.outputPath(name+'.png'),fullPage:true});}
 async function open(page){await page.goto('/index.html',{waitUntil:'domcontentloaded'});await expect(page.locator('#view')).toContainText('학습');}
 async function layout(page){expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();await expect(page.locator('#nav button')).toHaveCount(5);const bad=await page.locator('#nav button').evaluateAll(bs=>bs.filter(b=>b.getBoundingClientRect().height<44||b.getBoundingClientRect().width<44).length);expect(bad).toBe(0);}
 test('mobile UI, navigation, JS errors',async({page},info)=>{const errors=[];page.on('pageerror',e=>errors.push(e.message));await open(page);await layout(page);await screenshot(page,info,'home');for(const t of ['복습','한자','실전','듣기','AI 튜터','표현집','진도','진단']){await page.evaluate(t=>go(t),t);await expect(page.locator('#view')).not.toBeEmpty();await layout(page);}await screenshot(page,info,'diagnosis');expect(errors).toEqual([]);});
-test('lesson, reload, retry, daily limit and legacy records',async({page},info)=>{const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.addInitScript(({key})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({records:{94:{level:3,attempts:4,correct:3,due:'2099-01-01',custom:'keep'}},day:1,minutes:30,custom:'keep'}))},{key});await open(page);await page.locator('button[onclick="startLesson()"]').click();await expect(page.locator('#view')).toContainText('새 표현 배우기');await screenshot(page,info,'learn');await page.getByRole('button',{name:'다음',exact:true}).click();await page.reload();await page.getByRole('button',{name:'이어서 학습하기'}).click();expect(await page.evaluate(()=>lessonIndex)).toBe(1);let stages=[];for(let i=0;i<150;i++){const stage=await page.evaluate(()=>lessonStage);if(!stage)break;if(!stages.includes(stage)){stages.push(stage);await screenshot(page,info,stage);}if(stage==='practice'){if(await page.locator('button[onclick="checkPractice13()"]').count()){const order=await page.evaluate(()=>matchedExercise13(lessonItems[lessonIndex]).type==='order');if(order){while(await page.locator('.workbook-choices button:enabled').count())await page.locator('.workbook-choices button:enabled').first().click();}else await page.locator('.workbook-choices button').first().click();await page.getByRole('button',{name:'정답 확인',exact:true}).click();}else await page.locator('.workbook-choices button').first().click();await page.getByRole('button',{name:'다음',exact:true}).click();}else if(['test','retry','wordTest'].includes(stage)){await page.getByRole('button',{name:'정답 확인',exact:true}).click();await page.getByRole('button',{name:stage==='test'&&!(await page.evaluate(()=>lessonIndex))?'모름':'즉시 가능',exact:true}).click();}else if(stage==='role'){await page.getByRole('button',{name:'예시 답변 확인'}).click();await page.getByRole('button',{name:'말할 수 있음',exact:true}).click();}else await page.getByRole('button',{name:'다음',exact:true}).click();}await expect(page.locator('#view')).toContainText('오늘의 학습 완료');await screenshot(page,info,'complete');expect(stages).toContain('retry');expect(stages).toContain('wordTest');expect(stages).toContain('role');const result=await page.evaluate(()=>({stored:JSON.parse(localStorage.getItem('travelJapanese40_v1')),remaining:lessonFresh().length,counts:[data.length,listening.length,kanjiWords.length,kanjiSigns.length]}));expect(result.counts).toEqual([95,17,154,16]);expect(result.stored.custom).toBe('keep');expect(result.stored.records[94].custom).toBe('keep');expect(result.stored.lessonDraft).toBeUndefined();expect(result.remaining).toBe(0);expect(errors).toEqual([]);});
+test('lesson, reload, retry, daily limit and legacy records',async({page},info)=>{const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.addInitScript(({key})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({records:{94:{level:3,attempts:4,correct:3,due:'2099-01-01',custom:'keep'}},day:1,minutes:30,custom:'keep'}))},{key});await open(page);await page.locator('button[onclick="startLesson()"]').click();await expect(page.locator('#view')).toContainText('새 표현 배우기');await screenshot(page,info,'learn');await page.getByRole('button',{name:'다음',exact:true}).click();await page.reload();await page.getByRole('button',{name:'이어서 학습하기'}).click();expect(await page.evaluate(()=>lessonIndex)).toBe(1);let stages=[];for(let i=0;i<150;i++){const stage=await page.evaluate(()=>lessonStage);if(!stage)break;if(!stages.includes(stage)){stages.push(stage);await screenshot(page,info,stage);}if(stage==='practice'){if(await page.locator('button[onclick="checkPractice13()"]').count()){const order=await page.evaluate(()=>matchedExercise13(lessonItems[lessonIndex]).type==='order');if(order){while(await page.locator('.workbook-choices button:enabled').count())await page.locator('.workbook-choices button:enabled').first().click();}else await page.locator('.workbook-choices button').first().click();await page.getByRole('button',{name:'정답 확인',exact:true}).click();}else await page.locator('.workbook-choices button').first().click();await page.getByRole('button',{name:'다음',exact:true}).click();}else if(['test','retry','wordTest'].includes(stage)){await page.getByRole('button',{name:'정답 확인',exact:true}).click();await page.getByRole('button',{name:stage==='test'&&!(await page.evaluate(()=>lessonIndex))?'기억 안 남':'바로 답함',exact:true}).click();}else if(stage==='role'){await page.getByRole('button',{name:'답변 확인'}).click();await page.getByRole('button',{name:'답할 수 있음',exact:true}).click();}else await page.getByRole('button',{name:'다음',exact:true}).click();}await expect(page.locator('#view')).toContainText('오늘의 학습 완료');await screenshot(page,info,'complete');expect(stages).toContain('retry');expect(stages).toContain('wordTest');expect(stages).toContain('role');const result=await page.evaluate(()=>({stored:JSON.parse(localStorage.getItem('travelJapanese40_v1')),remaining:lessonFresh().length,counts:[data.length,listening.length,kanjiWords.length,kanjiSigns.length]}));expect(result.counts).toEqual([95,17,154,16]);expect(result.stored.custom).toBe('keep');expect(result.stored.records[94].custom).toBe('keep');expect(result.stored.lessonDraft).toBeUndefined();expect(result.remaining).toBe(0);expect(errors).toEqual([]);});
 test('illustration loading and missing categories',async({page},info)=>{await open(page);const results=[];for(const cat of ['기초','식당','교통','쇼핑','편의점','숙박·공항','디즈니씨']){await page.evaluate(cat=>{view.innerHTML=scene(cat)},cat);const imgs=page.locator('#view img');if(!await imgs.count()){results.push({cat,status:'missing'});continue;}await imgs.first().evaluate(img=>Promise.race([img.decode().catch(()=>{}),new Promise(r=>setTimeout(r,8000))]));results.push({cat,status:await imgs.first().evaluate(img=>img.complete&&img.naturalWidth>0?'loaded':'failed'),url:await imgs.first().getAttribute('src')});await screenshot(page,info,'image-'+results.length);}await info.attach('illustrations',{body:JSON.stringify(results,null,2),contentType:'application/json'});expect(results.filter(x=>x.status!=='loaded'),JSON.stringify(results)).toEqual([]);});
 test('public deployment reachability',async({page},info)=>{const errors=[];page.on('pageerror',e=>errors.push(e.message));const response=await page.goto(live,{waitUntil:'domcontentloaded',timeout:30000});expect(response.status()).toBeLessThan(400);await expect(page.locator('#view')).toContainText('학습');await layout(page);await screenshot(page,info,'public');expect(errors).toEqual([]);});
 
@@ -41,12 +41,12 @@ test('relearning preserves original records and regular draft',async({page})=>{
  expect(await page.evaluate(()=>reIndex)).toBe(1);
  const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('travelJapanese40_v1')));
  expect(after.records).toEqual(before.records);expect(after.lessonDraft).toEqual(before.lessonDraft);expect(after.lessonDaily).toEqual(before.lessonDaily);expect(after.custom).toBe('keep');
- await page.getByRole('button',{name:'이 단원 처음부터'}).click();expect(await page.evaluate(()=>reIndex)).toBe(0);
+ await page.getByRole('button',{name:'처음부터'}).click();expect(await page.evaluate(()=>reIndex)).toBe(0);
 });
 test('scheduled recall first, resume and preserve unknown fields',async({page})=>{
  await page.addInitScript(({key})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({records:{0:{level:2,attempts:2,correct:2,due:'2020-01-01',custom:'keep'}},day:1,minutes:30,custom:'keep'}))},{key});
- await open(page);await page.locator('button[onclick="startLesson()"]').click();await expect(page.locator('#view')).toContainText('예정 복습');
- await page.getByRole('button',{name:'정답 확인',exact:true}).click();await page.reload();await page.getByRole('button',{name:'이어서 학습하기'}).click();await page.getByRole('button',{name:'즉시 가능',exact:true}).click();await expect(page.locator('#view')).toContainText('새 표현 배우기');
+ await open(page);await page.locator('button[onclick="startLesson()"]').click();await expect(page.locator('#view')).toContainText('오늘의 복습');
+ await page.getByRole('button',{name:'정답 확인',exact:true}).click();await page.reload();await page.getByRole('button',{name:'이어서 학습하기'}).click();await page.getByRole('button',{name:'바로 답함',exact:true}).click();await expect(page.locator('#view')).toContainText('새 표현 배우기');
  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('travelJapanese40_v1')));expect(saved.records[0].attempts).toBe(3);expect(saved.records[0].custom).toBe('keep');expect(saved.reviewDraft13).toBeUndefined();expect(saved.reviewPlan13.count).toBe(1);
 });
 
@@ -67,8 +67,8 @@ test('adaptive exercise checkpoint and independent skill evidence',async({page})
 });
 test('variant turns and cumulative assessment',async({page})=>{
  await page.addInitScript(({key})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({records:{0:{level:2,attempts:2,correct:2,due:'2099-01-01',custom:'keep'}},day:1,minutes:30}))},{key});
- await open(page);await page.getByRole('button',{name:'내 기록',exact:true}).click();await page.getByRole('button',{name:'누적 종합 테스트'}).click();
- for(let i=0;i<12;i++){if(await page.getByRole('heading',{name:'종합 테스트 완료'}).count())break;let kind=await page.evaluate(()=>checkItems13[checkIndex13].kind);if(kind==='apply'){await page.getByRole('button',{name:'정답 확인',exact:true}).click();await page.getByRole('button',{name:'말할 수 있음',exact:true}).click()}else{await page.locator('.workbook-choices button').first().click();await page.getByRole('button',{name:'다음',exact:true}).click()}}
+ await open(page);await page.getByRole('button',{name:'내 기록',exact:true}).click();await page.getByRole('button',{name:'종합 테스트'}).click();
+ for(let i=0;i<12;i++){if(await page.getByRole('heading',{name:'종합 테스트 완료'}).count())break;let kind=await page.evaluate(()=>checkItems13[checkIndex13].kind);if(kind==='apply'){await page.getByRole('button',{name:'정답 확인',exact:true}).click();await page.getByRole('button',{name:'답할 수 있음',exact:true}).click()}else{await page.locator('.workbook-choices button').first().click();await page.getByRole('button',{name:'다음',exact:true}).click()}}
  await expect(page.getByRole('heading',{name:'종합 테스트 완료'})).toBeVisible();
  expect(await page.evaluate(()=>({variants:variantTurns13.length,original:listening.length,record:state.records[0].custom,skills:Object.keys(state.skills13).length}))).toEqual({variants:7,original:17,record:'keep',skills:3});
 });
@@ -78,14 +78,14 @@ test('V14 flashcards, privacy and reduced motion',async({page})=>{
  await open(page);await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content','noindex, nofollow, noimageindex');
  const before=await page.evaluate(()=>JSON.stringify(state.records));
  await page.getByRole('button',{name:'표현집',exact:true}).click();
- await page.getByRole('button',{name:'회화 플래시카드'}).click();
+ await page.getByRole('button',{name:'회화 카드'}).click();
  await expect(page.locator('.flash14')).toHaveAttribute('aria-expanded','false');
  await page.locator('.flash14').click();await expect(page.locator('.flash14')).toHaveAttribute('aria-expanded','true');
  expect(await page.locator('.face14').evaluate(e=>getComputedStyle(e).animationName)).toBe('none');
- await page.getByRole('button',{name:'기억했어요'}).click();expect(await page.evaluate(()=>flashIndex14)).toBe(1);
+ await page.getByRole('button',{name:'기억함'}).click();expect(await page.evaluate(()=>flashIndex14)).toBe(1);
  await page.getByRole('button',{name:'연습 종료'}).click();
  await page.getByRole('button',{name:'복습',exact:true}).click();await page.getByRole('button',{name:'한자',exact:true}).click();
- await page.getByRole('button',{name:'한자 플래시카드'}).click();await page.locator('.flash14').click();
+ await page.getByRole('button',{name:'한자 카드'}).click();await page.locator('.flash14').click();
  await expect(page.locator('.flash14')).toHaveAttribute('aria-expanded','true');
  expect(await page.evaluate(()=>JSON.stringify(state.records))).toBe(before);
 });
@@ -96,7 +96,7 @@ test('V14 hint resume and assisted recall rating',async({page})=>{
  await page.reload();await page.getByRole('button',{name:'이어서 학습하기'}).click();
  await expect(page.getByRole('button',{name:'힌트 확인 완료'})).toBeDisabled();
  await page.getByRole('button',{name:'정답 확인',exact:true}).click();
- await page.getByRole('button',{name:'즉시 가능',exact:true}).click();
+ await page.getByRole('button',{name:'바로 답함',exact:true}).click();
  expect(await page.evaluate(()=>state.records[0].correct)).toBe(0);
 });
 test('V14 word chip removal and real audio event status',async({page})=>{
@@ -104,6 +104,35 @@ test('V14 word chip removal and real audio event status',async({page})=>{
  await open(page);await page.evaluate(()=>{lessonItems=[data.find(x=>matchedExercise13(x)?.type==='order')];lessonStage='practice';lessonIndex=0;lessonChoice=null;lessonOptions=[];renderLesson()});
  await page.locator('.workbook-choices button').first().click();await expect(page.locator('.word-chip14')).toHaveCount(1);await page.locator('.word-chip14').click();await expect(page.locator('.word-chip14')).toHaveCount(0);
  await page.evaluate(()=>{lessonStage='learn';lessonIndex=0;renderLesson()});
- await page.getByRole('button',{name:'음성 듣기',exact:true}).click();await expect(page.locator('#audioStatus14')).toContainText('재생 중');
- await page.evaluate(()=>window.testUtterance.onend());await expect(page.locator('#audioStatus14')).toContainText('재생 완료');
+ const speaker=page.getByRole('button',{name:'음성 듣기',exact:true});await speaker.click();await expect(page.locator('#audioStatus14')).toContainText('재생 중');await expect(page.getByRole('button',{name:'음성 정지',exact:true})).toHaveAttribute('aria-pressed','true');
+ await page.evaluate(()=>window.testUtterance.onend());await expect(page.locator('#audioStatus14')).toContainText('재생 완료');await expect(speaker).toHaveAttribute('aria-pressed','false');
+});
+
+test('current navigation, phrasebook search and settings',async({page})=>{
+ await open(page);
+ await expect(page.locator('#pageTitle25')).toHaveText('여행 일본어');
+ await expect(page.locator('#nav button.active svg [fill="currentColor"]').first()).toBeVisible();
+ await page.getByRole('button',{name:'표현집',exact:true}).click();
+ await expect(page.locator('#pageTitle25')).toHaveText('표현집');
+ await expect(page.locator('.phrase-row23')).toHaveCount(95);
+ await page.getByRole('button',{name:'쇼핑',exact:true}).click();
+ await expect(page.locator('.phrase-row23')).toHaveCount(15);
+ await page.getByRole('searchbox',{name:'표현 검색'}).fill('재 고');
+ await expect(page.locator('.phrase-row23').first()).toContainText('재고가 있나요?');
+ await page.getByRole('searchbox',{name:'표현 검색'}).fill('zzzzzz');
+ await expect(page.locator('#phrasePractice23')).toBeDisabled();
+ await expect(page.locator('#phraseFlash23')).toBeDisabled();
+ await page.getByRole('button',{name:'내 기록',exact:true}).click();
+ await expect(page.locator('#pageTitle25')).toHaveText('내 기록');
+ await expect(page.getByText('여행 실력 기록',{exact:true})).toHaveCount(0);
+ const sound=page.getByRole('switch',{name:'효과음'});
+ await expect(sound).not.toBeChecked();
+ await sound.check();
+ await page.reload();
+ await page.getByRole('button',{name:'내 기록',exact:true}).click();
+ await expect(sound).toBeChecked();
+ await sound.uncheck();
+ await page.getByRole('button',{name:/학습 일정/}).click();
+ await expect(page.locator('#start15')).toBeVisible();
+ await expect(page.locator('#depart15')).toBeVisible();
 });
