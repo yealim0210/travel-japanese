@@ -15,3 +15,8 @@ Baseline: V39 48c6b610733d3a416c82fac8e08f4287923d0bcf. Production main remains 
 - Shared UI and CSS consolidation; data-driven screen and content dispatch.
 - Browser expansion test, migration/backup and accessibility checks, mobile screenshots, final deployment verification.
 - Report authored and generated sizes separately. File splitting alone is not optimization; 100–130k characters is an estimate, not a hard constraint.
+
+## Screen dispatch consolidation
+- Learning policy checkpoint: 216 equivalence cases; browser workflow 49536379466 succeeded.
+- Consolidated navigation, rendering, record settings, speaker decoration, phrasebook/kanji/role screen hooks into direct functions. No intended visual change. Browser regression required before release.
+- Remaining: lesson flow wrappers, CSS cascade consolidation, explicit module boundaries and actual expansion/rendering performance QA. Do not promote main without user approval.
