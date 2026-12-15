@@ -26,11 +26,11 @@ Development branch: `dev/v40`. Do not promote main without user approval.
 
 - Workflow 49562413788 (#97): 132 Chromium and 33 WebKit cases; zero npm audit findings.
 - Workflow 49564042058 (#102), commit 5eef926830f3a4ee997872d61ad240949bf310b5: npm ci passed, zero audit findings, 136 Chromium and 34 WebKit tests, 216 policy equivalence cases, 203 MP3 decodes and initial smoke test passed. Regression tests cover single hint rendering across stage transitions and bottom action reachability.
-- QA actions migrated from v4 to v6 with read-only permissions, checkout credentials not persisted and automatic package-manager caching disabled. Application test Node remains 22. New CI pending.
+- QA actions migrated from v4 to v6 with read-only permissions, checkout credentials not persisted and automatic package-manager caching disabled. Application test Node remains 22. CI #103 passed.
 
 ## Outstanding release gates
-- Confirm new Node 24 action-runtime CI (workflow updated after #102). Test dependency lockfile, npm ci, WebKit and dependency audit passed in #102.
-- Complete final visual acceptance, including completion icon. Chromium viewport emulation and WebKit are not physical-device or Safari verification.
+- Node 24 action-runtime CI passed in #103; npm ci, WebKit and dependency audit passed. No Node 20 action deprecation warning in inspected final log.
+- Automated mobile interaction and layout checks passed; completion icon CSS contrast is 6.89:1. Chromium viewport emulation and WebKit do not establish physical-device Safari compatibility.
 - Human listening review of Japanese pronunciation, intonation and content/audio alignment. Successful MP3 decode and browser playback do not establish linguistic quality.
 - Record approved candidate commit, compare production baseline, and obtain explicit deployment approval.
 
@@ -40,3 +40,10 @@ Development branch: `dev/v40`. Do not promote main without user approval.
 3. After explicit user approval only, merge the verified candidate to main without force-pushing and verify the GitHub Pages deployment and live smoke checks.
 4. If a release regression occurs, revert the release changes through a new commit restoring the previous verified production tree; verify deployment and live smoke checks again. Preserve history and learner data. A code rollback does not itself roll back browser storage.
 5. Keep a record of the candidate SHA, deployment result and rollback SHA.
+
+## Release candidate RC1 (2026-12-15)
+- Tested code and QA commit: c6f10b5ffdebd593935bdefa9144c6a6b06b8172. Successful workflow: https://github.com/yealim0210/travel-japanese/actions/runs/49566040578
+- 136 Chromium + 34 WebKit tests, initial smoke test, 216 policy cases, 203 MP3 decodes, npm ci and zero npm audit findings passed.
+- At pre-release comparison, dev/v40 was 77 commits ahead and zero behind main; 29 changed files, no removed files. Only V40_ARCHITECTURE.md differed from tested commit. Main remained at documented V39 baseline.
+- Technical release candidate accepted; deployment not authorized. Human Japanese listening review of pronunciation, intonation and actual spoken text remains outstanding. MP3 metadata checks and browser tests cannot substitute for human listening. No claim of complete linguistic QA or real-device testing.
+- Before production promotion, obtain explicit approval including disposition of outstanding listening review; verify candidate diff against tested commit and main baseline again. Do not force-push or reset learner storage.
