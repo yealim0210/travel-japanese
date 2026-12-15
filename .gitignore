@@ -1,0 +1,6 @@
+qa/node_modules/
+qa/playwright-report/
+qa/test-results/
+qa/webkit-report/
+qa/webkit-results/
+qa/test-results-audit.json
