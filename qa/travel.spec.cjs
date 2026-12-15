@@ -233,3 +233,22 @@ test('listening feedback uses two ratings and meaningful response labels',async(
  await page.getByRole('button',{name:'네',exact:true}).click();
  expect(await page.evaluate(()=>state.records.L8.correct)).toBe(1);
 });
+
+test('reviewed dialogue examples preserve IDs, contrasts and readings',async({page},info)=>{
+ await open(page);
+ const summary=await page.evaluate(()=>({ids:Object.keys(replyData32),valid:Object.values(replyData32).every(r=>r.length>=1&&r.length<=2&&new Set(r.map(x=>x[0])).size===r.length&&r.every(x=>x.length===4&&x.every(Boolean))),count:rolePool13.length}));
+ expect(summary.ids).toHaveLength(24);expect(summary.count).toBe(24);expect(summary.valid).toBe(true);
+ await page.evaluate(()=>{go('듣기');start([listening[3]],'listen')});
+ await page.getByRole('button',{name:'정답 확인',exact:true}).click();
+ await expect(page.locator('.reply31-label')).toHaveText(['긍정','부정']);
+ await expect(page.locator('.reply31 .jp')).toHaveText(['はい、あります。','いいえ、持っていません。']);
+ await expect(page.locator('.reply31').first().locator('.reading-aid [lang="ja"]')).toHaveCount(0);
+ await expect(page.locator('.reply-meaning32')).toHaveText(['네, 있어요.','아니요, 없어요.']);
+ await page.evaluate(()=>start([listening[6]],'listen'));
+ await page.getByRole('button',{name:'정답 확인',exact:true}).click();
+ await expect(page.locator('.reply31-label')).toHaveText(['긍정','부정·발급 문의']);
+ await screenshot(page,info,'reviewed-dialogue');
+ await page.evaluate(()=>start([listening[13]],'listen'));
+ await page.getByRole('button',{name:'정답 확인',exact:true}).click();
+ await expect(page.locator('.reply31')).toHaveCount(1);
+});
