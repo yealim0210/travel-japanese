@@ -1,0 +1,824 @@
+[
+  {
+    "text": "すみません。",
+    "id": 10005,
+    "reading": "すみません。",
+    "file": "audio/nemo/001.mp3"
+  },
+  {
+    "text": "ありがとうございます。",
+    "id": 10006,
+    "reading": "ありがとうございます。",
+    "file": "audio/nemo/002.mp3"
+  },
+  {
+    "text": "はい、お願いします。",
+    "id": 10001,
+    "reading": "はい、おねがいします。",
+    "file": "audio/nemo/003.mp3"
+  },
+  {
+    "text": "いいえ、大丈夫です。",
+    "id": 10002,
+    "reading": "いいえ、だいじょうぶです。",
+    "file": "audio/nemo/004.mp3"
+  },
+  {
+    "text": "これをください。",
+    "id": 10005,
+    "reading": "これをください。",
+    "file": "audio/nemo/005.mp3"
+  },
+  {
+    "text": "いくらですか？",
+    "id": 10006,
+    "reading": "いくらですか？",
+    "file": "audio/nemo/006.mp3"
+  },
+  {
+    "text": "よく分かりません。",
+    "id": 10001,
+    "reading": "よくわかりません。",
+    "file": "audio/nemo/007.mp3"
+  },
+  {
+    "text": "もう少しゆっくり話してください。",
+    "id": 10002,
+    "reading": "もうすこしゆっくりはなしてください。",
+    "file": "audio/nemo/008.mp3"
+  },
+  {
+    "text": "もう一度お願いします。",
+    "id": 10005,
+    "reading": "もういちどおねがいします。",
+    "file": "audio/nemo/009.mp3"
+  },
+  {
+    "text": "トイレはどこですか？",
+    "id": 10006,
+    "reading": "トイレはどこですか？",
+    "file": "audio/nemo/010.mp3"
+  },
+  {
+    "text": "日本語があまり話せません。",
+    "id": 10001,
+    "reading": "にほんごがあまりはなせません。",
+    "file": "audio/nemo/011.mp3"
+  },
+  {
+    "text": "この画面を見ていただけますか？",
+    "id": 10002,
+    "reading": "このがめんをみていただけますか？",
+    "file": "audio/nemo/012.mp3"
+  },
+  {
+    "text": "写真を撮ってもいいですか？",
+    "id": 10005,
+    "reading": "しゃしんをとってもいいですか？",
+    "file": "audio/nemo/013.mp3"
+  },
+  {
+    "text": "助けてください。",
+    "id": 10006,
+    "reading": "たすけてください。",
+    "file": "audio/nemo/014.mp3"
+  },
+  {
+    "text": "具合が悪いです。",
+    "id": 10001,
+    "reading": "ぐあいがわるいです。",
+    "file": "audio/nemo/015.mp3"
+  },
+  {
+    "text": "二人です。",
+    "id": 10002,
+    "reading": "ふたりです。",
+    "file": "audio/nemo/016.mp3"
+  },
+  {
+    "text": "予約していません。",
+    "id": 10005,
+    "reading": "よやくしていません。",
+    "file": "audio/nemo/017.mp3"
+  },
+  {
+    "text": "どのくらい待ちますか？",
+    "id": 10006,
+    "reading": "どのくらいまちますか？",
+    "file": "audio/nemo/018.mp3"
+  },
+  {
+    "text": "メニューをお願いします。",
+    "id": 10001,
+    "reading": "メニューをおねがいします。",
+    "file": "audio/nemo/019.mp3"
+  },
+  {
+    "text": "おすすめは何ですか？",
+    "id": 10002,
+    "reading": "おすすめはなんですか？",
+    "file": "audio/nemo/020.mp3"
+  },
+  {
+    "text": "これを一つと、これを二つお願いします。",
+    "id": 10005,
+    "reading": "これをひとつと、これをふたつおねがいします。",
+    "file": "audio/nemo/021.mp3"
+  },
+  {
+    "text": "お水をお願いします。",
+    "id": 10006,
+    "reading": "おみずをおねがいします。",
+    "file": "audio/nemo/022.mp3"
+  },
+  {
+    "text": "辛いですか？",
+    "id": 10001,
+    "reading": "からいですか？",
+    "file": "audio/nemo/023.mp3"
+  },
+  {
+    "text": "何が入っていますか？",
+    "id": 10002,
+    "reading": "なにがはいっていますか？",
+    "file": "audio/nemo/024.mp3"
+  },
+  {
+    "text": "辛さを控えめにできますか？",
+    "id": 10005,
+    "reading": "からさをひかえめにできますか？",
+    "file": "audio/nemo/025.mp3"
+  },
+  {
+    "text": "注文してもいいですか？",
+    "id": 10006,
+    "reading": "ちゅうもんしてもいいですか？",
+    "file": "audio/nemo/026.mp3"
+  },
+  {
+    "text": "お会計をお願いします。",
+    "id": 10001,
+    "reading": "おかいけいをおねがいします。",
+    "file": "audio/nemo/027.mp3"
+  },
+  {
+    "text": "別々に払えますか？",
+    "id": 10002,
+    "reading": "べつべつにはらえますか？",
+    "file": "audio/nemo/028.mp3"
+  },
+  {
+    "text": "持ち帰りできますか？",
+    "id": 10005,
+    "reading": "もちかえりできますか？",
+    "file": "audio/nemo/029.mp3"
+  },
+  {
+    "text": "ごちそうさまでした。",
+    "id": 10006,
+    "reading": "ごちそうさまでした。",
+    "file": "audio/nemo/030.mp3"
+  },
+  {
+    "text": "この電車は三宮に行きますか？",
+    "id": 10001,
+    "reading": "このでんしゃはさんのみやにいきますか？",
+    "file": "audio/nemo/031.mp3"
+  },
+  {
+    "text": "どこで乗り換えますか？",
+    "id": 10002,
+    "reading": "どこでのりかえますか？",
+    "file": "audio/nemo/032.mp3"
+  },
+  {
+    "text": "何番ホームですか？",
+    "id": 10005,
+    "reading": "なんばんホームですか？",
+    "file": "audio/nemo/033.mp3"
+  },
+  {
+    "text": "この駅で降りればいいですか？",
+    "id": 10006,
+    "reading": "このえきでおりればいいですか？",
+    "file": "audio/nemo/034.mp3"
+  },
+  {
+    "text": "このバスは東京駅に行きますか？",
+    "id": 10001,
+    "reading": "このバスはとうきょうえきにいきますか？",
+    "file": "audio/nemo/035.mp3"
+  },
+  {
+    "text": "バス乗り場はどこですか？",
+    "id": 10002,
+    "reading": "バスのりばはどこですか？",
+    "file": "audio/nemo/036.mp3"
+  },
+  {
+    "text": "終電は何時ですか？",
+    "id": 10005,
+    "reading": "しゅうでんはなんじですか？",
+    "file": "audio/nemo/037.mp3"
+  },
+  {
+    "text": "ここまで行きたいです。",
+    "id": 10006,
+    "reading": "ここまでいきたいです。",
+    "file": "audio/nemo/038.mp3"
+  },
+  {
+    "text": "歩いてどのくらいかかりますか？",
+    "id": 10001,
+    "reading": "あるいてどのくらいかかりますか？",
+    "file": "audio/nemo/039.mp3"
+  },
+  {
+    "text": "ICカードは使えますか？",
+    "id": 10002,
+    "reading": "アイシーカードはつかえますか？",
+    "file": "audio/nemo/040.mp3"
+  },
+  {
+    "text": "チャージしたいです。",
+    "id": 10005,
+    "reading": "チャージしたいです。",
+    "file": "audio/nemo/041.mp3"
+  },
+  {
+    "text": "予約しています。このチケットです。",
+    "id": 10006,
+    "reading": "よやくしています。このチケットです。",
+    "file": "audio/nemo/042.mp3"
+  },
+  {
+    "text": "スーツケースは預けられますか？",
+    "id": 10001,
+    "reading": "スーツケースはあずけられますか？",
+    "file": "audio/nemo/043.mp3"
+  },
+  {
+    "text": "どの出口から出ればいいですか？",
+    "id": 10002,
+    "reading": "どのでぐちからでればいいですか？",
+    "file": "audio/nemo/044.mp3"
+  },
+  {
+    "text": "空港までどのくらいかかりますか？",
+    "id": 10005,
+    "reading": "くうこうまでどのくらいかかりますか？",
+    "file": "audio/nemo/045.mp3"
+  },
+  {
+    "text": "こちらの商品はありますか？",
+    "id": 10006,
+    "reading": "こちらのしょうひんはありますか？",
+    "file": "audio/nemo/046.mp3"
+  },
+  {
+    "text": "在庫はありますか？",
+    "id": 10001,
+    "reading": "ざいこはありますか？",
+    "file": "audio/nemo/047.mp3"
+  },
+  {
+    "text": "ほかの店舗に在庫はありますか？",
+    "id": 10002,
+    "reading": "ほかのてんぽにざいこはありますか？",
+    "file": "audio/nemo/048.mp3"
+  },
+  {
+    "text": "再入荷の予定はありますか？",
+    "id": 10005,
+    "reading": "さいにゅうかのよていはありますか？",
+    "file": "audio/nemo/049.mp3"
+  },
+  {
+    "text": "新商品はどこにありますか？",
+    "id": 10006,
+    "reading": "しんしょうひんはどこにありますか？",
+    "file": "audio/nemo/050.mp3"
+  },
+  {
+    "text": "ご当地限定ですか？",
+    "id": 10001,
+    "reading": "ごとうちげんていですか？",
+    "file": "audio/nemo/051.mp3"
+  },
+  {
+    "text": "一人何個まで買えますか？",
+    "id": 10002,
+    "reading": "ひとりなんこまでかえますか？",
+    "file": "audio/nemo/052.mp3"
+  },
+  {
+    "text": "整理券は必要ですか？",
+    "id": 10005,
+    "reading": "せいりけんはひつようですか？",
+    "file": "audio/nemo/053.mp3"
+  },
+  {
+    "text": "どこに並べばいいですか？",
+    "id": 10006,
+    "reading": "どこにならべばいいですか？",
+    "file": "audio/nemo/054.mp3"
+  },
+  {
+    "text": "免税できますか？",
+    "id": 10001,
+    "reading": "めんぜいできますか？",
+    "file": "audio/nemo/055.mp3"
+  },
+  {
+    "text": "これも免税対象ですか？",
+    "id": 10002,
+    "reading": "これもめんぜいたいしょうですか？",
+    "file": "audio/nemo/056.mp3"
+  },
+  {
+    "text": "ほかの色もありますか？",
+    "id": 10005,
+    "reading": "ほかのいろもありますか？",
+    "file": "audio/nemo/057.mp3"
+  },
+  {
+    "text": "試着してもいいですか？",
+    "id": 10006,
+    "reading": "しちゃくしてもいいですか？",
+    "file": "audio/nemo/058.mp3"
+  },
+  {
+    "text": "もう少し見てみます。",
+    "id": 10001,
+    "reading": "もうすこしみてみます。",
+    "file": "audio/nemo/059.mp3"
+  },
+  {
+    "text": "これにします。",
+    "id": 10002,
+    "reading": "これにします。",
+    "file": "audio/nemo/060.mp3"
+  },
+  {
+    "text": "袋をお願いします。",
+    "id": 10005,
+    "reading": "ふくろをおねがいします。",
+    "file": "audio/nemo/061.mp3"
+  },
+  {
+    "text": "袋は要りません。",
+    "id": 10006,
+    "reading": "ふくろはいりません。",
+    "file": "audio/nemo/062.mp3"
+  },
+  {
+    "text": "温めてください。",
+    "id": 10001,
+    "reading": "あたためてください。",
+    "file": "audio/nemo/063.mp3"
+  },
+  {
+    "text": "温めなくて大丈夫です。",
+    "id": 10002,
+    "reading": "あたためなくてだいじょうぶです。",
+    "file": "audio/nemo/064.mp3"
+  },
+  {
+    "text": "お箸をお願いします。",
+    "id": 10005,
+    "reading": "おはしをおねがいします。",
+    "file": "audio/nemo/065.mp3"
+  },
+  {
+    "text": "スプーンもお願いします。",
+    "id": 10006,
+    "reading": "スプーンもおねがいします。",
+    "file": "audio/nemo/066.mp3"
+  },
+  {
+    "text": "カードでお願いします。",
+    "id": 10001,
+    "reading": "カードでおねがいします。",
+    "file": "audio/nemo/067.mp3"
+  },
+  {
+    "text": "現金でお願いします。",
+    "id": 10002,
+    "reading": "げんきんでおねがいします。",
+    "file": "audio/nemo/068.mp3"
+  },
+  {
+    "text": "レシートをください。",
+    "id": 10005,
+    "reading": "レシートをください。",
+    "file": "audio/nemo/069.mp3"
+  },
+  {
+    "text": "ポイントカードはありません。",
+    "id": 10006,
+    "reading": "ポイントカードはありません。",
+    "file": "audio/nemo/070.mp3"
+  },
+  {
+    "text": "ここで食べてもいいですか？",
+    "id": 10001,
+    "reading": "ここでたべてもいいですか？",
+    "file": "audio/nemo/071.mp3"
+  },
+  {
+    "text": "電子レンジはどこですか？",
+    "id": 10002,
+    "reading": "でんしレンジはどこですか？",
+    "file": "audio/nemo/072.mp3"
+  },
+  {
+    "text": "これも一緒にお願いします。",
+    "id": 10005,
+    "reading": "これもいっしょにおねがいします。",
+    "file": "audio/nemo/073.mp3"
+  },
+  {
+    "text": "袋を二枚お願いします。",
+    "id": 10006,
+    "reading": "ふくろをにまいおねがいします。",
+    "file": "audio/nemo/074.mp3"
+  },
+  {
+    "text": "別々の袋に入れてください。",
+    "id": 10001,
+    "reading": "べつべつのふくろにいれてください。",
+    "file": "audio/nemo/075.mp3"
+  },
+  {
+    "text": "チェックインをお願いします。",
+    "id": 10002,
+    "reading": "チェックインをおねがいします。",
+    "file": "audio/nemo/076.mp3"
+  },
+  {
+    "text": "予約名はこちらです。",
+    "id": 10005,
+    "reading": "よやくめいはこちらです。",
+    "file": "audio/nemo/077.mp3"
+  },
+  {
+    "text": "チェックイン前に荷物を預けられますか？",
+    "id": 10006,
+    "reading": "チェックインまえににもつをあずけられますか？",
+    "file": "audio/nemo/078.mp3"
+  },
+  {
+    "text": "チェックアウト後も荷物を預けられますか？",
+    "id": 10001,
+    "reading": "チェックアウトごもにもつをあずけられますか？",
+    "file": "audio/nemo/079.mp3"
+  },
+  {
+    "text": "荷物を取りに来ました。",
+    "id": 10002,
+    "reading": "にもつをとりにきました。",
+    "file": "audio/nemo/080.mp3"
+  },
+  {
+    "text": "チェックアウトは何時までですか？",
+    "id": 10005,
+    "reading": "チェックアウトはなんじまでですか？",
+    "file": "audio/nemo/081.mp3"
+  },
+  {
+    "text": "搭乗口はどこですか？",
+    "id": 10006,
+    "reading": "とうじょうぐちはどこですか？",
+    "file": "audio/nemo/082.mp3"
+  },
+  {
+    "text": "この荷物は機内に持ち込めますか？",
+    "id": 10001,
+    "reading": "このにもつはきないにもちこめますか？",
+    "file": "audio/nemo/083.mp3"
+  },
+  {
+    "text": "パスポートをなくしました。",
+    "id": 10002,
+    "reading": "パスポートをなくしました。",
+    "file": "audio/nemo/084.mp3"
+  },
+  {
+    "text": "忘れ物センターはどこですか？",
+    "id": 10005,
+    "reading": "わすれものセンターはどこですか？",
+    "file": "audio/nemo/085.mp3"
+  },
+  {
+    "text": "待ち時間はどのくらいですか？",
+    "id": 10006,
+    "reading": "まちじかんはどのくらいですか？",
+    "file": "audio/nemo/086.mp3"
+  },
+  {
+    "text": "このアトラクションは利用できますか？",
+    "id": 10001,
+    "reading": "このアトラクションはりようできますか？",
+    "file": "audio/nemo/087.mp3"
+  },
+  {
+    "text": "入口はどこですか？",
+    "id": 10002,
+    "reading": "いりぐちはどこですか？",
+    "file": "audio/nemo/088.mp3"
+  },
+  {
+    "text": "パスは必要ですか？",
+    "id": 10005,
+    "reading": "パスはひつようですか？",
+    "file": "audio/nemo/089.mp3"
+  },
+  {
+    "text": "この時間に来ればいいですか？",
+    "id": 10006,
+    "reading": "このじかんにくればいいですか？",
+    "file": "audio/nemo/090.mp3"
+  },
+  {
+    "text": "アプリでどうやって予約しますか？",
+    "id": 10001,
+    "reading": "アプリでどうやってよやくしますか？",
+    "file": "audio/nemo/091.mp3"
+  },
+  {
+    "text": "写真を撮っていただけますか？",
+    "id": 10002,
+    "reading": "しゃしんをとっていただけますか？",
+    "file": "audio/nemo/092.mp3"
+  },
+  {
+    "text": "ショーは何時からですか？",
+    "id": 10005,
+    "reading": "ショーはなんじからですか？",
+    "file": "audio/nemo/093.mp3"
+  },
+  {
+    "text": "この商品はここでしか買えませんか？",
+    "id": 10006,
+    "reading": "このしょうひんはここでしかかえませんか？",
+    "file": "audio/nemo/094.mp3"
+  },
+  {
+    "text": "ここから一番近い駅はどこですか？",
+    "id": 10001,
+    "reading": "ここからいちばんちかいえきはどこですか？",
+    "file": "audio/nemo/095.mp3"
+  },
+  {
+    "text": "袋はご利用ですか？",
+    "id": 10006,
+    "reading": null,
+    "file": "audio/nemo/096.mp3"
+  },
+  {
+    "text": "お弁当は温めますか？",
+    "id": 10001,
+    "reading": null,
+    "file": "audio/nemo/097.mp3"
+  },
+  {
+    "text": "お箸はお付けしますか？",
+    "id": 10002,
+    "reading": null,
+    "file": "audio/nemo/098.mp3"
+  },
+  {
+    "text": "ポイントカードはお持ちですか？",
+    "id": 10005,
+    "reading": null,
+    "file": "audio/nemo/099.mp3"
+  },
+  {
+    "text": "持っていません。",
+    "id": 10002,
+    "reading": null,
+    "file": "audio/nemo/100.mp3"
+  },
+  {
+    "text": "ありません。",
+    "id": 10006,
+    "reading": null,
+    "file": "audio/nemo/101.mp3"
+  },
+  {
+    "text": "こちらは売り切れです。",
+    "id": 10006,
+    "reading": null,
+    "file": "audio/nemo/102.mp3"
+  },
+  {
+    "text": "分かりました。",
+    "id": 10001,
+    "reading": null,
+    "file": "audio/nemo/103.mp3"
+  },
+  {
+    "text": "お一人様一点までです。",
+    "id": 10001,
+    "reading": null,
+    "file": "audio/nemo/104.mp3"
+  },
+  {
+    "text": "これを一つお願いします。",
+    "id": 10002,
+    "reading": null,
+    "file": "audio/nemo/105.mp3"
+  },
+  {
+    "text": "整理券をお持ちですか？",
+    "id": 10002,
+    "reading": null,
+    "file": "audio/nemo/106.mp3"
+  },
+  {
+    "text": "どこでもらえますか？",
+    "id": 10005,
+    "reading": null,
+    "file": "audio/nemo/107.mp3"
+  },
+  {
+    "text": "こちらは免税対象外です。",
+    "id": 10005,
+    "reading": null,
+    "file": "audio/nemo/108.mp3"
+  },
+  {
+    "text": "何名様ですか？",
+    "id": 10006,
+    "reading": null,
+    "file": "audio/nemo/109.mp3"
+  },
+  {
+    "text": "一人です。",
+    "id": 10001,
+    "reading": null,
+    "file": "audio/nemo/110.mp3"
+  },
+  {
+    "text": "ご注文はお決まりですか？",
+    "id": 10001,
+    "reading": null,
+    "file": "audio/nemo/111.mp3"
+  },
+  {
+    "text": "これをお願いします。",
+    "id": 10006,
+    "reading": null,
+    "file": "audio/nemo/112.mp3"
+  },
+  {
+    "text": "もう少し待ってください。",
+    "id": 10002,
+    "reading": null,
+    "file": "audio/nemo/113.mp3"
+  },
+  {
+    "text": "店内でお召し上がりですか？",
+    "id": 10002,
+    "reading": null,
+    "file": "audio/nemo/114.mp3"
+  },
+  {
+    "text": "はい、店内で。",
+    "id": 10001,
+    "reading": null,
+    "file": "audio/nemo/115.mp3"
+  },
+  {
+    "text": "持ち帰りでお願いします。",
+    "id": 10005,
+    "reading": null,
+    "file": "audio/nemo/116.mp3"
+  },
+  {
+    "text": "次の駅で乗り換えてください。",
+    "id": 10005,
+    "reading": null,
+    "file": "audio/nemo/117.mp3"
+  },
+  {
+    "text": "この電車は大阪まで行きません。",
+    "id": 10006,
+    "reading": null,
+    "file": "audio/nemo/118.mp3"
+  },
+  {
+    "text": "パスポートをお願いします。",
+    "id": 10001,
+    "reading": null,
+    "file": "audio/nemo/119.mp3"
+  },
+  {
+    "text": "はい、どうぞ。",
+    "id": 10006,
+    "reading": null,
+    "file": "audio/nemo/120.mp3"
+  },
+  {
+    "text": "こちらです。",
+    "id": 10002,
+    "reading": null,
+    "file": "audio/nemo/121.mp3"
+  },
+  {
+    "text": "チェックインは三時からです。",
+    "id": 10002,
+    "reading": null,
+    "file": "audio/nemo/122.mp3"
+  },
+  {
+    "text": "荷物を預けられますか？",
+    "id": 10001,
+    "reading": null,
+    "file": "audio/nemo/123.mp3"
+  },
+  {
+    "text": "ただいま六十分待ちです。",
+    "id": 10005,
+    "reading": null,
+    "file": "audio/nemo/124.mp3"
+  },
+  {
+    "text": "こちらの入口からお入りください。",
+    "id": 10006,
+    "reading": null,
+    "file": "audio/nemo/125.mp3"
+  },
+  {
+    "text": "すみません、もう一度お願いします。",
+    "id": 10001,
+    "reading": null,
+    "file": "audio/nemo/126.mp3"
+  },
+  {
+    "text": "はい、分かりました。",
+    "id": 10006,
+    "reading": null,
+    "file": "audio/nemo/127.mp3"
+  },
+  {
+    "text": "もちろんです。",
+    "id": 10002,
+    "reading": null,
+    "file": "audio/nemo/128.mp3"
+  },
+  {
+    "text": "お飲み物はいかがですか？",
+    "id": 10002,
+    "reading": null,
+    "file": "audio/nemo/129.mp3"
+  },
+  {
+    "text": "次の電車は三番ホームから出ます。",
+    "id": 10005,
+    "reading": null,
+    "file": "audio/nemo/130.mp3"
+  },
+  {
+    "text": "何時に出ますか？",
+    "id": 10006,
+    "reading": null,
+    "file": "audio/nemo/131.mp3"
+  },
+  {
+    "text": "こちらは明日入荷する予定です。",
+    "id": 10006,
+    "reading": null,
+    "file": "audio/nemo/132.mp3"
+  },
+  {
+    "text": "何時から販売しますか？",
+    "id": 10001,
+    "reading": null,
+    "file": "audio/nemo/133.mp3"
+  },
+  {
+    "text": "レシートはご利用ですか？",
+    "id": 10001,
+    "reading": null,
+    "file": "audio/nemo/134.mp3"
+  },
+  {
+    "text": "お荷物をお預かりしますか？",
+    "id": 10002,
+    "reading": null,
+    "file": "audio/nemo/135.mp3"
+  },
+  {
+    "text": "こちらは現在ご利用いただけません。",
+    "id": 10005,
+    "reading": null,
+    "file": "audio/nemo/136.mp3"
+  },
+  {
+    "text": "いつから利用できますか？",
+    "id": 10006,
+    "reading": null,
+    "file": "audio/nemo/137.mp3"
+  }
+]
