@@ -291,3 +291,14 @@ test('beginner route and legacy user are not forced through placement',async({pa
  await page.goto('/index.html');await page.getByRole('button',{name:'기초부터 시작'}).click();await page.getByRole('button',{name:'학습 시작',exact:true}).click();await expect(page.locator('#nav')).toBeVisible();expect(await page.evaluate(()=>state.diagnosed)).toBe(false);
  await page.evaluate(key=>localStorage.setItem(key,JSON.stringify({records:{0:{level:3,attempts:4,correct:3,due:'2099-01-01'}},day:1,minutes:30,custom:'keep'})),key);await page.reload();await expect(page.locator('#nav')).toBeVisible();expect(await page.evaluate(()=>[state.records[0].level,state.custom,plan15().departure])).toEqual([3,'keep','2027-01-21']);
 });
+
+test('spoken roleplay removes typing and uses full-width actions',async({page},info)=>{
+ await open(page);await page.evaluate(()=>go('실전'));
+ const card=page.locator('.role37');await expect(card.locator('textarea')).toHaveCount(0);
+ await expect(card.getByText('음성을 듣고 대답해 보세요.',{exact:true})).toHaveCount(1);
+ const width=await card.evaluate(e=>{const s=getComputedStyle(e);return e.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight)});
+ for(const el of [card.locator('select'),card.getByRole('button',{name:'예시 답변 보기'})]){const b=await el.boundingBox();expect(Math.abs(b.width-width)).toBeLessThan(2);expect(b.height).toBeGreaterThanOrEqual(48)}
+ await screenshot(page,info,'role37');await card.getByRole('button',{name:'예시 답변 보기'}).click();await expect(card.locator('.reply31')).toHaveCount(2);await expect(card.locator('.reply31 button')).toHaveCount(2);
+ await card.getByRole('button',{name:'다음 상황'}).click();await expect(card.getByText('직원 · 2/4')).toBeVisible();
+ await card.locator('select').selectOption('1');await expect(card.getByText('직원 · 1/4')).toBeVisible();await expect(card.locator('.reply31')).toHaveCount(0);
+});
