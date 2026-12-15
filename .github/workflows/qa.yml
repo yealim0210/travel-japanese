@@ -48,10 +48,16 @@ jobs:
           command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
           node audio-contract.cjs
       - run: npm install --no-audit --no-fund
-      - run: npx playwright install --with-deps chromium
+      - name: Capture resolved dependency lock and security audit
+        run: |
+          npm audit --json > test-results-audit.json || true
+          node -e 'const a=require("./test-results-audit.json"); if(a.error || !a.metadata) process.exit(1); console.log(JSON.stringify(a.metadata.vulnerabilities)); if(a.metadata.vulnerabilities.high || a.metadata.vulnerabilities.critical) process.exit(1)'
+      - run: npx playwright install --with-deps chromium webkit
       - name: Fail fast on browser initialization
         run: npx playwright test --project=mobile-375 --grep 'mobile UI, navigation, JS errors' --reporter=list --max-failures=1
       - run: npm test -- --max-failures=3
+      - name: WebKit mobile compatibility
+        run: npx playwright test --config=webkit.config.cjs --max-failures=3
       - name: Save reports and screenshots
         if: always()
         uses: actions/upload-artifact@v4
@@ -60,5 +66,9 @@ jobs:
           path: |
             qa/playwright-report
             qa/test-results
+            qa/webkit-report
+            qa/webkit-results
+            qa/package-lock.json
+            qa/test-results-audit.json
           retention-days: 14
           if-no-files-found: warn
