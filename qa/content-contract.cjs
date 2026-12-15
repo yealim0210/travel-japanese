@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'..','content');
 const read=n=>JSON.parse(fs.readFileSync(path.join(root,n),'utf8'));
 const packs=fs.readdirSync(root).filter(n=>n.endsWith('.json')&&n!=='curriculum.json').map(read);
 const cfg=read('curriculum.json'),base=load();
-assert.deepEqual([base.data.length,base.listening.length,base.kanjiWords.length,base.kanjiSigns.length,base.variantTurns13.length,base.menu39.length,Object.keys(base.nemoFiles29).length],[107,23,154,16,7,35,203]);
+assert.deepEqual([base.data.length,base.listening.length,base.kanjiWords.length,base.kanjiSigns.length,base.variantTurns13.length,base.menu39.length,Object.keys(base.nemoFiles29).length],[107,23,154,16,7,35,372]);
 const pack={id:'test-ramen',category:'식당',items:[{id:107,type:'phrase',order:107,phraseOrder:107,cat:'식당',group:'라멘',jp:'ラーメン',kana:'ラーメン',ko:'라멘',kr:'라아멘',audio:'audio/nemo/999.mp3'},{id:'Mtest',type:'menu',order:35,cat:'식당',group:'라멘',jp:'麺',kana:'めん',ko:'면',kr:'멘',ruby:[['麺','めん']],audio:'audio/nemo/998.mp3'}]};
 const added=build([...packs,pack],cfg,{checkAudio:false});
 assert.equal(added.data.length,108);assert.equal(added.menu39.length,36);

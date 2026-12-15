@@ -526,7 +526,8 @@
           "半額",
           "はんがく"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/264.mp3"
     },
     {
       "type": "kanji",
@@ -541,7 +542,8 @@
           "割引",
           "わりびき"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/265.mp3"
     },
     {
       "type": "kanji",
@@ -556,7 +558,8 @@
           "値引",
           "ねび"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/266.mp3"
     },
     {
       "type": "kanji",
@@ -571,7 +574,8 @@
           "冷蔵",
           "れいぞう"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/267.mp3"
     },
     {
       "type": "kanji",
@@ -586,7 +590,8 @@
           "冷凍",
           "れいとう"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/268.mp3"
     },
     {
       "type": "kanji",
@@ -601,7 +606,8 @@
           "常温",
           "じょうおん"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/269.mp3"
     },
     {
       "type": "kanji",
@@ -616,7 +622,8 @@
           "要冷蔵",
           "ようれいぞう"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/270.mp3"
     },
     {
       "type": "kanji",
@@ -631,7 +638,8 @@
           "賞味期限",
           "しょうみきげん"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/271.mp3"
     },
     {
       "type": "kanji",
@@ -646,7 +654,8 @@
           "消費期限",
           "しょうひきげん"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/272.mp3"
     },
     {
       "type": "kanji",
@@ -661,7 +670,8 @@
           "原材料",
           "げんざいりょう"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/273.mp3"
     },
     {
       "type": "kanji",
@@ -676,7 +686,8 @@
           "内容量",
           "ないようりょう"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/274.mp3"
     },
     {
       "type": "kanji",
@@ -691,7 +702,8 @@
           "温",
           "あたた"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/275.mp3"
     },
     {
       "type": "kanji",
@@ -706,7 +718,8 @@
           "電子",
           "でんし"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/276.mp3"
     },
     {
       "type": "kanji",
@@ -721,7 +734,8 @@
           "弁当",
           "べんとう"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/277.mp3"
     },
     {
       "type": "kanji",
@@ -736,7 +750,8 @@
           "袋",
           "ふくろ"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/278.mp3"
     },
     {
       "type": "kanji",
@@ -751,7 +766,8 @@
           "箸",
           "はし"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/279.mp3"
     },
     {
       "type": "kanji",
@@ -766,7 +782,8 @@
           "有料",
           "ゆうりょう"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/280.mp3"
     },
     {
       "type": "kanji",
@@ -781,7 +798,8 @@
           "無料",
           "むりょう"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/281.mp3"
     },
     {
       "type": "kanji",
@@ -796,7 +814,8 @@
           "領収書",
           "りょうしゅうしょ"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/282.mp3"
     },
     {
       "type": "kanji",
@@ -811,7 +830,8 @@
           "飲料",
           "いんりょう"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/283.mp3"
     },
     {
       "type": "variant",

@@ -318,7 +318,8 @@
           "荷物",
           "にもつ"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/308.mp3"
     },
     {
       "type": "kanji",
@@ -333,7 +334,8 @@
           "手荷物",
           "てにもつ"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/309.mp3"
     },
     {
       "type": "kanji",
@@ -348,7 +350,8 @@
           "預",
           "あず"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/310.mp3"
     },
     {
       "type": "kanji",
@@ -363,7 +366,8 @@
           "受取",
           "うけとり"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/311.mp3"
     },
     {
       "type": "kanji",
@@ -378,7 +382,8 @@
           "搭乗口",
           "とうじょうぐち"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/312.mp3"
     },
     {
       "type": "kanji",
@@ -393,7 +398,8 @@
           "搭乗",
           "とうじょう"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/313.mp3"
     },
     {
       "type": "kanji",
@@ -408,7 +414,8 @@
           "出発",
           "しゅっぱつ"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/314.mp3"
     },
     {
       "type": "kanji",
@@ -423,7 +430,8 @@
           "国内線",
           "こくないせん"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/315.mp3"
     },
     {
       "type": "kanji",
@@ -438,7 +446,8 @@
           "国際線",
           "こくさいせん"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/316.mp3"
     },
     {
       "type": "kanji",
@@ -453,7 +462,8 @@
           "保安検査",
           "ほあんけんさ"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/317.mp3"
     },
     {
       "type": "kanji",
@@ -468,7 +478,8 @@
           "入国",
           "にゅうこく"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/318.mp3"
     },
     {
       "type": "kanji",
@@ -483,7 +494,8 @@
           "出国",
           "しゅっこく"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/319.mp3"
     },
     {
       "type": "kanji",
@@ -498,7 +510,8 @@
           "税関",
           "ぜいかん"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/320.mp3"
     },
     {
       "type": "kanji",
@@ -513,7 +526,8 @@
           "宿泊",
           "しゅくはく"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/321.mp3"
     },
     {
       "type": "kanji",
@@ -528,7 +542,8 @@
           "受付",
           "うけつけ"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/322.mp3"
     },
     {
       "type": "kanji",
@@ -543,7 +558,8 @@
           "客室",
           "きゃくしつ"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/323.mp3"
     },
     {
       "type": "kanji",
@@ -558,7 +574,8 @@
           "清掃",
           "せいそう"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/324.mp3"
     },
     {
       "type": "kanji",
@@ -573,7 +590,8 @@
           "鍵",
           "かぎ"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/325.mp3"
     },
     {
       "type": "kanji",
@@ -588,7 +606,8 @@
           "朝食",
           "ちょうしょく"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/326.mp3"
     },
     {
       "type": "kanji",
@@ -603,7 +622,8 @@
           "延長",
           "えんちょう"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/327.mp3"
     },
     {
       "type": "variant",

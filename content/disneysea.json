@@ -312,7 +312,8 @@
           "時間",
           "じかん"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/328.mp3"
     },
     {
       "type": "kanji",
@@ -327,7 +328,8 @@
           "入場",
           "にゅうじょう"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/329.mp3"
     },
     {
       "type": "kanji",
@@ -342,7 +344,8 @@
           "退場",
           "たいじょう"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/330.mp3"
     },
     {
       "type": "kanji",
@@ -357,7 +360,8 @@
           "再入場",
           "さいにゅうじょう"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/331.mp3"
     },
     {
       "type": "kanji",
@@ -372,7 +376,8 @@
           "身長制限",
           "しんちょうせいげん"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/332.mp3"
     },
     {
       "type": "kanji",
@@ -387,7 +392,8 @@
           "利用",
           "りよう"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/333.mp3"
     },
     {
       "type": "kanji",
@@ -402,7 +408,8 @@
           "休止",
           "きゅうし"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/334.mp3"
     },
     {
       "type": "kanji",
@@ -417,7 +424,8 @@
           "撮影",
           "さつえい"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/335.mp3"
     },
     {
       "type": "kanji",
@@ -432,7 +440,8 @@
           "禁止",
           "きんし"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/336.mp3"
     },
     {
       "type": "kanji",
@@ -447,7 +456,8 @@
           "案内",
           "あんない"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/337.mp3"
     },
     {
       "type": "kanji",
@@ -462,7 +472,8 @@
           "開園",
           "かいえん"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/338.mp3"
     },
     {
       "type": "kanji",
@@ -477,7 +488,8 @@
           "閉園",
           "へいえん"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/339.mp3"
     },
     {
       "type": "kanji",
@@ -496,7 +508,8 @@
           "物",
           "もの"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/340.mp3"
     },
     {
       "type": "kanji",
@@ -511,7 +524,8 @@
           "救護室",
           "きゅうごしつ"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/341.mp3"
     },
     {
       "type": "kanji",
@@ -526,7 +540,8 @@
           "集合",
           "しゅうごう"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/342.mp3"
     },
     {
       "type": "variant",

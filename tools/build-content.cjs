@@ -8,7 +8,7 @@ function build(packs,cfg,{checkAudio=true}={}){
  function lex(x){text(x.jp,'Japanese text');const runs=x.jp.match(/[\p{Script=Han}々]+/gu)||[];
  if(x.ruby){assert.deepEqual(x.ruby.map(r=>r[0]),runs,'ruby spans '+x.jp);for(const [,r] of x.ruby)assert(/^[ぁ-ゖー]+$/.test(r),'ruby reading '+x.jp);if(Object.hasOwn(rubyMap38,x.jp))assert.deepEqual(rubyMap38[x.jp],x.ruby);rubyMap38[x.jp]=x.ruby}
  else if(runs.length)assert(x.legacyMissingRuby===true,'missing ruby '+x.jp);
- if(x.audio){assert(/^audio\/nemo\/\d+\.mp3$/.test(x.audio),'audio path');if(Object.hasOwn(nemoFiles29,x.jp))assert.equal(nemoFiles29[x.jp],x.audio);nemoFiles29[x.jp]=x.audio;if(checkAudio)assert(fs.statSync(path.join(root,x.audio)).size>500,'audio '+x.audio)}}
+ if(x.audio){assert(/^audio\/nemo(?:-batch)?\/\d+\.mp3$/.test(x.audio),'audio path');if(Object.hasOwn(nemoFiles29,x.jp))assert.equal(nemoFiles29[x.jp],x.audio);nemoFiles29[x.jp]=x.audio;if(checkAudio)assert(fs.statSync(path.join(root,x.audio)).size>500,'audio '+x.audio)}}
  for(const p of packs){text(p.id,'pack');assert(!pids.has(p.id),'duplicate pack');pids.add(p.id);for(const x of p.items){assert(types.includes(x.type),'type');assert.equal(x.cat,p.category);assert(x.type==='phrase'?Number.isSafeInteger(x.id)&&x.id>=0:typeof x.id==='string'&&/^[A-Za-z][A-Za-z0-9_-]*$/.test(x.id)&&!Object.hasOwn(Object.prototype,x.id),'unsafe content ID');assert(!ids.has(String(x.id)),'duplicate ID');ids.add(String(x.id));assert(Number.isInteger(x.order)&&x.order>=0,'order');text(x.ko,'meaning');text(x.kana,'kana');lex(x);
  if(['phrase','listening','variant','menu'].includes(x.type))text(x.audio,'audio');
  if(x.type==='phrase'){text(x.group,'group');assert(Number.isInteger(x.phraseOrder),'phrase order')}

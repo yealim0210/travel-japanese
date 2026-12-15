@@ -19,7 +19,8 @@
           "次回入荷未定",
           "じかいにゅうかみてい"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/358.mp3"
     },
     {
       "type": "sign",
@@ -34,7 +35,8 @@
           "一人様一点",
           "ひとりさまいってん"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/359.mp3"
     },
     {
       "type": "sign",
@@ -61,7 +63,8 @@
           "入場可能",
           "にゅうじょうかのう"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/360.mp3"
     },
     {
       "type": "sign",
@@ -76,7 +79,8 @@
           "本日完売",
           "ほんじつかんばい"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/361.mp3"
     },
     {
       "type": "sign",
@@ -95,7 +99,8 @@
           "円",
           "えん"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/362.mp3"
     },
     {
       "type": "sign",
@@ -110,7 +115,8 @@
           "満席",
           "まんせき"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/363.mp3"
     },
     {
       "type": "sign",
@@ -125,7 +131,8 @@
           "本日臨時休業",
           "ほんじつりんじきゅうぎょう"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/364.mp3"
     },
     {
       "type": "sign",
@@ -140,7 +147,8 @@
           "半額",
           "はんがく"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/264.mp3"
     },
     {
       "type": "sign",
@@ -159,7 +167,8 @@
           "以下",
           "いか"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/366.mp3"
     },
     {
       "type": "sign",
@@ -182,7 +191,8 @@
           "乗換",
           "のりかえ"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/367.mp3"
     },
     {
       "type": "sign",
@@ -201,7 +211,8 @@
           "必要",
           "ひつよう"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/368.mp3"
     },
     {
       "type": "sign",
@@ -216,7 +227,8 @@
           "運転見合",
           "うんてんみあ"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/369.mp3"
     },
     {
       "type": "sign",
@@ -231,7 +243,8 @@
           "手荷物預",
           "てにもつあず"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/370.mp3"
     },
     {
       "type": "sign",
@@ -246,7 +259,8 @@
           "搭乗口変更",
           "とうじょうぐちへんこう"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/371.mp3"
     },
     {
       "type": "sign",
@@ -261,7 +275,8 @@
           "運営休止中",
           "うんえいきゅうしちゅう"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/372.mp3"
     },
     {
       "type": "sign",
@@ -276,7 +291,8 @@
           "撮影禁止",
           "さつえいきんし"
         ]
-      ]
+      ],
+      "audio": "audio/nemo-batch/373.mp3"
     }
   ]
 }
