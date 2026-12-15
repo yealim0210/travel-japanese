@@ -2,7 +2,15 @@
 No audio replacement. Results are triage evidence, not pronunciation scores."""
 import json, hashlib
 from pathlib import Path
-from audio_quality import normalize, classify, distance
+from importlib.util import spec_from_file_location, module_from_spec
+
+# Load the existing hyphenated script without renaming its CLI entry point.
+spec = spec_from_file_location("audio_quality", Path(__file__).resolve().with_name("audio-quality.py"))
+assert spec is not None and spec.loader is not None
+quality = module_from_spec(spec)
+spec.loader.exec_module(quality)
+normalize, classify, distance = quality.normalize, quality.classify, quality.distance
+quality.self_test()
 ROOT=Path(__file__).resolve().parents[1]
 IDS=[10,36,43,47,51,54,58,69,74,80,84,90,93,104,108,110,125,150,152,153,154,155,158,159,162,167,170,171,172,175,176,181,183,188,198,199,201]
 # Confirmed orthographic-only differences in run #3. Keep other cases open.
