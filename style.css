@@ -49,7 +49,7 @@ footer:empty,#err15:empty,.hero p.muted:empty{display:none}/* V20: concise recor
 .record-summary20 h2,.record-options20 h2{font-size:18px;margin:0 0 10px}.record-grid20{display:grid;grid-template-columns:1fr 1fr;gap:12px}.record-grid20>div{min-width:0}.record-grid20>div+div{border-left:1px solid var(--line);padding-left:12px}.record-grid20 small,.record-grid20 strong{display:block}.record-grid20 strong{font-size:23px;line-height:1.5;font-variant-numeric:tabular-nums}.record-grid20 strong span{font-size:13px;font-weight:400;color:var(--muted)}.record-link20{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 0;border:0;border-radius:0;background:transparent;text-align:left;font-size:15px;color:var(--ink)}.record-link20+ .record-link20{border-top:1px solid var(--line)}.record-link20>span:first-child{flex:1}.record-link20>span[aria-hidden]{font-size:23px;color:var(--muted)}.record-link20 select{min-height:44px;padding:5px 10px}.record-link20 input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent);margin:0 10px}.record-backup20 summary{font-weight:600;min-height:44px}.record-backup20 label{display:block;margin:12px 0 4px}.home-review20{margin-top:8px;border-bottom:1px solid var(--line);padding:10px 4px}
 
 /* V21: mobile-first neutral surfaces, accessible blue actions, original artwork untouched. */
-:root{--bg:#F2F4F6;--surface:#FFFFFF;--paper:#FFFFFF;--ink:#191F28;--muted:#626E7C;--accent:#1768D5;--line:#E5E8EB;--success:#18794E;--error:#B42318;--soft:#F2F4F6;--blue-soft:#E8F3FF;--nav-space:calc(88px + env(safe-area-inset-bottom,0px));color-scheme:light}
+:root{--bg:#F2F4F6;--surface:#FFFFFF;--paper:#FFFFFF;--ink:#191F28;--muted:#626E7C;--accent:#1768D5;--line:#E5E8EB;--success:#18794E;--error:#B42318;--soft:#F2F4F6;--blue-soft:#E8F3FF;--nav-space:calc(104px + env(safe-area-inset-bottom,0px));color-scheme:light}
 body{background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:16px;line-height:1.55}
 main{max-width:640px;padding:16px 16px var(--nav-space)}
 .toplevel16{min-height:48px;margin:0 0 12px;gap:12px}.toplevel16 h1{font-size:24px;line-height:1.35;font-weight:750;margin:0}
@@ -71,7 +71,7 @@ button:not(:disabled):active{transform:scale(.98)}
 .lesson-card .workbook-choices button[data-result="correct"]::before{content:"✓ ";font-weight:700}
 .feedback.correct14{background:#EAF7EF;color:var(--success)}
 .feedback.wrong14{background:#FFF1F0;color:var(--error)}
-.complete14{animation:complete14 250ms ease-out}
+.complete14{animation:complete14 250ms ease-out;background:#E2F2E8;color:#185C39;font-weight:700}
 .record-link20 input[role=switch]{appearance:none;width:46px;height:28px;border:0;border-radius:20px;background:#B0B8C1;position:relative;cursor:pointer;flex-shrink:0}
 .record-link20 input[role=switch]::before{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;background:white;border-radius:50%;transition:transform 120ms ease}
 .record-link20 input[role=switch]:checked{background:var(--accent)}
