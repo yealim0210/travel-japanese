@@ -47,7 +47,7 @@ jobs:
         run: |
           command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
           node audio-contract.cjs
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
       - name: Capture resolved dependency lock and security audit
         run: |
           npm audit --json > test-results-audit.json || true
