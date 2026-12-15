@@ -1,0 +1,1636 @@
+{
+  "schemaVersion": 1,
+  "scope": "Japanese reading references from curriculum, not synthesized audio. Not a human-listening or pitch-accent gold standard.",
+  "entries": [
+    {
+      "file": "audio/nemo/001.mp3",
+      "text": "すみません。",
+      "reading": "すみません。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/002.mp3",
+      "text": "ありがとうございます。",
+      "reading": "ありがとうございます。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/003.mp3",
+      "text": "はい、お願いします。",
+      "reading": "はい、おねがいします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/004.mp3",
+      "text": "いいえ、大丈夫です。",
+      "reading": "いいえ、だいじょうぶです。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/005.mp3",
+      "text": "これをください。",
+      "reading": "これをください。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/006.mp3",
+      "text": "いくらですか？",
+      "reading": "いくらですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/007.mp3",
+      "text": "よく分かりません。",
+      "reading": "よくわかりません。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/008.mp3",
+      "text": "もう少しゆっくり話してください。",
+      "reading": "もうすこしゆっくりはなしてください。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/009.mp3",
+      "text": "もう一度お願いします。",
+      "reading": "もういちどおねがいします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/010.mp3",
+      "text": "トイレはどこですか？",
+      "reading": "トイレはどこですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/011.mp3",
+      "text": "日本語があまり話せません。",
+      "reading": "にほんごがあまりはなせません。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/012.mp3",
+      "text": "この画面を見ていただけますか？",
+      "reading": "このがめんをみていただけますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/013.mp3",
+      "text": "写真を撮ってもいいですか？",
+      "reading": "しゃしんをとってもいいですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/014.mp3",
+      "text": "助けてください。",
+      "reading": "たすけてください。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/015.mp3",
+      "text": "具合が悪いです。",
+      "reading": "ぐあいがわるいです。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/016.mp3",
+      "text": "二人です。",
+      "reading": "ふたりです。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/017.mp3",
+      "text": "予約していません。",
+      "reading": "よやくしていません。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/018.mp3",
+      "text": "どのくらい待ちますか？",
+      "reading": "どのくらいまちますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/019.mp3",
+      "text": "メニューをお願いします。",
+      "reading": "メニューをおねがいします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/020.mp3",
+      "text": "おすすめは何ですか？",
+      "reading": "おすすめはなんですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/021.mp3",
+      "text": "これを一つと、これを二つお願いします。",
+      "reading": "これをひとつと、これをふたつおねがいします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/022.mp3",
+      "text": "お水をお願いします。",
+      "reading": "おみずをおねがいします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/023.mp3",
+      "text": "辛いですか？",
+      "reading": "からいですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/024.mp3",
+      "text": "何が入っていますか？",
+      "reading": "なにがはいっていますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/025.mp3",
+      "text": "辛さを控えめにできますか？",
+      "reading": "からさをひかえめにできますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/026.mp3",
+      "text": "注文してもいいですか？",
+      "reading": "ちゅうもんしてもいいですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/027.mp3",
+      "text": "お会計をお願いします。",
+      "reading": "おかいけいをおねがいします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/028.mp3",
+      "text": "別々に払えますか？",
+      "reading": "べつべつにはらえますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/029.mp3",
+      "text": "持ち帰りできますか？",
+      "reading": "もちかえりできますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/030.mp3",
+      "text": "ごちそうさまでした。",
+      "reading": "ごちそうさまでした。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/031.mp3",
+      "text": "この電車は三宮に行きますか？",
+      "reading": "このでんしゃはさんのみやにいきますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/032.mp3",
+      "text": "どこで乗り換えますか？",
+      "reading": "どこでのりかえますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/033.mp3",
+      "text": "何番ホームですか？",
+      "reading": "なんばんホームですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/034.mp3",
+      "text": "この駅で降りればいいですか？",
+      "reading": "このえきでおりればいいですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/035.mp3",
+      "text": "このバスは東京駅に行きますか？",
+      "reading": "このバスはとうきょうえきにいきますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/036.mp3",
+      "text": "バス乗り場はどこですか？",
+      "reading": "バスのりばはどこですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/037.mp3",
+      "text": "終電は何時ですか？",
+      "reading": "しゅうでんはなんじですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/038.mp3",
+      "text": "ここまで行きたいです。",
+      "reading": "ここまでいきたいです。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/039.mp3",
+      "text": "歩いてどのくらいかかりますか？",
+      "reading": "あるいてどのくらいかかりますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/040.mp3",
+      "text": "ICカードは使えますか？",
+      "reading": "アイシーカードはつかえますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/041.mp3",
+      "text": "チャージしたいです。",
+      "reading": "チャージしたいです。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/042.mp3",
+      "text": "予約しています。このチケットです。",
+      "reading": "よやくしています。このチケットです。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/043.mp3",
+      "text": "スーツケースは預けられますか？",
+      "reading": "スーツケースはあずけられますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/044.mp3",
+      "text": "どの出口から出ればいいですか？",
+      "reading": "どのでぐちからでればいいですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/045.mp3",
+      "text": "空港までどのくらいかかりますか？",
+      "reading": "くうこうまでどのくらいかかりますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/046.mp3",
+      "text": "こちらの商品はありますか？",
+      "reading": "こちらのしょうひんはありますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/047.mp3",
+      "text": "在庫はありますか？",
+      "reading": "ざいこはありますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/048.mp3",
+      "text": "ほかの店舗に在庫はありますか？",
+      "reading": "ほかのてんぽにざいこはありますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/049.mp3",
+      "text": "再入荷の予定はありますか？",
+      "reading": "さいにゅうかのよていはありますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/050.mp3",
+      "text": "新商品はどこにありますか？",
+      "reading": "しんしょうひんはどこにありますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/051.mp3",
+      "text": "ご当地限定ですか？",
+      "reading": "ごとうちげんていですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/052.mp3",
+      "text": "一人何個まで買えますか？",
+      "reading": "ひとりなんこまでかえますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/053.mp3",
+      "text": "整理券は必要ですか？",
+      "reading": "せいりけんはひつようですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/054.mp3",
+      "text": "どこに並べばいいですか？",
+      "reading": "どこにならべばいいですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/055.mp3",
+      "text": "免税できますか？",
+      "reading": "めんぜいできますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/056.mp3",
+      "text": "これも免税対象ですか？",
+      "reading": "これもめんぜいたいしょうですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/057.mp3",
+      "text": "ほかの色もありますか？",
+      "reading": "ほかのいろもありますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/058.mp3",
+      "text": "試着してもいいですか？",
+      "reading": "しちゃくしてもいいですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/059.mp3",
+      "text": "もう少し見てみます。",
+      "reading": "もうすこしみてみます。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/060.mp3",
+      "text": "これにします。",
+      "reading": "これにします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/061.mp3",
+      "text": "袋をお願いします。",
+      "reading": "ふくろをおねがいします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/062.mp3",
+      "text": "袋は要りません。",
+      "reading": "ふくろはいりません。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/063.mp3",
+      "text": "温めてください。",
+      "reading": "あたためてください。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/064.mp3",
+      "text": "温めなくて大丈夫です。",
+      "reading": "あたためなくてだいじょうぶです。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/065.mp3",
+      "text": "お箸をお願いします。",
+      "reading": "おはしをおねがいします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/066.mp3",
+      "text": "スプーンもお願いします。",
+      "reading": "スプーンもおねがいします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/067.mp3",
+      "text": "カードでお願いします。",
+      "reading": "カードでおねがいします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/068.mp3",
+      "text": "現金でお願いします。",
+      "reading": "げんきんでおねがいします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/069.mp3",
+      "text": "レシートをください。",
+      "reading": "レシートをください。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/070.mp3",
+      "text": "ポイントカードはありません。",
+      "reading": "ポイントカードはありません。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/071.mp3",
+      "text": "ここで食べてもいいですか？",
+      "reading": "ここでたべてもいいですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/072.mp3",
+      "text": "電子レンジはどこですか？",
+      "reading": "でんしレンジはどこですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/073.mp3",
+      "text": "これも一緒にお願いします。",
+      "reading": "これもいっしょにおねがいします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/074.mp3",
+      "text": "袋を二枚お願いします。",
+      "reading": "ふくろをにまいおねがいします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/075.mp3",
+      "text": "別々の袋に入れてください。",
+      "reading": "べつべつのふくろにいれてください。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/076.mp3",
+      "text": "チェックインをお願いします。",
+      "reading": "チェックインをおねがいします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/077.mp3",
+      "text": "予約名はこちらです。",
+      "reading": "よやくめいはこちらです。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/078.mp3",
+      "text": "チェックイン前に荷物を預けられますか？",
+      "reading": "チェックインまえににもつをあずけられますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/079.mp3",
+      "text": "チェックアウト後も荷物を預けられますか？",
+      "reading": "チェックアウトごもにもつをあずけられますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/080.mp3",
+      "text": "荷物を取りに来ました。",
+      "reading": "にもつをとりにきました。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/081.mp3",
+      "text": "チェックアウトは何時までですか？",
+      "reading": "チェックアウトはなんじまでですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/082.mp3",
+      "text": "搭乗口はどこですか？",
+      "reading": "とうじょうぐちはどこですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/083.mp3",
+      "text": "この荷物は機内に持ち込めますか？",
+      "reading": "このにもつはきないにもちこめますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/084.mp3",
+      "text": "パスポートをなくしました。",
+      "reading": "パスポートをなくしました。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/085.mp3",
+      "text": "忘れ物センターはどこですか？",
+      "reading": "わすれものセンターはどこですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/086.mp3",
+      "text": "待ち時間はどのくらいですか？",
+      "reading": "まちじかんはどのくらいですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/087.mp3",
+      "text": "このアトラクションは利用できますか？",
+      "reading": "このアトラクションはりようできますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/088.mp3",
+      "text": "入口はどこですか？",
+      "reading": "いりぐちはどこですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/089.mp3",
+      "text": "パスは必要ですか？",
+      "reading": "パスはひつようですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/090.mp3",
+      "text": "この時間に来ればいいですか？",
+      "reading": "このじかんにくればいいですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/091.mp3",
+      "text": "アプリでどうやって予約しますか？",
+      "reading": "アプリでどうやってよやくしますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/092.mp3",
+      "text": "写真を撮っていただけますか？",
+      "reading": "しゃしんをとっていただけますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/093.mp3",
+      "text": "ショーは何時からですか？",
+      "reading": "ショーはなんじからですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/094.mp3",
+      "text": "この商品はここでしか買えませんか？",
+      "reading": "このしょうひんはここでしかかえませんか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/095.mp3",
+      "text": "ここから一番近い駅はどこですか？",
+      "reading": "ここからいちばんちかいえきはどこですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/096.mp3",
+      "text": "袋はご利用ですか？",
+      "reading": "ふくろはごりようですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/097.mp3",
+      "text": "お弁当は温めますか？",
+      "reading": "おべんとうはあたためますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/098.mp3",
+      "text": "お箸はお付けしますか？",
+      "reading": "おはしはおつけしますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/099.mp3",
+      "text": "ポイントカードはお持ちですか？",
+      "reading": "ポイントカードはおもちですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/100.mp3",
+      "text": "持っていません。",
+      "reading": "もっていません。",
+      "source": "manual_context_reading",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/101.mp3",
+      "text": "ありません。",
+      "reading": "ありません。",
+      "source": "manual_context_reading",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/102.mp3",
+      "text": "こちらは売り切れです。",
+      "reading": "こちらはうりきれです。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/103.mp3",
+      "text": "分かりました。",
+      "reading": "わかりました。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/104.mp3",
+      "text": "お一人様一点までです。",
+      "reading": "おひとりさまいってんまでです。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/105.mp3",
+      "text": "これを一つお願いします。",
+      "reading": "これをひとつおねがいします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/106.mp3",
+      "text": "整理券をお持ちですか？",
+      "reading": "せいりけんをおもちですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/107.mp3",
+      "text": "どこでもらえますか？",
+      "reading": "どこでもらえますか？",
+      "source": "manual_context_reading",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/108.mp3",
+      "text": "こちらは免税対象外です。",
+      "reading": "こちらはめんぜいたいしょうがいです。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/109.mp3",
+      "text": "何名様ですか？",
+      "reading": "なんめいさまですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/110.mp3",
+      "text": "一人です。",
+      "reading": "ひとりです。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/111.mp3",
+      "text": "ご注文はお決まりですか？",
+      "reading": "ごちゅうもんはおきまりですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/112.mp3",
+      "text": "これをお願いします。",
+      "reading": "これをおねがいします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/113.mp3",
+      "text": "もう少し待ってください。",
+      "reading": "もうすこしまってください。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/114.mp3",
+      "text": "店内でお召し上がりですか？",
+      "reading": "てんないでおめしあがりですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/115.mp3",
+      "text": "はい、店内で。",
+      "reading": "はい、てんないで。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/116.mp3",
+      "text": "持ち帰りでお願いします。",
+      "reading": "もちかえりでおねがいします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/117.mp3",
+      "text": "次の駅で乗り換えてください。",
+      "reading": "つぎのえきでのりかえてください。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/118.mp3",
+      "text": "この電車は大阪まで行きません。",
+      "reading": "このでんしゃはおおさかまでいきません。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/119.mp3",
+      "text": "パスポートをお願いします。",
+      "reading": "パスポートをおねがいします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/120.mp3",
+      "text": "はい、どうぞ。",
+      "reading": "はい、どうぞ。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/121.mp3",
+      "text": "こちらです。",
+      "reading": "こちらです。",
+      "source": "manual_context_reading",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/122.mp3",
+      "text": "チェックインは三時からです。",
+      "reading": "チェックインはさんじからです。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/123.mp3",
+      "text": "荷物を預けられますか？",
+      "reading": "にもつをあずけられますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/124.mp3",
+      "text": "ただいま六十分待ちです。",
+      "reading": "ただいまろくじゅっぷんまちです。",
+      "source": "curriculum",
+      "alternatives": [
+        "ただいまろくじっぷんまちです。"
+      ],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/125.mp3",
+      "text": "こちらの入口からお入りください。",
+      "reading": "こちらのいりぐちからおはいりください。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/126.mp3",
+      "text": "すみません、もう一度お願いします。",
+      "reading": "すみません、もういちどおねがいします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/127.mp3",
+      "text": "はい、分かりました。",
+      "reading": "はい、わかりました。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/128.mp3",
+      "text": "もちろんです。",
+      "reading": "もちろんです。",
+      "source": "manual_context_reading",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/129.mp3",
+      "text": "お飲み物はいかがですか？",
+      "reading": "おのみものはいかがですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/130.mp3",
+      "text": "次の電車は三番ホームから出ます。",
+      "reading": "つぎのでんしゃはさんばんホームからでます。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/131.mp3",
+      "text": "何時に出ますか？",
+      "reading": "なんじにでますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/132.mp3",
+      "text": "こちらは明日入荷する予定です。",
+      "reading": "こちらはあしたにゅうかするよていです。",
+      "source": "curriculum",
+      "alternatives": [
+        "こちらはあすにゅうかするよていです。"
+      ],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/133.mp3",
+      "text": "何時から販売しますか？",
+      "reading": "なんじからはんばいしますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/134.mp3",
+      "text": "レシートはご利用ですか？",
+      "reading": "レシートはごりようですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/135.mp3",
+      "text": "お荷物をお預かりしますか？",
+      "reading": "おにもつをおあずかりしますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/136.mp3",
+      "text": "こちらは現在ご利用いただけません。",
+      "reading": "こちらはげんざいごりよういただけません。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/137.mp3",
+      "text": "いつから利用できますか？",
+      "reading": "いつからりようできますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/138.mp3",
+      "text": "はい、あります。",
+      "reading": "はい、あります。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/139.mp3",
+      "text": "いいえ、持っていません。",
+      "reading": "いいえ、もっていません。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/140.mp3",
+      "text": "一人一点ですか？",
+      "reading": "ひとりいってんですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/141.mp3",
+      "text": "はい、持っています。",
+      "reading": "はい、もっています。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/142.mp3",
+      "text": "持っていません。どこでもらえますか？",
+      "reading": "もっていません。どこでもらえますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/143.mp3",
+      "text": "免税対象の商品はありますか？",
+      "reading": "めんぜいたいしょうのしょうひんはありますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/144.mp3",
+      "text": "大阪行きは何時ですか？",
+      "reading": "おおさかゆきはなんじですか？",
+      "source": "curriculum",
+      "alternatives": [
+        "おおさかいきはなんじですか？"
+      ],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/145.mp3",
+      "text": "また後で来ます。",
+      "reading": "またあとできます。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/146.mp3",
+      "text": "ねぎま",
+      "reading": "ねぎま",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/147.mp3",
+      "text": "もも",
+      "reading": "もも",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/148.mp3",
+      "text": "むね",
+      "reading": "むね",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/149.mp3",
+      "text": "ささみ",
+      "reading": "ささみ",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/150.mp3",
+      "text": "つくね",
+      "reading": "つくね",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/151.mp3",
+      "text": "皮",
+      "reading": "かわ",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/152.mp3",
+      "text": "砂肝",
+      "reading": "すなぎも",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/153.mp3",
+      "text": "ハツ",
+      "reading": "ハツ",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/154.mp3",
+      "text": "レバー",
+      "reading": "レバー",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/155.mp3",
+      "text": "ぼんじり",
+      "reading": "ぼんじり",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/156.mp3",
+      "text": "せせり",
+      "reading": "せせり",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/157.mp3",
+      "text": "軟骨",
+      "reading": "なんこつ",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/158.mp3",
+      "text": "手羽先",
+      "reading": "てばさき",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/159.mp3",
+      "text": "塩",
+      "reading": "しお",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/160.mp3",
+      "text": "タレ",
+      "reading": "タレ",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/161.mp3",
+      "text": "まぐろ",
+      "reading": "まぐろ",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/162.mp3",
+      "text": "赤身",
+      "reading": "あかみ",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/163.mp3",
+      "text": "中トロ",
+      "reading": "ちゅうトロ",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/164.mp3",
+      "text": "大トロ",
+      "reading": "おおトロ",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/165.mp3",
+      "text": "サーモン",
+      "reading": "サーモン",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/166.mp3",
+      "text": "はまち",
+      "reading": "はまち",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/167.mp3",
+      "text": "ぶり",
+      "reading": "ぶり",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/168.mp3",
+      "text": "鯛",
+      "reading": "たい",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/169.mp3",
+      "text": "ひらめ",
+      "reading": "ひらめ",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/170.mp3",
+      "text": "えんがわ",
+      "reading": "えんがわ",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/171.mp3",
+      "text": "しめ鯖",
+      "reading": "しめさば",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/172.mp3",
+      "text": "あじ",
+      "reading": "あじ",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/173.mp3",
+      "text": "いか",
+      "reading": "いか",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/174.mp3",
+      "text": "たこ",
+      "reading": "たこ",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/175.mp3",
+      "text": "えび",
+      "reading": "えび",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/176.mp3",
+      "text": "ほたて",
+      "reading": "ほたて",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/177.mp3",
+      "text": "うに",
+      "reading": "うに",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/178.mp3",
+      "text": "いくら",
+      "reading": "いくら",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/179.mp3",
+      "text": "穴子",
+      "reading": "あなご",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/180.mp3",
+      "text": "玉子",
+      "reading": "たまご",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/181.mp3",
+      "text": "塩でお願いします。",
+      "reading": "しおでおねがいします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/182.mp3",
+      "text": "タレでお願いします。",
+      "reading": "タレでおねがいします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/183.mp3",
+      "text": "ねぎまを二本お願いします。",
+      "reading": "ねぎまをにほんおねがいします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/184.mp3",
+      "text": "焼き鳥の盛り合わせをお願いします。",
+      "reading": "やきとりのもりあわせをおねがいします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/185.mp3",
+      "text": "一本から注文できますか？",
+      "reading": "いっぽんからちゅうもんできますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/186.mp3",
+      "text": "よく焼いてください。",
+      "reading": "よくやいてください。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/187.mp3",
+      "text": "わさび抜きでお願いします。",
+      "reading": "わさびぬきでおねがいします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/188.mp3",
+      "text": "まぐろを二貫お願いします。",
+      "reading": "まぐろをにかんおねがいします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/189.mp3",
+      "text": "握りの盛り合わせをお願いします。",
+      "reading": "にぎりのもりあわせをおねがいします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/190.mp3",
+      "text": "シャリは少なめでお願いします。",
+      "reading": "シャリはすくなめでおねがいします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/191.mp3",
+      "text": "追加注文してもいいですか？",
+      "reading": "ついかちゅうもんしてもいいですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/192.mp3",
+      "text": "これは何の魚ですか？",
+      "reading": "これはなんのさかなですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/193.mp3",
+      "text": "塩とタレ、どちらにしますか？",
+      "reading": "しおとタレ、どちらにしますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/194.mp3",
+      "text": "何本にしますか？",
+      "reading": "なんぼんにしますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/195.mp3",
+      "text": "盛り合わせはいかがですか？",
+      "reading": "もりあわせはいかがですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/196.mp3",
+      "text": "わさびは入れてもよろしいですか？",
+      "reading": "わさびはいれてもよろしいですか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/197.mp3",
+      "text": "何貫にしますか？",
+      "reading": "なんかんにしますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/198.mp3",
+      "text": "シャリの量はどうしますか？",
+      "reading": "シャリのりょうはどうしますか？",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": true
+    },
+    {
+      "file": "audio/nemo/199.mp3",
+      "text": "二本お願いします。",
+      "reading": "にほんおねがいします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/200.mp3",
+      "text": "一本お願いします。",
+      "reading": "いっぽんおねがいします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/201.mp3",
+      "text": "二貫お願いします。",
+      "reading": "にかんおねがいします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/202.mp3",
+      "text": "一貫お願いします。",
+      "reading": "いっかんおねがいします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    },
+    {
+      "file": "audio/nemo/203.mp3",
+      "text": "普通でお願いします。",
+      "reading": "ふつうでおねがいします。",
+      "source": "curriculum",
+      "alternatives": [],
+      "question": false
+    }
+  ]
+}
