@@ -53,10 +53,10 @@ def plan():
         if text in mapped:
             reuse[text]=mapped[text]
             continue
-        reading=x.get("audioReading",x["kana"])
+        reading=x.get("audioReading") or x.get("kana","")
         if not re.fullmatch("[ぁ-ゖァ-ヺー、。！？?！\\s]+",reading):
             raise ValueError("Explicit phonetic audioReading required: "+text)
-        entry=dict(text=text,reading=reading,source=x.get("audioSource",text.replace("\n","、")),speaker=x.get("audioSpeaker",10005),file=hashlib.sha256(text.encode()).hexdigest()[:24]+".mp3")
+        entry=dict(text=text,reading=reading,source=x.get("audioSource",text.replace("\n","、")),speaker=x.get("audioSpeaker",10005),file="audio/nemo-generated/"+hashlib.sha256(text.encode()).hexdigest()[:24]+".mp3")
         assert pending.setdefault(text,entry)==entry,"Conflicting reading or voice: "+text
     return list(pending.values()),reuse
 def synth(entry,target):
@@ -98,10 +98,11 @@ def main():
         return
     voices={st["id"]:v["name"] for v in json.loads(api("/speakers")) for st in v["styles"]}
     assert voices.get(10005)=="女声1"
+    assert all(e["speaker"] in voices for e in entries),"Unknown Nemo speaker"
     report=out/"report.json"
     done={r["file"]:r for r in read(report)} if report.exists() else {}
     for entry in entries:
-        target=out/entry["file"]
+        target=out/pathlib.Path(entry["file"]).name
         if target.exists():
             prior=done.get(entry["file"],{})
             assert prior.get("sha256")==digest(target) and all(prior.get(k)==v for k,v in entry.items()),"Unverified existing output: "+str(target)

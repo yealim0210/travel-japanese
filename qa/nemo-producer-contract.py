@@ -27,6 +27,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert len(pending)==2 and reuse=={"半額":"audio/001.mp3"}
     assert pending[1]["reading"]=="じゅうど" and pending[1]["source"]=="十度"
     assert nemo.plan()==(pending,reuse)
+    assert all(e['file'].startswith('audio/nemo-generated/') and len(pathlib.Path(e['file']).stem)==24 for e in pending)
     assert nemo.mora_key("びょういん")==nemo.mora_key("ビョオイン")
     assert nemo.mora_key("びょいん")!=nemo.mora_key("ビョオイン")
     assert original.read_bytes()==before

@@ -1,12 +1,13 @@
 const {test,expect}=require('@playwright/test');
 const key='travelJapanese40_v1';
+const baseline=require('../tools/build-content.cjs').load();
 const live='https://yealim0210.github.io/travel-japanese/';
 test.beforeEach(async({page})=>{page.setDefaultTimeout(8000);page.on('dialog',d=>d.accept());});
 async function screenshot(page,info,name){await page.screenshot({path:info.outputPath(name+'.png'),fullPage:true});}
 async function open(page){await page.goto('/index.html',{waitUntil:'domcontentloaded'});if(await page.getByRole('button',{name:'둘러보기',exact:true}).isVisible())await page.getByRole('button',{name:'둘러보기',exact:true}).click();await expect(page.locator('#view')).toContainText('학습');}
 async function layout(page){expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();await expect(page.locator('#nav button')).toHaveCount(5);const bad=await page.locator('#nav button').evaluateAll(bs=>bs.filter(b=>b.getBoundingClientRect().height<44||b.getBoundingClientRect().width<44).length);expect(bad).toBe(0);}
 test('mobile UI, navigation, JS errors',async({page},info)=>{const errors=[];page.on('pageerror',e=>errors.push(e.message));await open(page);await layout(page);await screenshot(page,info,'home');for(const t of ['복습','한자','실전','듣기','AI 튜터','표현집','진도','진단']){await page.evaluate(t=>go(t),t);await expect(page.locator('#view')).not.toBeEmpty();await layout(page);}await screenshot(page,info,'diagnosis');expect(errors).toEqual([]);});
-test('lesson, reload, retry, daily limit and legacy records',async({page},info)=>{const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.addInitScript(({key})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({records:{94:{level:3,attempts:4,correct:3,due:'2099-01-01',custom:'keep'}},day:1,minutes:30,custom:'keep'}))},{key});await open(page);await page.locator('button[onclick="startLesson()"]').click();await expect(page.locator('#view')).toContainText('새 표현 배우기');await screenshot(page,info,'learn');await page.getByRole('button',{name:'다음',exact:true}).click();await page.reload();await page.getByRole('button',{name:'이어서 학습하기'}).click();expect(await page.evaluate(()=>lessonIndex)).toBe(1);let stages=[];for(let i=0;i<150;i++){const stage=await page.evaluate(()=>lessonStage);if(!stage)break;if(!stages.includes(stage)){stages.push(stage);await screenshot(page,info,stage);}if(stage==='practice'){if(await page.locator('button[onclick="checkPractice13()"]').count()){const order=await page.evaluate(()=>matchedExercise13(lessonItems[lessonIndex]).type==='order');if(order){while(await page.locator('.workbook-choices button:enabled').count())await page.locator('.workbook-choices button:enabled').first().click();}else await page.locator('.workbook-choices button').first().click();await page.getByRole('button',{name:'정답 확인',exact:true}).click();}else await page.locator('.workbook-choices button').first().click();await page.getByRole('button',{name:'다음',exact:true}).click();}else if(['test','retry','wordTest'].includes(stage)){await page.getByRole('button',{name:'정답 확인',exact:true}).click();await page.getByRole('button',{name:stage==='test'&&!(await page.evaluate(()=>lessonIndex))?'아니오':'네',exact:true}).click();}else if(stage==='role'){await page.getByRole('button',{name:'답변 확인'}).click();await page.getByRole('button',{name:'답할 수 있음',exact:true}).click();}else await page.getByRole('button',{name:'다음',exact:true}).click();}await expect(page.locator('#view')).toContainText('오늘의 학습 완료');await screenshot(page,info,'complete');expect(stages).toContain('retry');expect(stages).toContain('wordTest');expect(stages).toContain('role');const result=await page.evaluate(()=>({stored:JSON.parse(localStorage.getItem('travelJapanese40_v1')),remaining:lessonFresh().length,counts:[data.length,listening.length,kanjiWords.length,kanjiSigns.length]}));expect(result.counts).toEqual([107,23,154,16]);expect(result.stored.custom).toBe('keep');expect(result.stored.records[94].custom).toBe('keep');expect(result.stored.lessonDraft).toBeUndefined();expect(result.remaining).toBe(0);expect(errors).toEqual([]);});
+test('lesson, reload, retry, daily limit and legacy records',async({page},info)=>{const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.addInitScript(({key})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({records:{94:{level:3,attempts:4,correct:3,due:'2099-01-01',custom:'keep'}},day:1,minutes:30,custom:'keep'}))},{key});await open(page);await page.locator('button[onclick="startLesson()"]').click();await expect(page.locator('#view')).toContainText('새 표현 배우기');await screenshot(page,info,'learn');await page.getByRole('button',{name:'다음',exact:true}).click();await page.reload();await page.getByRole('button',{name:'이어서 학습하기'}).click();expect(await page.evaluate(()=>lessonIndex)).toBe(1);let stages=[];for(let i=0;i<150;i++){const stage=await page.evaluate(()=>lessonStage);if(!stage)break;if(!stages.includes(stage)){stages.push(stage);await screenshot(page,info,stage);}if(stage==='practice'){if(await page.locator('button[onclick="checkPractice13()"]').count()){const order=await page.evaluate(()=>matchedExercise13(lessonItems[lessonIndex]).type==='order');if(order){while(await page.locator('.workbook-choices button:enabled').count())await page.locator('.workbook-choices button:enabled').first().click();}else await page.locator('.workbook-choices button').first().click();await page.getByRole('button',{name:'정답 확인',exact:true}).click();}else await page.locator('.workbook-choices button').first().click();await page.getByRole('button',{name:'다음',exact:true}).click();}else if(['test','retry','wordTest'].includes(stage)){await page.getByRole('button',{name:'정답 확인',exact:true}).click();await page.getByRole('button',{name:stage==='test'&&!(await page.evaluate(()=>lessonIndex))?'아니오':'네',exact:true}).click();}else if(stage==='role'){await page.getByRole('button',{name:'답변 확인'}).click();await page.getByRole('button',{name:'답할 수 있음',exact:true}).click();}else await page.getByRole('button',{name:'다음',exact:true}).click();}await expect(page.locator('#view')).toContainText('오늘의 학습 완료');await screenshot(page,info,'complete');expect(stages).toContain('retry');expect(stages).toContain('wordTest');expect(stages).toContain('role');const result=await page.evaluate(()=>({stored:JSON.parse(localStorage.getItem('travelJapanese40_v1')),remaining:lessonFresh().length,counts:[data.length,listening.length,kanjiWords.length,kanjiSigns.length]}));expect(result.counts).toEqual([baseline.data.length,baseline.listening.length,baseline.kanjiWords.length,baseline.kanjiSigns.length]);expect(result.stored.custom).toBe('keep');expect(result.stored.records[94].custom).toBe('keep');expect(result.stored.lessonDraft).toBeUndefined();expect(result.remaining).toBe(0);expect(errors).toEqual([]);});
 test('illustration loading and missing categories',async({page},info)=>{await open(page);const results=[];for(const cat of ['기초','식당','교통','쇼핑','편의점','숙박·공항','디즈니씨']){await page.evaluate(cat=>{view.innerHTML=scene(cat)},cat);const imgs=page.locator('#view img');if(!await imgs.count()){results.push({cat,status:'missing'});continue;}await imgs.first().evaluate(img=>Promise.race([img.decode().catch(()=>{}),new Promise(r=>setTimeout(r,8000))]));results.push({cat,status:await imgs.first().evaluate(img=>img.complete&&img.naturalWidth>0?'loaded':'failed'),url:await imgs.first().getAttribute('src')});await screenshot(page,info,'image-'+results.length);}await info.attach('illustrations',{body:JSON.stringify(results,null,2),contentType:'application/json'});expect(results.filter(x=>x.status!=='loaded'),JSON.stringify(results)).toEqual([]);});
 test('public deployment reachability',async({page},info)=>{const errors=[];page.on('pageerror',e=>errors.push(e.message));const response=await page.goto(live,{waitUntil:'domcontentloaded',timeout:30000});expect(response.status()).toBeLessThan(400);if(await page.getByRole('button',{name:'둘러보기',exact:true}).isVisible())await page.getByRole('button',{name:'둘러보기',exact:true}).click();await expect(page.locator('#view')).toContainText('학습');await layout(page);await screenshot(page,info,'public');expect(errors).toEqual([]);});
 
@@ -70,7 +71,7 @@ test('variant turns and cumulative assessment',async({page})=>{
  await open(page);await page.getByRole('button',{name:'내 기록',exact:true}).click();await page.getByRole('button',{name:'종합 테스트'}).click();
  for(let i=0;i<12;i++){if(await page.getByRole('heading',{name:'종합 테스트 완료'}).count())break;let kind=await page.evaluate(()=>checkItems13[checkIndex13].kind);if(kind==='apply'){await page.getByRole('button',{name:'정답 확인',exact:true}).click();await page.getByRole('button',{name:'답할 수 있음',exact:true}).click()}else{await page.locator('.workbook-choices button').first().click();await page.getByRole('button',{name:'다음',exact:true}).click()}}
  await expect(page.getByRole('heading',{name:'종합 테스트 완료'})).toBeVisible();
- expect(await page.evaluate(()=>({variants:variantTurns13.length,original:listening.length,record:state.records[0].custom,skills:Object.keys(state.skills13).length}))).toEqual({variants:7,original:23,record:'keep',skills:3});
+ expect(await page.evaluate(()=>({variants:variantTurns13.length,original:listening.length,record:state.records[0].custom,skills:Object.keys(state.skills13).length}))).toEqual({variants:baseline.variantTurns13.length,original:baseline.listening.length,record:'keep',skills:3});
 });
 
 test('V14 flashcards, privacy and reduced motion',async({page})=>{
@@ -115,8 +116,8 @@ test('current navigation, phrasebook search and settings',async({page})=>{
  await expect(page.locator('#nav button.active svg [fill="currentColor"]').first()).toBeVisible();
  await page.getByRole('button',{name:'표현집',exact:true}).click();
  await expect(page.locator('#pageTitle25')).toHaveText('표현집');
- await expect(page.locator('.phrase-row23:not(.menu-row39)')).toHaveCount(107);
- await expect(page.locator('.menu-row39')).toHaveCount(35);
+ await expect(page.locator('.phrase-row23:not(.menu-row39)')).toHaveCount(baseline.data.length);
+ await expect(page.locator('.menu-row39')).toHaveCount(baseline.menu39.length);
  await expect(page.locator('.menu-group39')).toHaveCount(2);
  await page.getByRole('button',{name:'쇼핑',exact:true}).click();
  await expect(page.locator('.phrase-row23')).toHaveCount(15);
@@ -316,7 +317,7 @@ test('ruby readings and neutral three-way recall',async({page},info)=>{
 });
 
 test('restaurant additions preserve old IDs, optional menus and audio links',async({page},info)=>{
- await open(page);expect(await page.evaluate(()=>[data.length,listening.length,menu39.length,data[94].id,data[95].id])).toEqual([107,23,35,94,95]);
+ await open(page);expect(await page.evaluate(()=>[data.length,listening.length,menu39.length,data[94].id,data[95].id])).toEqual([baseline.data.length,baseline.listening.length,baseline.menu39.length,94,95]);
  expect(await page.evaluate(()=>menu39.every(x=>!data.includes(x)&&Object.hasOwn(nemoFiles29,x.jp)))).toBe(true);
  await page.evaluate(()=>go('표현집'));await page.getByRole('button',{name:'식당',exact:true}).click();await expect(page.getByText('야키토리 · 회화',{exact:true})).toBeVisible();
  await page.getByText('야키토리 · 메뉴 15개',{exact:true}).click();await expect(page.locator('.menu-group39[open] .menu-row39')).toHaveCount(15);
@@ -337,7 +338,7 @@ test('V40 lazy phrase and kanji details preserve search and keyboard access',asy
  const menu=page.locator('.menu-row39');await expect(menu).toHaveCount(1);await menu.locator('summary').click();await expect(menu.locator('.jp')).toBeVisible();
  await page.evaluate(()=>go('한자'));const words=page.locator('details[data-lazy40="kanji"]');
  await expect(words.locator('b[lang="ja"]')).toHaveCount(0);await words.locator('summary').click();
- await expect(words.locator('b[lang="ja"]')).toHaveCount(154);await words.locator('summary').click();await expect(words.locator('b[lang="ja"]')).toHaveCount(0);
+ await expect(words.locator('b[lang="ja"]')).toHaveCount(baseline.kanjiWords.length);await words.locator('summary').click();await expect(words.locator('b[lang="ja"]')).toHaveCount(0);
 });
 
 
@@ -345,10 +346,11 @@ test('V40 pack expansion connects new category, menu and role automatically',asy
  const fs=require('node:fs'),path=require('node:path'),{build,output}=require('../tools/build-content.cjs');
  const dir=path.resolve(__dirname,'../content'),read=n=>JSON.parse(fs.readFileSync(path.join(dir,n),'utf8'));
  const packs=fs.readdirSync(dir).filter(n=>n.endsWith('.json')&&n!=='curriculum.json').sort().map(read);
+ const items=packs.flatMap(p=>p.items),next=t=>Math.max(-1,...items.filter(x=>x.type===t).map(x=>x.order))+1,phraseId=Math.max(-1,...baseline.data.map(x=>x.id))+1;
  const pack={id:'qa-only',category:'테스트 교통',items:[
- {id:107,type:'phrase',order:107,phraseOrder:107,cat:'테스트 교통',group:'테스트 표현',ko:'검수 전용 표현',jp:'テストです。',kana:'テストです。',kr:'테스토데스',audio:'audio/nemo/999.mp3'},
- {id:'Mtest',type:'menu',order:35,cat:'테스트 교통',group:'야키토리',ko:'검수 전용 단어',jp:'試験',kana:'しけん',kr:'시켄',ruby:[['試験','しけん']],audio:'audio/nemo/998.mp3'},
- {id:'L23',type:'listening',order:23,cat:'테스트 교통',ko:'검수 직원 발화',jp:'テストですか？',kana:'テストですか？',audio:'audio/nemo/997.mp3'}]};
+ {id:phraseId,type:'phrase',order:next('phrase'),phraseOrder:Math.max(-1,...items.filter(x=>x.type==='phrase').map(x=>x.phraseOrder))+1,cat:'테스트 교통',group:'테스트 표현',ko:'검수 전용 표현',jp:'テストです。',kana:'テストです。',kr:'테스토데스',audio:'audio/nemo/999.mp3'},
+ {id:'Mtest',type:'menu',order:next('menu'),cat:'테스트 교통',group:'야키토리',ko:'검수 전용 단어',jp:'試験',kana:'しけん',kr:'시켄',ruby:[['試験','しけん']],audio:'audio/nemo/998.mp3'},
+ {id:'LqaExpansion',type:'listening',order:next('listening'),cat:'테스트 교통',ko:'검수 직원 발화',jp:'テストですか？',kana:'テストですか？',audio:'audio/nemo/997.mp3'}]};
  const catalog=build([...packs,pack],read('curriculum.json'),{checkAudio:false});
  await page.route('**/content/catalog.generated.js',r=>r.fulfill({contentType:'application/javascript',body:output(catalog)}));
  const errors=[];page.on('pageerror',e=>errors.push(e.message));await open(page);await page.evaluate(()=>go('표현집'));
@@ -357,8 +359,8 @@ test('V40 pack expansion connects new category, menu and role automatically',asy
  await expect(page.locator('.menu-row39')).toHaveCount(1);
  await page.getByText('야키토리 · 메뉴 1개',{exact:true}).click();await page.getByText('검수 전용 단어',{exact:true}).click();await expect(page.locator('.menu-row39 rt')).toHaveText('しけん');
  await page.getByRole('button',{name:'메뉴 카드 연습'}).click();expect(await page.evaluate(()=>flashItems14.map(x=>x.id))).toEqual(['Mtest']);
- await page.evaluate(()=>{go('복습');start([data.find(x=>x.id===107)])});await page.getByRole('button',{name:'정답 확인'}).click();await page.getByRole('button',{name:'네',exact:true}).click();
- expect(await page.evaluate(()=>state.records[107].level)).toBe(1);
+ await page.evaluate(id=>{go('복습');start([data.find(x=>x.id===id)])},phraseId);await page.getByRole('button',{name:'정답 확인'}).click();await page.getByRole('button',{name:'네',exact:true}).click();
+ expect(await page.evaluate(id=>state.records[id].level,phraseId)).toBe(1);
  await page.evaluate(()=>go('실전'));await page.locator('.role37 select').selectOption({label:'테스트 교통'});await page.getByRole('button',{name:'예시 답변 보기'}).click();await expect(page.getByText('검수 직원 발화',{exact:true})).toBeVisible();
  expect(await page.evaluate(()=>nemoFiles29['試験'])).toBe('audio/nemo/998.mp3');expect(errors).toEqual([]);
 });
