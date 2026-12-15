@@ -324,3 +324,18 @@ test('restaurant additions preserve old IDs, optional menus and audio links',asy
  await page.evaluate(()=>go('표현집'));await page.locator('#phraseSearch').fill('성게알');await expect(page.locator('.menu-row39')).toHaveCount(1);
  await page.evaluate(()=>go('실전'));await page.locator('.role37 select').selectOption('6');await page.getByRole('button',{name:'예시 답변 보기'}).click();await expect(page.locator('.reply31')).toHaveCount(2);await screenshot(page,info,'yakitori39');
 });
+
+
+test('V40 lazy phrase and kanji details preserve search and keyboard access',async({page})=>{
+ await open(page);await page.evaluate(()=>go('표현집'));
+ const row=page.locator('.phrase-row23:not(.menu-row39)').first();
+ await expect(row.locator('summary')).toBeVisible();await expect(row.locator('.jp')).toHaveCount(0);
+ await row.locator('summary').focus();await page.keyboard.press('Enter');
+ await expect(row.locator('.jp')).toBeVisible();await expect(row.getByRole('button',{name:'듣기'})).toBeVisible();
+ await row.locator('summary').click();await expect(row.locator('.jp')).toHaveCount(0);
+ await page.locator('#phraseSearch').fill('성게알');
+ const menu=page.locator('.menu-row39');await expect(menu).toHaveCount(1);await menu.locator('summary').click();await expect(menu.locator('.jp')).toBeVisible();
+ await page.evaluate(()=>go('한자'));const words=page.locator('details[data-lazy40="kanji"]');
+ await expect(words.locator('b[lang="ja"]')).toHaveCount(0);await words.locator('summary').click();
+ await expect(words.locator('b[lang="ja"]')).toHaveCount(154);await words.locator('summary').click();await expect(words.locator('b[lang="ja"]')).toHaveCount(0);
+});
