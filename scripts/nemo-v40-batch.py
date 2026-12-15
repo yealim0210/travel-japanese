@@ -66,7 +66,7 @@ for e in entries:
     actual="".join(m["text"] for ph in q["accent_phrases"] for m in ph["moras"])
     expected=candidate_keys.get(pathlib.Path(e["key"]).stem,e["reading"]) if e["kind"]=="candidate" else e["reading"]
     # Allow kana fallback for isolated lexical readings only.
-    if mora_key(actual)!=mora_key(expected) and e["kind"]=="kanji":
+    if mora_key(actual)!=mora_key(expected) and e["kind"] in ("kanji","sign"):
         q=json.loads(api("/audio_query",{"text":e["reading"],"speaker":e["speaker"]},post=True))
         actual="".join(m["text"] for ph in q["accent_phrases"] for m in ph["moras"])
     if mora_key(actual)!=mora_key(expected):
