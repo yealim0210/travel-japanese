@@ -1,0 +1,37 @@
+name: VOICEVOX Nemo pilot
+on:
+  push:
+    branches: [audio/nemo-pilot-20261215]
+    paths: ['.github/workflows/nemo-pilot.yml']
+permissions:
+  contents: read
+jobs:
+  sample:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start official CPU engine
+        run: |
+          docker pull voicevox/voicevox_nemo_engine:cpu-ubuntu20.04-latest
+          docker run -d --name nemo -p 127.0.0.1:50121:50121 -p 127.0.0.1:50021:50021 voicevox/voicevox_nemo_engine:cpu-ubuntu20.04-latest
+          for i in $(seq 1 120); do
+            if curl -fsS http://127.0.0.1:50121/speakers >/dev/null; then exit 0; fi
+            if curl -fsS http://127.0.0.1:50021/speakers >/dev/null; then sed -i 's/:50121/:50021/g' scripts/nemo-pilot.py; exit 0; fi
+            sleep 2
+          done
+          docker logs nemo
+          exit 1
+      - name: Generate sample audio
+        run: python3 scripts/nemo-pilot.py
+      - name: Upload samples and voice catalog
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nemo-samples
+          path: nemo-samples/
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Engine diagnostics
+        if: failure()
+        run: docker logs nemo || true
