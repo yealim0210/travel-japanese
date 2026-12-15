@@ -2,7 +2,7 @@ name: VOICEVOX Nemo pilot
 on:
   push:
     branches: [audio/nemo-pilot-20261215]
-    paths: ['.github/workflows/nemo-pilot.yml']
+    paths: ['.github/workflows/nemo-pilot.yml', 'scripts/nemo-pilot.py']
 permissions:
   contents: read
 jobs:
