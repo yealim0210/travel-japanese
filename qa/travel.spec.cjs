@@ -408,3 +408,17 @@ test('V40 damaged stored progress cannot be silently overwritten',async({page})=
  expect(await page.evaluate(()=>writeProgress(defaultState()))).toBe(false);
  expect(await page.evaluate(()=>{const ids=new Set(['0']);const base={records:{},day:1,minutes:30};const invalid=[{...base,day:41},{...base,minutes:'30'},{...base,completed15:-1},{...base,records:{0:{level:1,attempts:1,correct:1,due:'2026-02-30'}}}];return invalid.every(x=>{try{validateProgress(x,ids,new Set());return false}catch{return true}})})).toBe(true);
  });
+
+ test('V40 nested lesson transitions show one hint and keep bottom actions reachable',async({page})=>{
+ await open(page);
+ await page.evaluate(()=>{lessonItems=[data[0]];lessonRetry=[data[0]];lessonOptions=[];lessonStage='practice';lessonIndex=1;lessonChoice=null;renderLesson()});
+ await expect(page.locator('.hint14')).toHaveCount(1);
+ await expect(page.getByRole('button',{name:'첫 글자 힌트',exact:true})).toHaveCount(1);
+ await page.getByRole('button',{name:'첫 글자 힌트',exact:true}).click();
+ await expect(page.locator('.hint14')).toHaveCount(1);
+ await page.evaluate(()=>{lessonStage='test';lessonIndex=lessonItems.length;lessonChoice=null;renderLesson()});
+ await expect(page.locator('.hint14')).toHaveCount(1);
+ await page.evaluate(()=>{lessonTalk=rolePool13.filter(x=>replyData32[x.id]?.length).slice(0,1);lessonStage='roleLearn';lessonIndex=0;lessonChoice=null;renderLesson()});
+ const next=page.getByRole('button',{name:'다음',exact:true});await next.scrollIntoViewIfNeeded();await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+ expect(await next.evaluate(b=>{const r=b.getBoundingClientRect(),n=document.querySelector('#nav');return r.bottom<=innerHeight+1&&(n.hidden||r.bottom<=n.getBoundingClientRect().top+1)})).toBe(true);
+ });
