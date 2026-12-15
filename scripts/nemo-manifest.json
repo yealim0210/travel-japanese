@@ -820,5 +820,53 @@
     "id": 10006,
     "reading": null,
     "file": "audio/nemo/137.mp3"
+  },
+  {
+    "text": "はい、あります。",
+    "reading": "はい、あります。",
+    "id": 10005,
+    "file": "audio/nemo/138.mp3"
+  },
+  {
+    "text": "いいえ、持っていません。",
+    "reading": "いいえ、もっていません。",
+    "id": 10006,
+    "file": "audio/nemo/139.mp3"
+  },
+  {
+    "text": "一人一点ですか？",
+    "reading": "ひとりいってんですか？",
+    "id": 10001,
+    "file": "audio/nemo/140.mp3"
+  },
+  {
+    "text": "はい、持っています。",
+    "reading": "はい、もっています。",
+    "id": 10002,
+    "file": "audio/nemo/141.mp3"
+  },
+  {
+    "text": "持っていません。どこでもらえますか？",
+    "reading": "もっていません。どこでもらえますか？",
+    "id": 10005,
+    "file": "audio/nemo/142.mp3"
+  },
+  {
+    "text": "免税対象の商品はありますか？",
+    "reading": "めんぜいたいしょうのしょうひんはありますか？",
+    "id": 10006,
+    "file": "audio/nemo/143.mp3"
+  },
+  {
+    "text": "大阪行きは何時ですか？",
+    "reading": "おおさかゆきはなんじですか？",
+    "id": 10001,
+    "file": "audio/nemo/144.mp3"
+  },
+  {
+    "text": "また後で来ます。",
+    "reading": "またあとできます。",
+    "id": 10002,
+    "file": "audio/nemo/145.mp3"
   }
 ]
