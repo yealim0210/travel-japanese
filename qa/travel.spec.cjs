@@ -252,3 +252,15 @@ test('reviewed dialogue examples preserve IDs, contrasts and readings',async({pa
  await page.getByRole('button',{name:'정답 확인',exact:true}).click();
  await expect(page.locator('.reply31')).toHaveCount(1);
 });
+
+test('all curated replies map to audio assets and play through existing controls',async({page})=>{
+ await page.addInitScript(()=>{window.Audio=class{constructor(src){this.src=src;window.nemoTest=this}play(){this.onplaying?.();return Promise.resolve()}pause(){}removeAttribute(){}load(){}}});
+ await open(page);
+ expect(await page.evaluate(()=>Object.values(replyData32).flat().every(r=>Object.hasOwn(nemoFiles29,r[1])))).toBe(true);
+ await page.evaluate(()=>{go('듣기');start([listening[3]],'listen')});
+ await page.getByRole('button',{name:'정답 확인',exact:true}).click();
+ await page.locator('.reply31').first().getByRole('button',{name:'음성 듣기',exact:true}).click();
+ expect(await page.evaluate(()=>window.nemoTest.src)).toBe('audio/nemo/138.mp3');
+ await page.locator('.reply31').first().getByRole('button',{name:'음성 정지',exact:true}).click();
+ await expect(page.locator('.reply31').first().getByRole('button',{name:'음성 듣기',exact:true})).toBeVisible();
+});
