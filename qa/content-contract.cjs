@@ -17,4 +17,13 @@ const expanded=build([...packs,extra],cfg,{checkAudio:false});
 assert.deepEqual(expanded.roles.slice(0,base.roles.length),base.roles);
 assert.equal(expanded.roles.flatMap(r=>r[1]).filter(id=>id==='Ltest').length,1);
 assert(expanded.roles.some(r=>r[0]==='식당'&&r[1].includes('Ltest')));
+for(const id of ["1","bad'ID","constructor",-1,Number.MAX_SAFE_INTEGER+1]){
+ const bad=structuredClone(pack);bad.items[0].id=id;
+ assert.throws(()=>build([...packs,bad],cfg,{checkAudio:false}),/unsafe content ID/);
+}
+for(const id of ["L'bad","__proto__","constructor",23]){
+ const bad=structuredClone(extra);bad.items[0].id=id;
+ assert.throws(()=>build([...packs,bad],cfg,{checkAudio:false}),/unsafe content ID/);
+}
+const unchanged=JSON.stringify(cfg);build([...packs,extra],cfg,{checkAudio:false});assert.equal(JSON.stringify(cfg),unchanged);
 console.log('Content contract and synthetic expansion verified');
