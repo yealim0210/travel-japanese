@@ -101,7 +101,7 @@ test('V14 hint resume and assisted recall rating',async({page})=>{
  expect(await page.evaluate(()=>state.records[0].correct)).toBe(0);
 });
 test('V14 word chip removal and real audio event status',async({page})=>{
- await page.addInitScript(()=>{window.SpeechSynthesisUtterance=class{constructor(text){this.text=text}};Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>[],cancel(){},speak(u){window.testUtterance=u;u.onstart?.()}}})});
+ await page.addInitScript(()=>{window.Audio=class{play(){return Promise.reject(new Error('test fallback'))}pause(){}removeAttribute(){}load(){}};window.SpeechSynthesisUtterance=class{constructor(text){this.text=text}};Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>[],cancel(){},speak(u){window.testUtterance=u;u.onstart?.()}}})});
  await open(page);await page.evaluate(()=>{lessonItems=[data.find(x=>matchedExercise13(x)?.type==='order')];lessonStage='practice';lessonIndex=0;lessonChoice=null;lessonOptions=[];renderLesson()});
  await page.locator('.workbook-choices button').first().click();await expect(page.locator('.word-chip14')).toHaveCount(1);await page.locator('.word-chip14').click();await expect(page.locator('.word-chip14')).toHaveCount(0);
  await page.evaluate(()=>{lessonStage='learn';lessonIndex=0;renderLesson()});
@@ -187,4 +187,20 @@ test('review outline stays identical and navigation icons align',async({page},in
  expect(bounds).toHaveLength(5);
  for(const b of bounds){expect(b.w).toBe(25);expect(b.h).toBe(25);expect(Math.abs(b.dx)).toBeLessThan(1);expect(Math.abs(b.top-bounds[0].top)).toBeLessThan(1);}
  await screenshot(page,info,'active-review-outline');
+});
+
+test('Nemo audio uses fixed file, speed, stop and legacy fallback',async({page})=>{
+ await page.addInitScript(()=>{window.Audio=class{constructor(src){this.src=src;window.nemoTest=this}play(){this.onplaying?.();return Promise.resolve()}pause(){this.paused=true}removeAttribute(){}load(){}};window.SpeechSynthesisUtterance=class{constructor(text){this.text=text}};Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>[],cancel(){},speak(u){window.testUtterance=u;u.onstart?.()}}})});
+ await open(page);
+ await page.evaluate(()=>{go('표현집');say(data[0].jp)});
+ expect(await page.evaluate(()=>window.nemoTest.src)).toMatch(/^audio\/nemo\/\d+\.mp3$/);
+ expect(await page.evaluate(()=>window.nemoTest.playbackRate)).toBe(1);
+ await page.evaluate(()=>stopSpeech14());
+ expect(await page.evaluate(()=>window.nemoTest.paused)).toBe(true);
+ await page.evaluate(()=>say(data[0].jp,true));
+ expect(await page.evaluate(()=>window.nemoTest.playbackRate)).toBeCloseTo(.75/.95);
+ await page.evaluate(()=>window.nemoTest.onerror());
+ expect(await page.evaluate(()=>window.testUtterance.text)).toBe(await page.evaluate(()=>data[0].jp));
+ await page.evaluate(()=>go('진도'));
+ await expect(page.getByText('음성 합성: VOICEVOX Nemo',{exact:true})).toBeVisible();
 });
