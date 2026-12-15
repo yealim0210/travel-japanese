@@ -1,0 +1,294 @@
+{
+  "source_run": 49654243942,
+  "source_job": 152935074531,
+  "model_snapshot": "08e178d48790749d25932bbc082711ddcfdfbc4f",
+  "scope": "Robustness screening, not human pronunciation grading. Retain all originals; unresolved clips are candidate comparison targets, not proven defects.",
+  "entries": [
+    {
+      "file": "audio/nemo/043.mp3",
+      "sha256": "44a1e63fa2712f093dff04bd1bd44a330d2f54b0a6219c7e3e3750b5767be401",
+      "expected": "スーツケースは預けられますか？",
+      "reading": "スーツケースはあずけられますか？",
+      "original_small": "スーツケースを預けられますか?",
+      "original_medium": "スーツケースを預けられますか?",
+      "trials": [
+        {
+          "mode": "padded_original",
+          "transcript": "スーツケースを預けられますか?",
+          "classification": "unresolved_difference"
+        },
+        {
+          "mode": "padded_slow",
+          "transcript": "スーツケースを預けられますか?",
+          "classification": "unresolved_difference"
+        }
+      ],
+      "match_count": 0,
+      "status": "unresolved"
+    },
+    {
+      "file": "audio/nemo/047.mp3",
+      "sha256": "03134ee1d72d6a30f0b27c3d6835cda6dd9d514593f8ffbf01d331565b0c5e2a",
+      "expected": "在庫はありますか？",
+      "reading": "ざいこはありますか？",
+      "original_small": "在庫がありますか?",
+      "original_medium": "在庫がありますか?",
+      "trials": [
+        {
+          "mode": "padded_original",
+          "transcript": "在庫はありますか?",
+          "classification": "exact"
+        },
+        {
+          "mode": "padded_slow",
+          "transcript": "在庫はありますか?",
+          "classification": "exact"
+        }
+      ],
+      "match_count": 2,
+      "status": "both_match"
+    },
+    {
+      "file": "audio/nemo/051.mp3",
+      "sha256": "3a9bb088a82bc46f1d7191a95275151b500327b9c215a9e1c102abdac210fee6",
+      "expected": "ご当地限定ですか？",
+      "reading": "ごとうちげんていですか？",
+      "original_small": "ボトウチ限定ですか",
+      "original_medium": "ボトウチ限定ですか?",
+      "trials": [
+        {
+          "mode": "padded_original",
+          "transcript": "ボトウチ限定ですか?",
+          "classification": "unresolved_difference"
+        },
+        {
+          "mode": "padded_slow",
+          "transcript": "5等値限定ですか?",
+          "classification": "unresolved_difference"
+        }
+      ],
+      "match_count": 0,
+      "status": "unresolved"
+    },
+    {
+      "file": "audio/nemo/150.mp3",
+      "sha256": "4579856af1a8da95ac28d13f68bd06d62acfa428956f7b76ef10ff6a3d0ba7d3",
+      "expected": "つくね",
+      "reading": "つくね",
+      "original_small": "すくね",
+      "original_medium": "すくね",
+      "trials": [
+        {
+          "mode": "padded_original",
+          "transcript": "すくね",
+          "classification": "unresolved_difference"
+        },
+        {
+          "mode": "padded_slow",
+          "transcript": "すくね",
+          "classification": "unresolved_difference"
+        }
+      ],
+      "match_count": 0,
+      "status": "unresolved"
+    },
+    {
+      "file": "audio/nemo/152.mp3",
+      "sha256": "3afe2838db7c449cace1655cc651036821ee749550e612944fbb1e21b4e6f4e3",
+      "expected": "砂肝",
+      "reading": "すなぎも",
+      "original_small": "砂にも",
+      "original_medium": "砂木も",
+      "trials": [
+        {
+          "mode": "padded_original",
+          "transcript": "砂木も",
+          "classification": "unresolved_difference"
+        },
+        {
+          "mode": "padded_slow",
+          "transcript": "すなぎも",
+          "classification": "reading_match"
+        }
+      ],
+      "match_count": 1,
+      "status": "one_match"
+    },
+    {
+      "file": "audio/nemo/154.mp3",
+      "sha256": "df332f7dc29ec44719cd10704c5e08c824f2bb4eabfd2fb08f19725a94ccef5a",
+      "expected": "レバー",
+      "reading": "レバー",
+      "original_small": "ネバー",
+      "original_medium": "NEVER",
+      "trials": [
+        {
+          "mode": "padded_original",
+          "transcript": "NEVER",
+          "classification": "unresolved_difference"
+        },
+        {
+          "mode": "padded_slow",
+          "transcript": "ネバー",
+          "classification": "unresolved_difference"
+        }
+      ],
+      "match_count": 0,
+      "status": "unresolved"
+    },
+    {
+      "file": "audio/nemo/155.mp3",
+      "sha256": "501f2f6078909bfd921b5a04bd28f9403b6bc6b47e5af81c0ca391c4db0698ae",
+      "expected": "ぼんじり",
+      "reading": "ぼんじり",
+      "original_small": "もんじ",
+      "original_medium": "ボンジー",
+      "trials": [
+        {
+          "mode": "padded_original",
+          "transcript": "ボンジー",
+          "classification": "unresolved_difference"
+        },
+        {
+          "mode": "padded_slow",
+          "transcript": "ボンジー",
+          "classification": "unresolved_difference"
+        }
+      ],
+      "match_count": 0,
+      "status": "unresolved"
+    },
+    {
+      "file": "audio/nemo/167.mp3",
+      "sha256": "88784a122575e6e355e6e28fe39b703f4602007da1470b968c8695980ce811d3",
+      "expected": "ぶり",
+      "reading": "ぶり",
+      "original_small": "どり",
+      "original_medium": "無理",
+      "trials": [
+        {
+          "mode": "padded_original",
+          "transcript": "ぶり",
+          "classification": "exact"
+        },
+        {
+          "mode": "padded_slow",
+          "transcript": "無理",
+          "classification": "unresolved_difference"
+        }
+      ],
+      "match_count": 1,
+      "status": "one_match"
+    },
+    {
+      "file": "audio/nemo/170.mp3",
+      "sha256": "641e1382f24e89461f875a329b8fee46773420148ab8ce9e70b768bc8399088f",
+      "expected": "えんがわ",
+      "reading": "えんがわ",
+      "original_small": "でんがら",
+      "original_medium": "エンド",
+      "trials": [
+        {
+          "mode": "padded_original",
+          "transcript": "エンド",
+          "classification": "unresolved_difference"
+        },
+        {
+          "mode": "padded_slow",
+          "transcript": "変だな",
+          "classification": "unresolved_difference"
+        }
+      ],
+      "match_count": 0,
+      "status": "unresolved"
+    },
+    {
+      "file": "audio/nemo/171.mp3",
+      "sha256": "34f168806f2c4e82f98e72dff7b5ca684277f1fa2c70cb0a00b069e22156f0ac",
+      "expected": "しめ鯖",
+      "reading": "しめさば",
+      "original_small": "シネサバ",
+      "original_medium": "シネサバ",
+      "trials": [
+        {
+          "mode": "padded_original",
+          "transcript": "シネサバ",
+          "classification": "unresolved_difference"
+        },
+        {
+          "mode": "padded_slow",
+          "transcript": "シネサバ",
+          "classification": "unresolved_difference"
+        }
+      ],
+      "match_count": 0,
+      "status": "unresolved"
+    },
+    {
+      "file": "audio/nemo/172.mp3",
+      "sha256": "398113cab3435f9e9fd61ceb51e17c65ee26703a6bf09d554b6550ef1daa6853",
+      "expected": "あじ",
+      "reading": "あじ",
+      "original_small": "はあし",
+      "original_medium": "はし",
+      "trials": [
+        {
+          "mode": "padded_original",
+          "transcript": "はし",
+          "classification": "unresolved_difference"
+        },
+        {
+          "mode": "padded_slow",
+          "transcript": "はし",
+          "classification": "unresolved_difference"
+        }
+      ],
+      "match_count": 0,
+      "status": "unresolved"
+    },
+    {
+      "file": "audio/nemo/175.mp3",
+      "sha256": "6f8f6fbf0af284bddfc2928fdfceb6dced48f5e8520ca5cdb664cc420b8eb1b2",
+      "expected": "えび",
+      "reading": "えび",
+      "original_small": "エディ",
+      "original_medium": "エディ",
+      "trials": [
+        {
+          "mode": "padded_original",
+          "transcript": "エディ",
+          "classification": "unresolved_difference"
+        },
+        {
+          "mode": "padded_slow",
+          "transcript": "エディ",
+          "classification": "unresolved_difference"
+        }
+      ],
+      "match_count": 0,
+      "status": "unresolved"
+    },
+    {
+      "file": "audio/nemo/199.mp3",
+      "sha256": "f05032157f4051286e585fc3f00591d612739ee6983caa74bc292209815fd8ac",
+      "expected": "二本お願いします。",
+      "reading": "にほんおねがいします。",
+      "original_small": "日本をお願いします",
+      "original_medium": "日本をお願いします",
+      "trials": [
+        {
+          "mode": "padded_original",
+          "transcript": "日本をお願いします",
+          "classification": "unresolved_difference"
+        },
+        {
+          "mode": "padded_slow",
+          "transcript": "日本をお願いします",
+          "classification": "unresolved_difference"
+        }
+      ],
+      "match_count": 0,
+      "status": "unresolved"
+    }
+  ]
+}
