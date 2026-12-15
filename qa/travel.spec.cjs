@@ -166,3 +166,13 @@ test('review count matches speaking and listening queue',async({page})=>{
  await page.getByRole('button',{name:'복습하기',exact:true}).click();
  expect(await page.evaluate(()=>queue.map(x=>x.id))).toEqual([0,'L0']);
 });
+
+ test('active review icon has distinct filled arrow and clock',async({page},info)=>{
+ await open(page);
+ await page.locator('#nav button').filter({hasText:'복습'}).click();
+ const nav=page.locator('#nav button[aria-current="page"]');
+ await expect(nav).toHaveText('복습');
+ await expect(nav.locator('svg path[fill="currentColor"]')).toHaveCount(2);
+ await expect(nav.locator('svg path[stroke="white"]')).toHaveCount(1);
+ await screenshot(page,info,'active-review-icon');
+ });
