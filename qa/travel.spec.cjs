@@ -382,3 +382,18 @@ test('V40 render timing and DOM measurement',async({page},info)=>{
  expect(metrics.screens.every(x=>Number.isFinite(x.medianMs)&&x.nodes>0)).toBe(true);
  await page.evaluate(()=>go('표현집'));await expect(page.locator('.phrase-row23 .jp')).toHaveCount(0);
 });
+
+
+test('V40 damaged stored progress cannot be silently overwritten',async({page})=>{
+ const raw='{"records":';
+ await page.addInitScript(({key,raw})=>{if(localStorage.getItem(key)===null)localStorage.setItem(key,raw)},{key,raw});
+ await open(page);await expect(page.getByText('학습 기록 확인 필요')).toBeVisible();
+ expect(await page.evaluate(()=>writeProgress(defaultState()))).toBe(false);
+ expect(await page.evaluate(key=>localStorage.getItem(key),key)).toBe(raw);
+ const download=page.waitForEvent('download');await page.getByRole('button',{name:'원본 기록 내보내기'}).click();expect((await download).suggestedFilename()).toBe('travel-japanese-recovery.txt');
+ page.on('dialog',d=>d.accept());
+ await page.locator('#restore20').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({records:{},day:1,minutes:30,custom:'keep'}))});
+ await expect.poll(()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)).custom,key)).toBe('keep');
+ expect(await page.evaluate(key=>localStorage.getItem(key+'_recovery'),key)).toBe(raw);
+ await expect(page.getByText('학습 기록 확인 필요')).toHaveCount(0);
+});
