@@ -1,33 +1,38 @@
-# V40 migration
-Baseline: V39 48c6b610733d3a416c82fac8e08f4287923d0bcf. Production main remains unchanged until final acceptance.
+# TABI NOTE V40 architecture and release preparation
 
-## Phase 1: content and runtime extraction
-- Ten category packs are the authored content source; curriculum.json contains role sequences, exercises, patterns and diagnosis.
-- build-content.cjs validates and generates the compatibility catalog. Do not edit the generated file.
-- index.html, style.css and app.js preserve the V39 runtime and presentation. This is an intermediate compatibility stage, not a completed rewrite.
-- Preserve all historical IDs, storage key and unknown state fields, original image and audio.
-- Existing orphan legacy utterance 持っていません。 has no ruby mapping; exception explicitly retained pending content review.
-- New pack contract uses synthetic ramen content and does not add public content.
+Production baseline: V39 `48c6b610733d3a416c82fac8e08f4287923d0bcf`.
+Development branch: `dev/v40`. Do not promote main without user approval.
 
-## Remaining work
-- Full regression of extraction before rewriting modules.
-- Consolidate storage, audio, learning and navigation responsibilities; remove wrapper layers with regression evidence.
-- Shared UI and CSS consolidation; data-driven screen and content dispatch.
-- Browser expansion test, migration/backup and accessibility checks, mobile screenshots, final deployment verification.
-- Report authored and generated sizes separately. File splitting alone is not optimization; 100–130k characters is an estimate, not a hard constraint.
+## Runtime and content
+- Author content in ten category packs under content/ and curriculum.json. Preserve historical IDs. Run `node tools/build-content.cjs` to regenerate catalog.generated.js and `node tools/build-content.cjs --check` to verify it. Never manually edit generated output.
+- The HTML loads generated content, core/storage.js, core/audio.js, core/learning.js and app.js in that order. style.css owns presentation. This is an incremental compatibility architecture, not a complete rewrite.
+- Keep the storage key travelJapanese40_v1, unknown historical fields, existing audio and illustrations. Damaged storage blocks normal writes; export the raw data before restoring a validated backup. The original raw value is copied and verified before replacement.
+- New content IDs, settings and calendar dates are validated; role generation does not mutate curriculum input. Existing-category listening additions receive role coverage.
+- The historical utterance 持っていません。 retains its explicit missing-ruby exception until pedagogical review.
 
-## Screen dispatch consolidation
-- Learning policy checkpoint: 216 equivalence cases; browser workflow 49536379466 succeeded.
-- Consolidated navigation, rendering, record settings, speaker decoration, phrasebook/kanji/role screen hooks into direct functions. No intended visual change. Browser regression required before release.
-- Remaining: lesson flow wrappers, CSS cascade consolidation, explicit module boundaries and actual expansion/rendering performance QA. Do not promote main without user approval.
+## Maintenance and QA
+- From qa/: install the declared test dependency, install Chromium through Playwright, and run npm test. Run content-contract.cjs, learning-contract.cjs and audio-contract.cjs with Node; the audio contract requires FFmpeg.
+- CI checks syntax and content contracts, decodes mapped audio, runs an initial browser smoke test and then the full regression suite. It stops early after three full-suite failures. Reports and screenshots are retained for 14 days.
+- Keep remaining functioning lesson and feedback wrappers unless a specific maintenance benefit justifies change. Compare outputs and run regression before accepting a refactor.
+- Removed unreachable old daily/integrated learning engines, obsolete skills panel, unused variables and session CSS; retained historical progress fields. Shared lazy-row markup and date validation reduce divergence. Narrow-screen duplicate CSS declarations were removed while preserving final values.
 
-## CSS consolidation checkpoint
-- Lesson lifecycle regression 49542142004 passed.
-- Consolidated obsolete root tokens and redundant unconditional declarations; kept media queries, shorthand-sensitive declarations, and existing layout. Added system Japanese font fallback. Visual and browser regression still required.
-- No main promotion. User deleted scheduled continuation; continue interactively.
+## Verified checkpoints
+- Workflow 49553646769: recovery after failed refactor; 99 browser tests, 216 policy cases, 203 MP3 decodes.
+- Workflow 49554207365: syntax and smoke gates passed along with the full regression.
+- Workflow 49557123491: unused-code cleanup regression passed.
+- Workflow 49558264351: shared phrase/menu markup regression passed.
+- Workflow 49559015080: shared date validation regression passed (99 browser tests, 216 policy cases, 203 MP3 decodes).
+- Narrow 360px coverage added at 61534bf9e5e51f5b495469a7fbefd58bc8e1f6e6; workflow 49561386585 pending at document update. Expected 132 full-suite cases, not yet verified.
 
-## Integrated regression checkpoint (2026-12-15)
-- Workflow 49548975143: 96 browser tests, 216 learning equivalence cases, 203 MP3 decodes passed. Existing-category expansion, named lesson rendering stages and damaged-progress recovery verified.
-- Recovery preserves unreadable original data and blocks normal writes until an explicit valid import; backup is verified before replacement.
-- Next changes: safe content IDs, immutable role input, progress setting and calendar-date validation. These require a new successful CI run.
-- Remaining release gates: review actual Japanese pronunciation (not covered by MP3 decode), inspect mobile visual evidence, review remaining technical debt, document release and rollback. Production main is unchanged.
+## Outstanding release gates
+- Latest CI success; dependency lockfile and deterministic installation; dependency security review.
+- WebKit compatibility and mobile visual review. Chromium viewport emulation is not physical-device or Safari verification.
+- Human listening review of Japanese pronunciation, intonation and content/audio alignment. Successful MP3 decode and browser playback do not establish linguistic quality.
+- Record approved candidate commit, compare production baseline, and obtain explicit deployment approval.
+
+## Deployment and rollback
+1. Verify the exact candidate SHA against successful CI and release gates. Check that main still matches the expected production baseline; stop if it has changed unexpectedly.
+2. Export existing learner progress in the current website if possible. Do not clear localStorage or change the key.
+3. After explicit user approval only, merge the verified candidate to main without force-pushing and verify the GitHub Pages deployment and live smoke checks.
+4. If a release regression occurs, revert the release changes through a new commit restoring the previous verified production tree; verify deployment and live smoke checks again. Preserve history and learner data. A code rollback does not itself roll back browser storage.
+5. Keep a record of the candidate SHA, deployment result and rollback SHA.
