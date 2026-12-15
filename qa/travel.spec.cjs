@@ -339,3 +339,26 @@ test('V40 lazy phrase and kanji details preserve search and keyboard access',asy
  await expect(words.locator('b[lang="ja"]')).toHaveCount(0);await words.locator('summary').click();
  await expect(words.locator('b[lang="ja"]')).toHaveCount(154);await words.locator('summary').click();await expect(words.locator('b[lang="ja"]')).toHaveCount(0);
 });
+
+
+test('V40 pack expansion connects new category, menu and role automatically',async({page},info)=>{
+ const fs=require('node:fs'),path=require('node:path'),{build,output}=require('../tools/build-content.cjs');
+ const dir=path.resolve(__dirname,'../content'),read=n=>JSON.parse(fs.readFileSync(path.join(dir,n),'utf8'));
+ const packs=fs.readdirSync(dir).filter(n=>n.endsWith('.json')&&n!=='curriculum.json').sort().map(read);
+ const pack={id:'qa-only',category:'테스트 교통',items:[
+ {id:107,type:'phrase',order:107,phraseOrder:107,cat:'테스트 교통',group:'테스트 표현',ko:'검수 전용 표현',jp:'テストです。',kana:'テストです。',kr:'테스토데스',audio:'audio/nemo/999.mp3'},
+ {id:'Mtest',type:'menu',order:35,cat:'테스트 교통',group:'야키토리',ko:'검수 전용 단어',jp:'試験',kana:'しけん',kr:'시켄',ruby:[['試験','しけん']],audio:'audio/nemo/998.mp3'},
+ {id:'L23',type:'listening',order:23,cat:'테스트 교통',ko:'검수 직원 발화',jp:'テストですか？',kana:'テストですか？',audio:'audio/nemo/997.mp3'}]};
+ const catalog=build([...packs,pack],read('curriculum.json'),{checkAudio:false});
+ await page.route('**/content/catalog.generated.js',r=>r.fulfill({contentType:'application/javascript',body:output(catalog)}));
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));await open(page);await page.evaluate(()=>go('표현집'));
+ await page.getByRole('button',{name:'테스트 교통',exact:true}).click();
+ await expect(page.getByText('검수 전용 표현',{exact:true})).toBeVisible();
+ await expect(page.locator('.menu-row39')).toHaveCount(1);
+ await page.getByText('야키토리 · 메뉴 1개',{exact:true}).click();await page.getByText('검수 전용 단어',{exact:true}).click();await expect(page.locator('.menu-row39 rt')).toHaveText('しけん');
+ await page.getByRole('button',{name:'메뉴 카드 연습'}).click();expect(await page.evaluate(()=>flashItems14.map(x=>x.id))).toEqual(['Mtest']);
+ await page.evaluate(()=>{go('복습');start([data.find(x=>x.id===107)])});await page.getByRole('button',{name:'정답 확인'}).click();await page.getByRole('button',{name:'네',exact:true}).click();
+ expect(await page.evaluate(()=>state.records[107].level)).toBe(1);
+ await page.evaluate(()=>go('실전'));await page.locator('.role37 select').selectOption({label:'테스트 교통'});await page.getByRole('button',{name:'예시 답변 보기'}).click();await expect(page.getByText('검수 직원 발화',{exact:true})).toBeVisible();
+ expect(await page.evaluate(()=>nemoFiles29['試験'])).toBe('audio/nemo/998.mp3');expect(errors).toEqual([]);
+});
