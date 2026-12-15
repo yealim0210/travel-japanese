@@ -25,3 +25,9 @@ Baseline: V39 48c6b610733d3a416c82fac8e08f4287923d0bcf. Production main remains 
 - Lesson lifecycle regression 49542142004 passed.
 - Consolidated obsolete root tokens and redundant unconditional declarations; kept media queries, shorthand-sensitive declarations, and existing layout. Added system Japanese font fallback. Visual and browser regression still required.
 - No main promotion. User deleted scheduled continuation; continue interactively.
+
+## Integrated regression checkpoint (2026-12-15)
+- Workflow 49548975143: 96 browser tests, 216 learning equivalence cases, 203 MP3 decodes passed. Existing-category expansion, named lesson rendering stages and damaged-progress recovery verified.
+- Recovery preserves unreadable original data and blocks normal writes until an explicit valid import; backup is verified before replacement.
+- Next changes: safe content IDs, immutable role input, progress setting and calendar-date validation. These require a new successful CI run.
+- Remaining release gates: review actual Japanese pronunciation (not covered by MP3 decode), inspect mobile visual evidence, review remaining technical debt, document release and rollback. Production main is unchanged.
