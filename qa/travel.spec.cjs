@@ -399,3 +399,12 @@ test('V40 damaged stored progress cannot be silently overwritten',async({page})=
  await page.reload();await expect(page.locator('#nav button')).toHaveCount(5);
  expect(await page.evaluate(()=>state.custom)).toBe('keep');expect(errors).toEqual([]);
 });
+
+ test('V40 rejects unsafe progress settings and preserves stored raw data',async({page})=>{
+ const raw=JSON.stringify({records:{},day:1,minutes:'30',custom:'keep'});
+ await page.addInitScript(({key,raw})=>{if(localStorage.getItem(key)===null)localStorage.setItem(key,raw)},{key,raw});
+ await open(page);await expect(page.getByText('학습 기록 확인 필요')).toBeVisible();
+ expect(await page.evaluate(key=>localStorage.getItem(key),key)).toBe(raw);
+ expect(await page.evaluate(()=>writeProgress(defaultState()))).toBe(false);
+ expect(await page.evaluate(()=>{const ids=new Set(['0']);const base={records:{},day:1,minutes:30};const invalid=[{...base,day:41},{...base,minutes:'30'},{...base,completed15:-1},{...base,records:{0:{level:1,attempts:1,correct:1,due:'2026-02-30'}}}];return invalid.every(x=>{try{validateProgress(x,ids,new Set());return false}catch{return true}})})).toBe(true);
+ });
