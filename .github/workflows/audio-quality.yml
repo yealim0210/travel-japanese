@@ -4,6 +4,7 @@ on:
     branches: [dev/v40]
     paths:
       - 'qa/audio-quality.py'
+      - 'qa/audio-reading-reference.json'
       - 'qa/audio-quality-requirements.txt'
       - '.github/workflows/audio-quality.yml'
       - 'audio/**'
