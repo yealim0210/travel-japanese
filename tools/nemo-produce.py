@@ -1,5 +1,5 @@
-"""Prepare missing content audio in a separate output directory. Never edit source assets.
-Run from any directory: python tools/nemo-produce.py --out /tmp/tabi-audio [--generate].
+"""Prepare missing content audio in a separate output directory. Only --integrate updates reviewed content; existing MP3s are never overwritten.
+Run from any directory: python tools/nemo-produce.py --out /tmp/tabi-audio [--generate | --integrate].
 Without --generate, produce a plan without contacting an engine.
 """
 import argparse, json, pathlib, urllib.request, urllib.parse, subprocess, re, unicodedata, hashlib, tempfile
@@ -83,13 +83,106 @@ def synth(entry,target):
         # Exclusive creation prevents replacement even if another process races.
         with target.open("xb") as f:f.write(mp3.read_bytes())
     return {**entry,"status":"generated","actual":actual,"seconds":duration,"sha256":digest(target),"accent_phrases":q["accent_phrases"]}
+def integrate(out):
+    """Import a reviewed batch, after complete preflight; do not commit or deploy."""
+    entries,reuse=plan()
+    if not entries and not reuse:
+        print("Nothing to integrate")
+        return
+    assert read(out/"plan.json")=={"pending":entries,"reuse":reuse},"Stale plan: regenerate before integration"
+    report=read(out/"report.json") if entries else []
+    records={r["file"]:r for r in report}
+    assert len(records)==len(report),"Duplicate staged evidence"
+    dest=ROOT/"audio/nemo-generated"
+    manifest=dest/"report.json"
+    old=read(manifest) if manifest.exists() else []
+    evidence={r["file"]:r for r in old}
+    assert len(evidence)==len(old),"Duplicate existing evidence"
+    links=dict(reuse)
+    copies={}
+    for e in entries:
+        r=records[e["file"]]
+        assert all(r.get(k)==v for k,v in e.items()) and r.get("status")=="generated","Stale evidence"
+        assert mora_key(r["actual"])==mora_key(e["reading"]),"Reading mismatch"
+        source=out/pathlib.Path(e["file"]).name
+        target=ROOT/e["file"]
+        assert target.resolve().is_relative_to(dest.resolve()) and not target.exists(),"Existing audio must not be overwritten"
+        assert e["file"] not in evidence and digest(source)==r["sha256"],"Evidence or hash mismatch"
+        subprocess.run(["ffmpeg","-nostdin","-v","error","-xerror","-i",str(source),"-f","null","-"],check=True)
+        copies[target]=source.read_bytes()
+        evidence[e["file"]]=r
+        links[e["text"]]=e["file"]
+    content=ROOT/"content"
+    cfg=read(content/"curriculum.json")
+    packs=[]
+    updates={}
+    def link(x):
+        if not x.get("audio") and x["jp"] in links:
+            x["audio"]=links[x["jp"]]
+            return True
+        return False
+    for p in sorted(content.glob("*.json")):
+        if p.name=="curriculum.json":continue
+        pack=read(p)
+        changed=False
+        for item in pack["items"]:
+            for x in [item,*item.get("replies",[])]:
+                changed=link(x) or changed
+        if changed:updates[p]=pack
+        packs.append(pack)
+    changed=False
+    for x in cfg["patterns"]+cfg["extras"]:
+        if x.get("audioReading"):changed=link(x) or changed
+    if changed:updates[content/"curriculum.json"]=cfg
+    # Reuse the real catalog builder to preflight, without touching live assets.
+    builder=pathlib.Path(__file__).resolve().with_name("build-content.cjs")
+    js="const fs=require('node:fs'),{build,output}=require(process.argv[1]);const x=JSON.parse(fs.readFileSync(0,'utf8'));process.stdout.write(output(build(x.packs,x.cfg,{checkAudio:false})));"
+    generated=subprocess.check_output(["node","-e",js,str(builder)],input=json.dumps({"packs":packs,"cfg":cfg},ensure_ascii=False).encode())
+    updates_bytes={p:(json.dumps(v,ensure_ascii=False,indent=2)+"\\n").encode() for p,v in updates.items()}
+    if entries:updates_bytes[manifest]=(json.dumps(list(evidence.values()),ensure_ascii=False,indent=2)+"\\n").encode()
+    updates_bytes[content/"catalog.generated.js"]=generated
+    # Keep originals in memory; rollback on an ordinary write or validation failure.
+    originals={p:p.read_bytes() if p.exists() else None for p in updates_bytes}
+    created=[]
+    touched=[]
+    try:
+        if copies:dest.mkdir(parents=True,exist_ok=True)
+        for p,data in copies.items():
+            with p.open("xb") as f:
+                created.append(p)
+                f.write(data)
+        for p,data in updates_bytes.items():
+            touched.append(p)
+            with tempfile.NamedTemporaryFile(dir=p.parent,delete=False) as f:
+                temporary=pathlib.Path(f.name)
+                try:f.write(data)
+                except BaseException:
+                    temporary.unlink(missing_ok=True)
+                    raise
+            try:temporary.replace(p)
+            finally:temporary.unlink(missing_ok=True)
+        assert plan()==([],{}),"Unlinked audio after integration"
+        if ROOT==pathlib.Path(__file__).resolve().parents[1]:
+            subprocess.run(["node",str(builder),"--check"],check=True)
+    except BaseException:
+        for p in reversed(touched):
+            if originals[p] is None:p.unlink(missing_ok=True)
+            else:p.write_bytes(originals[p])
+        for p in created:p.unlink(missing_ok=True)
+        raise
+    print(json.dumps({"integrated":len(entries),"reused":len(reuse),"updated_content_files":len(updates)}))
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out",type=pathlib.Path,required=True)
-    parser.add_argument("--generate",action="store_true")
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument("--generate",action="store_true")
+    mode.add_argument("--integrate",action="store_true")
     args=parser.parse_args()
     out=args.out.resolve()
     if out.is_relative_to(ROOT):raise ValueError("Output must be outside repository")
+    if args.integrate:
+        integrate(out)
+        return
     entries,reuse=plan()
     out.mkdir(parents=True,exist_ok=True)
     write(out/"plan.json",{"pending":entries,"reuse":reuse})

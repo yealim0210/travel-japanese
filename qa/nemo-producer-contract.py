@@ -40,3 +40,44 @@ with tempfile.TemporaryDirectory() as tmp:
     except AssertionError:pass
     else:raise AssertionError("missing referenced audio accepted")
     print("Offline planner contract passed: deduplication, reuse, reading overrides, long vowels, conflicts, missing files, preservation")
+    # Exercise the actual import procedure on a disposable, valid content fixture.
+    import hashlib
+    real_audio=root/"audio/nemo/001.mp3"
+    assert real_audio.is_file()
+    write("curriculum.json",{"schemaVersion":1,"patterns":[],"extras":[],"categories":["테스트"],"roles":[],"exercises":[],"diagnosis":[]})
+    existing={"id":"Kqa0","type":"kanji","order":0,"cat":"테스트","jp":"半額","kana":"はんがく","ko":"반값","ruby":[["半額","はんがく"]],"audio":"audio/nemo/001.mp3"}
+    duplicate={**existing,"id":"Kqa1","order":1}
+    del duplicate["audio"]
+    new={"id":"Kqa2","type":"kanji","order":2,"cat":"테스트","jp":"病院","kana":"びょういん","ko":"병원","ruby":[["病院","びょういん"]]}
+    (fixture/"audio/nemo").mkdir()
+    (fixture/"audio/nemo/001.mp3").write_bytes(real_audio.read_bytes())
+    write("pack.json",{"id":"qa","category":"테스트","items":[existing,duplicate,new]})
+    pending,reuse=nemo.plan()
+    staging=tmp/"staging"
+    staging.mkdir()
+    nemo.write(staging/"plan.json",{"pending":pending,"reuse":reuse})
+    entry=pending[0]
+    staged=staging/pathlib.Path(entry["file"]).name
+    # Real decodable bytes as a fixture ONLY; this does not test linguistic quality.
+    staged.write_bytes(real_audio.read_bytes())
+    evidence={**entry,"status":"generated","actual":"ビョオイン","sha256":hashlib.sha256(staged.read_bytes()).hexdigest()}
+    nemo.write(staging/"report.json",[evidence])
+    before_pack=(fixture/"content/pack.json").read_bytes()
+    staged.write_bytes(b"corrupt")
+    try:nemo.integrate(staging)
+    except AssertionError:pass
+    else:raise AssertionError("corrupt staged file accepted")
+    assert (fixture/"content/pack.json").read_bytes()==before_pack
+    assert not (fixture/entry["file"]).exists()
+    staged.write_bytes(real_audio.read_bytes())
+    nemo.integrate(staging)
+    assert nemo.plan()==([],{})
+    assert (fixture/entry["file"]).read_bytes()==real_audio.read_bytes()
+    assert (fixture/"audio/nemo/001.mp3").read_bytes()==real_audio.read_bytes()
+    assert nemo.read(fixture/"audio/nemo-generated/report.json")==[evidence]
+    linked=nemo.read(fixture/"content/pack.json")["items"]
+    assert linked[0]["audio"]==linked[1]["audio"]=="audio/nemo/001.mp3"
+    assert linked[2]["audio"]==entry["file"]
+    assert (fixture/"content/catalog.generated.js").is_file()
+    nemo.integrate(staging)
+    print("Offline import contract passed: hash rejection, reuse, copy, evidence, catalog, idempotence")
