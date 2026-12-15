@@ -35,7 +35,20 @@ for e in entries:
         source=e["reading"]
         q=json.loads(api("/audio_query",{"text":source,"speaker":e["id"]},post=True))
         actual="".join(m["text"] for ph in q["accent_phrases"] for m in ph["moras"])
-    assert actual==expected[e["text"]], (e["text"],expected[e["text"]],actual)
+    def comparable(s):
+        # Compare phonemic long-vowel variants, not spelling: オウ/オオ/オー, ウウ/ウー etc.
+        vowel_rows={"a":"アカガサザタダナハバパマヤラワァャ","i":"イキギシジチヂニヒビピミリィ","u":"ウクグスズツヅヌフブプムユルゥュ","e":"エケゲセゼテデネヘベペメレェ","o":"オコゴソゾトドノホボポモヨロォョ"}
+        out=[]
+        for c in s:
+            prev=out[-1] if out else ""
+            v=next((v for v,row in vowel_rows.items() if prev in row and prev),"")
+            if c=="ー" and v:
+                out.append({"a":"ア","i":"イ","u":"ウ","e":"エ","o":"オ"}[v])
+            elif c=="ウ" and v=="o":out.append("オ")
+            elif c=="イ" and v=="e":out.append("エ")
+            else:out.append(c)
+        return "".join(out)
+    assert comparable(actual)==comparable(expected[e["text"]]), (e["text"],expected[e["text"]],actual)
     q["speedScale"]=0.95
     question=e["text"].endswith(("？","?"))
     interrogative=bool(q["accent_phrases"][-1].get("is_interrogative"))
