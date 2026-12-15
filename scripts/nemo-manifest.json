@@ -1014,7 +1014,7 @@
     "reading": "はまち",
     "id": 10001,
     "file": "audio/nemo/166.mp3",
-    "expected_moras": "ワマチ"
+    "expected_moras": "ハマチ"
   },
   {
     "text": "ぶり",
@@ -1234,11 +1234,11 @@
     "expected_moras": "ナンカンニシマスカ"
   },
   {
-    "text": "シャリの量はいかがしますか？",
-    "reading": "シャリのりょうはいかがしますか？",
+    "text": "シャリの量はどうしますか？",
+    "reading": "シャリのりょうはどうしますか？",
     "id": 10001,
     "file": "audio/nemo/198.mp3",
-    "expected_moras": "シャリノリョーワイカガシマスカ"
+    "expected_moras": "シャリノリョーワドーシマスカ"
   },
   {
     "text": "二本お願いします。",
