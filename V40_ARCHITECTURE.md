@@ -73,3 +73,9 @@ Development branch: `dev/v40`. Do not promote main without user approval.
 ## User listening review (2026-12-16)
 - All ten original/candidate pairs reviewed by user: replace 043, 150, 155, 170, 172, 175, 199; retain 051, 154, 171; none rejected both.
 - Original paths and content mappings retained; selected candidate blobs replace seven MP3 files. Prior originals and engine records remain recoverable at 08962bbbdae56f22f1e827e7ca42e3b5799008f9. Detailed review and original metadata: audio/listening-review-v40.json. Re-run existing QA before production approval.
+
+## Production release acceptance (2026-12-16)
+- User explicitly approved production release. Main fast-forwarded to reviewed runtime commit b4a1f8341e50eafcc0f5383b2525bb115ed85b94; previous main retained at backup/pre-v40-20261216 (48c6b610733d3a416c82fac8e08f4287923d0bcf).
+- CI #121 passed: 372 MP3 decodes, 216 learning-policy cases, 136 Chromium, 34 WebKit, 1 initialization smoke; offline audio plan and import contracts passed.
+- User reported all five preview mobile checks passed, no issues; after production deployment user confirmed updated UI, prior progress retention and audio playback were all normal. Production browser checks are user-reported, not independently observed by the assistant.
+- Preview repository and rollback branch retained; no further feature changes requested.
