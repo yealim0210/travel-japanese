@@ -69,3 +69,7 @@ Development branch: `dev/v40`. Do not promote main without user approval.
 - QA #120 passed at 7521f9177ca3fdd9031fe9676c910be1c11756f7: https://github.com/yealim0210/travel-japanese/actions/runs/49677754428. FFmpeg ordering and JSON serialization fixes verified; offline integration and browser regression passed.
 - Live Nemo smoke test passed in the existing isolated audio/v40-batch workflow #5: https://github.com/yealim0210/travel-japanese/actions/runs/49678596459. Exact producer and builder copied from tested dev commit; 2 synthesized and integrated clips (病院 0.792s, 大丈夫ですか？ 1.392s), 1 reused link, original hash preserved, generated catalog and report verified, second integration no-op. Test content remained isolated. Engine image ID sha256:2c78739e95157d48fda4a938e4690d0f3e0d2f583bf8eb054fbabbf9f00dd7c6. No actual human listening or physical-device verification.
 - All known technical verification gates completed; no additional feature work required. Human audio review, physical-device verification and explicit production approval remain. Main not promoted.
+
+## User listening review (2026-12-16)
+- All ten original/candidate pairs reviewed by user: replace 043, 150, 155, 170, 172, 175, 199; retain 051, 154, 171; none rejected both.
+- Original paths and content mappings retained; selected candidate blobs replace seven MP3 files. Prior originals and engine records remain recoverable at 08962bbbdae56f22f1e827e7ca42e3b5799008f9. Detailed review and original metadata: audio/listening-review-v40.json. Re-run existing QA before production approval.
